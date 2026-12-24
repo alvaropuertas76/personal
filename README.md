@@ -53,10 +53,20 @@ Para cambiar la contraseña, cambia la variable y vuelve a publicar.
 
 Los mapas usan OpenStreetMap y no necesitan clave.
 
-## Estadísticas deportivas
+## Datos deportivos diarios
 
-La página `/statistics` y el resumen de la portada salen de `public/mi-vida-deportiva.html`.
-Para actualizarlos, descarga una versión nueva desde el dashboard, sustituye el archivo y publica.
+La rama `datos` guarda `actividades.json`, `resumen.json` y `entrenamiento.json`. La web los lee al
+abrirse, así que **no hace falta volver a publicarla** para que cambien las cifras. Los actualiza cada
+día una tarea programada de Claude con los datos de Garmin y de la hoja "Plan de Entrenamiento
+Ultrafondo". El programa es `scripts/actualizar-datos.js` (la tarea usa la copia de la rama `datos`).
+
+Si esos datos no se pueden leer, la web usa los que había en `public/mi-vida-deportiva.html` al publicarla.
+
+## Carreras y próximos retos
+
+- Carreras hechas: `src/data/races.json`. Para poner una foto, súbela a `public/assets/images` y añade
+  `"image": "./assets/images/archivo.jpg"` (y `"photos": [{"url": "...", "caption": "..."}]` para la galería).
+- Próximas carreras: `src/data/schedule.json`.
 
 ## Colores
 

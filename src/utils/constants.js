@@ -63,7 +63,6 @@ export const RACE_CATEGORIES = [
   { id: "ultramarathons", name: "Ultramarathons", description: "Races beyond the marathon distance" },
   { id: "staged-ultramarathons", name: "Staged Ultramarathons", description: "Multi-day ultra adventures" },
   { id: "triathlons", name: "Triathlons", description: "Swim, bike, run events" },
-  { id: "future-projects", name: "Future Projects", description: "Upcoming challenges" },
   { id: "supporter-space", name: "Supporter Space", description: "Supporter Space" }
 ];
 

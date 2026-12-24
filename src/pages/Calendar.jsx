@@ -1,7 +1,34 @@
 import React, { useState, useEffect } from 'react';
 import { CALENDAR_CATEGORIES } from '../utils/constants';
+import schedule from '../data/schedule.json';
+import { RACES, isFinished } from '../utils/races';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { getWeatherForecast, getLocationFromEvent } from '../utils/weatherService';
+
+// Las carreras del calendario salen de los mismos datos que las fichas
+const RACE_EVENTS = [
+  ...RACES.map((race) => ({
+    id: race.id,
+    title: race.title,
+    date: race.date,
+    category: 'race',
+    location: `${race.place}, ${race.country}`,
+    description: [race.distance && `${race.distance} km`, isFinished(race) ? race.time : 'DNF', race.note]
+      .filter(Boolean)
+      .join(' · '),
+    link: `/race/${race.id}`,
+  })),
+  ...schedule.races.map((race) => ({
+    id: `${race.title}-${race.start}`,
+    title: race.title,
+    date: race.start,
+    category: 'race',
+    location: race.place,
+    description: `${race.distance}. ${race.es}`,
+    link: '/next-challenges',
+  })),
+];
+const FIRST_RACE_YEAR = Math.min(...RACES.map((race) => Number(race.date.slice(0, 4))));
 
 function Calendar() {
   // State for the selected year (default to current year)
@@ -42,14 +69,13 @@ function Calendar() {
         };
         
         // Obtener datos de cada categoría en paralelo
-        const [raceData, trainingData, restData, travelData] = await Promise.all([
-          fetchFileData('race'),
+        const [trainingData, restData, travelData] = await Promise.all([
           fetchFileData('training'),
           fetchFileData('rest'),
           fetchFileData('travel')
         ]);
           // Combinar todos los datos
-        const allData = [...raceData, ...trainingData, ...restData, ...travelData];
+        const allData = [...RACE_EVENTS, ...trainingData, ...restData, ...travelData];
         
         // Convertir las fechas de string a objetos Date
         const eventsWithDates = allData.map(event => {
@@ -60,8 +86,6 @@ function Calendar() {
           // Crear una nueva fecha usando el constructor Date con año, mes (0-indexado), día
           // Importante: en JavaScript, los meses son 0-indexados (0 = enero, 11 = diciembre)
           const dateObj = new Date(year, month - 1, day);
-          
-          console.log(`Fecha original: ${event.date}, Fecha convertida: ${dateObj.toISOString()}`);
           
           return {
             ...event,
@@ -113,9 +137,9 @@ function Calendar() {
     );
   };
   
-  // Years to show in dropdown (5 years back, 5 years forward)
+  // Years to show in dropdown (from the first race to two years ahead)
   const currentYear = new Date().getFullYear();
-  const years = Array.from({ length: 11 }, (_, i) => currentYear - 5 + i);
+  const years = Array.from({ length: currentYear + 3 - FIRST_RACE_YEAR }, (_, i) => FIRST_RACE_YEAR + i);
     // Función para manejar el clic en un día del calendario
   const handleDayClick = (date, events) => {
     if (events.length > 0) {

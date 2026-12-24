@@ -2,9 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import CarouselHero from '../components/CarouselHero';
 import SportSummary from '../components/SportSummary';
+import { RACE_TOTALS } from '../utils/races';
+import { useLanguage } from '../translations/LanguageContext.jsx';
 import { PROFESSIONAL_HIGHLIGHTS, RACE_HIGHLIGHTS } from '../utils/constants';
 
 function Home() {
+  const { language } = useLanguage();
+  const es = language === 'es';
   return (
     <div>
       {/* Hero Carousel */}
@@ -143,22 +147,17 @@ function Home() {
       <section className="py-16 bg-page">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div>
-              <div className="text-4xl font-bold text-accent-soft mb-2">40+</div>
-              <div className="text-soft">Marathons & Ultras</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-accent-soft mb-2">12</div>
-              <div className="text-soft">Countries Raced</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-accent-soft mb-2">15+</div>
-              <div className="text-soft">Years in Tech</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-accent-soft mb-2">5</div>
-              <div className="text-soft">Major Ultras</div>
-            </div>
+            {[
+              [RACE_TOTALS.marathons, es ? 'Maratones' : 'Marathons'],
+              [RACE_TOTALS.ultras, es ? 'Ultras terminadas' : 'Ultras finished'],
+              [RACE_TOTALS.triathlons, es ? 'Triatlones y duatlones' : 'Triathlons and duathlons'],
+              [RACE_TOTALS.countries, es ? 'Países' : 'Countries raced'],
+            ].map(([value, label]) => (
+              <div key={label}>
+                <div className="text-4xl font-bold text-accent-soft mb-2">{value}</div>
+                <div className="text-soft">{label}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

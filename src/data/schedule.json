@@ -1,0 +1,34 @@
+{
+  "season": 2027,
+  "races": [
+    {
+      "title": "Maratón de Tokio",
+      "start": "2027-03-07",
+      "place": "Tokio, Japón",
+      "distance": "42,195 km",
+      "website": "https://www.marathon.tokyo/en/",
+      "es": "El último de los seis Majors. Lo correré como tirada larga dentro de la preparación de Atacama.",
+      "en": "The last of my six Majors. I will run it as a long training run on the way to Atacama."
+    },
+    {
+      "title": "Atacama Crossing",
+      "start": "2027-04-04",
+      "end": "2027-04-10",
+      "place": "San Pedro de Atacama, Chile",
+      "distance": "250 km",
+      "goal": true,
+      "website": "https://www.racingtheplanet.com/atacamacrossing",
+      "es": "250 km por etapas y en autosuficiencia por el desierto de Atacama. El gran objetivo del año y mi segundo intento.",
+      "en": "250 km in stages, self-supported, across the Atacama Desert. My main goal of the year and my second attempt."
+    },
+    {
+      "title": "Gobi March",
+      "start": "2027-06-20",
+      "place": "Mongolia",
+      "distance": "250 km",
+      "website": "https://www.racingtheplanet.com/entry-details",
+      "es": "Otros 250 km por etapas, esta vez por Mongolia, para cerrar la primera mitad del año.",
+      "en": "Another 250 km in stages, this time across Mongolia, to close the first half of the year."
+    }
+  ]
+}

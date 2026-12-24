@@ -1,6 +1,7 @@
 import { Buffer } from 'node:buffer';
 import { createCipheriv, pbkdf2Sync, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { summarize } from './datos-lib.js';
 
 const MIN_PASSWORD_LENGTH = 12;
 const ITERATIONS = 600000;
@@ -51,31 +52,13 @@ export function privateConfig(env) {
   });
 }
 
-/** Totales del dashboard deportivo para la portada. */
+/** Totales del dashboard deportivo para la portada, por si no hay datos en directo. */
 export function sportSummary(file) {
   return virtualModule('virtual:sport-summary', () => {
     try {
       const html = readFileSync(file, 'utf8');
       const json = html.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1];
-      const { rows } = JSON.parse(json);
-      // fila: [id, fecha, nombre, tipo, metros, segundos, desnivel, carrera, tramos]
-      const sum = (list, pick) => list.reduce((total, item) => total + pick(item), 0);
-      const running = (row) =>
-        row[8]
-          ? sum(row[8].filter(([sport]) => sport === 'run'), ([, metres]) => metres)
-          : /run/.test(row[3])
-            ? row[4]
-            : 0;
-      const years = rows.map((row) => row[1].slice(0, 4)).sort();
-
-      return {
-        km: sum(rows, (row) => row[4]) / 1000,
-        runKm: sum(rows, running) / 1000,
-        hours: sum(rows, (row) => row[5]) / 3600,
-        activities: rows.length,
-        from: years[0],
-        to: years.at(-1),
-      };
+      return summarize(JSON.parse(json).rows);
     } catch (error) {
       console.warn(`\n⚠️  Sin resumen deportivo en la portada: ${error.message}\n`);
       return null;

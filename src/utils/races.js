@@ -1,0 +1,61 @@
+import races from '../data/races.json';
+
+// Todas las carreras salen de src/data/races.json.
+// Para añadir una foto a una ficha: "image": "./assets/images/mi-foto.jpg"
+export const RACES = races;
+
+export const TYPE_LABELS = {
+  Asfalto: 'Road',
+  'Hielo y nieve': 'Ice and snow',
+  Montaña: 'Mountain',
+  'Por su cuenta': 'Solo',
+  Virtual: 'Virtual',
+  'Por tiempo': 'Timed',
+  Sprint: 'Sprint',
+  Olímpico: 'Olympic',
+  'Media distancia': 'Half distance',
+  'Larga distancia': 'Long distance',
+  Ironman: 'Ironman',
+  Duatlón: 'Duathlon',
+  Relevos: 'Relay',
+};
+
+const locale = (language) => (language === 'es' ? 'es-ES' : 'en-GB');
+
+export const formatDate = (iso, language, options = { dateStyle: 'long' }) =>
+  new Date(`${iso}T00:00:00`).toLocaleDateString(locale(language), options);
+
+export const formatNumber = (value, language, digits = 0) =>
+  value.toLocaleString(locale(language), {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: digits,
+    useGrouping: 'always',
+  });
+
+export const toSeconds = (time) => {
+  if (!time) return null;
+  const [h, m, s = 0] = time.split(':').map(Number);
+  return h * 3600 + m * 60 + s;
+};
+
+const clock = (seconds) => {
+  const total = Math.round(seconds);
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+};
+
+// Ritmo medio, solo para carreras a pie terminadas
+export const pace = ({ category, time, distance }) =>
+  category !== 'triathlon' && time && distance ? `${clock(toSeconds(time) / distance)} /km` : null;
+
+export const isFinished = (race) => race.status === 'ok';
+
+export const RACE_TOTALS = (() => {
+  const finished = races.filter(isFinished);
+  const count = (...categories) => finished.filter((race) => categories.includes(race.category)).length;
+  return {
+    marathons: finished.filter((race) => race.number).length,
+    ultras: count('ultra', 'staged'),
+    triathlons: count('triathlon'),
+    countries: new Set(races.map((race) => race.country)).size,
+  };
+})();

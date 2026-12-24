@@ -1,21 +1,24 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../translations/LanguageContext.jsx';
-// Totales calculados al compilar a partir de public/mi-vida-deportiva.html
-import summary from 'virtual:sport-summary';
+import { useLiveData } from '../utils/liveData';
+import { formatNumber } from '../utils/races';
+// Totales del momento en que se publicó la web; los de la rama "datos" los sustituyen
+import initial from 'virtual:sport-summary';
 
 function SportSummary() {
   const { t, language } = useLanguage();
+  const { data: summary } = useLiveData('resumen.json', initial);
   if (!summary) return null;
 
-  const format = (value) =>
-    Math.round(value).toLocaleString(language === 'es' ? 'es-ES' : 'en-GB', { useGrouping: 'always' });
-
+  const es = language === 'es';
+  const format = (value) => formatNumber(Math.round(value), language);
   const figures = [
     [summary.km, t.statistics.summaryDistance],
     [summary.runKm, t.statistics.summaryRunning],
     [summary.hours, t.statistics.summaryHours],
     [summary.activities, t.statistics.summaryActivities],
   ];
+  const year = summary.anio;
 
   return (
     <section className="py-16 bg-page">
@@ -32,9 +35,16 @@ function SportSummary() {
             </div>
           ))}
         </div>
+        {year && (
+          <p className="mt-8 text-lg">
+            {es ? 'En' : 'In'} {year.anio}: <b className="text-ink">{format(year.km)} km</b>
+            {es ? ', de ellos ' : ', of which '}
+            <b className="text-ink">{format(year.runKm)} km</b> {es ? 'corriendo' : 'running'}
+          </p>
+        )}
         <Link
           to="/statistics"
-          className="inline-block mt-12 px-6 py-3 bg-accent-strong hover:bg-accent text-white rounded-lg transition-colors"
+          className="inline-block mt-10 px-6 py-3 bg-accent-strong hover:bg-accent text-white rounded-lg transition-colors"
         >
           {t.statistics.summaryLink}
         </Link>

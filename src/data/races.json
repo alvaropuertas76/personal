@@ -1,0 +1,1798 @@
+[
+ {
+  "id": "maraton-de-toronto-2026",
+  "category": "marathon",
+  "title": "Maratón de Toronto",
+  "date": "2026-10-18",
+  "place": "Toronto",
+  "country": "Canadá",
+  "code": "CA",
+  "coordinates": {
+   "lat": 43.65,
+   "lng": -79.38
+  },
+  "distance": 42.195,
+  "time": "3:50:04",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 30,
+  "elevation": 71
+ },
+ {
+  "id": "challenge-roth-2026",
+  "category": "triathlon",
+  "title": "Challenge Roth",
+  "date": "2026-07-05",
+  "place": "Roth, Baviera",
+  "country": "Alemania",
+  "code": "DE",
+  "coordinates": {
+   "lat": 49.25,
+   "lng": 11.09
+  },
+  "distance": 226,
+  "time": "12:38:30",
+  "status": "ok",
+  "type": "Ironman",
+  "segments": [
+   {
+    "name": "Natación",
+    "time": "1:29:19"
+   },
+   {
+    "name": "Ciclismo",
+    "time": "6:11:21"
+   },
+   {
+    "name": "Carrera",
+    "time": "4:42:59"
+   }
+  ],
+  "elevation": 2605
+ },
+ {
+  "id": "maraton-de-londres-2026",
+  "category": "marathon",
+  "title": "Maratón de Londres",
+  "date": "2026-04-26",
+  "place": "Londres",
+  "country": "Reino Unido",
+  "code": "GB",
+  "coordinates": {
+   "lat": 51.5,
+   "lng": -0.13
+  },
+  "distance": 42.195,
+  "time": "3:48:24",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 29,
+  "elevation": 289
+ },
+ {
+  "id": "polar-night-marathon-2026",
+  "category": "marathon",
+  "title": "Polar Night Marathon",
+  "date": "2026-01-03",
+  "place": "Tromsø",
+  "country": "Noruega",
+  "code": "NO",
+  "coordinates": {
+   "lat": 69.65,
+   "lng": 18.96
+  },
+  "distance": 42.195,
+  "time": "4:10:40",
+  "status": "ok",
+  "number": 28,
+  "elevation": 403
+ },
+ {
+  "id": "atacama-crossing-2025",
+  "category": "staged",
+  "title": "Atacama Crossing",
+  "date": "2025-03-30",
+  "place": "Desierto de Atacama",
+  "country": "Chile",
+  "code": "CL",
+  "coordinates": {
+   "lat": -22.91,
+   "lng": -68.2
+  },
+  "distance": 250,
+  "time": null,
+  "status": "dnf",
+  "note": "Retirada en la etapa 3",
+  "stages": [
+   {
+    "date": "2025-03-30",
+    "distance": 33.2,
+    "time": "5:41:34",
+    "elevation": 421
+   },
+   {
+    "date": "2025-03-31",
+    "distance": 38.6,
+    "time": "6:59:06",
+    "elevation": 826
+   },
+   {
+    "date": "2025-04-01",
+    "distance": 9.5,
+    "time": "1:20:42",
+    "elevation": 28
+   }
+  ]
+ },
+ {
+  "id": "javelina-jundred-100-miles-2024",
+  "category": "ultra",
+  "title": "Javelina Jundred 100 Miles",
+  "date": "2024-10-26",
+  "place": "Desierto de Sonora, Arizona",
+  "country": "Estados Unidos",
+  "code": "US",
+  "coordinates": {
+   "lat": 33.69,
+   "lng": -111.73
+  },
+  "distance": 160.9,
+  "time": "24:37:46",
+  "status": "ok",
+  "elevation": 2144
+ },
+ {
+  "id": "thames-path-100-2024",
+  "category": "ultra",
+  "title": "Thames Path 100",
+  "date": "2024-05-04",
+  "place": "Londres – Oxford",
+  "country": "Reino Unido",
+  "code": "GB",
+  "coordinates": {
+   "lat": 51.55,
+   "lng": -0.85
+  },
+  "distance": 160.9,
+  "time": null,
+  "status": "dnf",
+  "note": "Retirada en el km 36"
+ },
+ {
+  "id": "6-horas-de-burjassot-2024",
+  "category": "ultra",
+  "title": "6 Horas de Burjassot",
+  "date": "2024-03-24",
+  "place": "Burjassot, Valencia",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.51,
+   "lng": -0.41
+  },
+  "distance": 55,
+  "time": "6:00:00",
+  "status": "ok",
+  "type": "Por tiempo",
+  "elevation": 210
+ },
+ {
+  "id": "maraton-de-murcia-2024",
+  "category": "marathon",
+  "title": "Maratón de Murcia",
+  "date": "2024-02-04",
+  "place": "Murcia",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 37.99,
+   "lng": -1.13
+  },
+  "distance": 42.195,
+  "time": "3:36:15",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 27,
+  "elevation": 86
+ },
+ {
+  "id": "maraton-de-budapest-2023",
+  "category": "marathon",
+  "title": "Maratón de Budapest",
+  "date": "2023-10-15",
+  "place": "Budapest",
+  "country": "Hungría",
+  "code": "HU",
+  "coordinates": {
+   "lat": 47.5,
+   "lng": 19.05
+  },
+  "distance": 42.195,
+  "time": "3:35:41",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 26,
+  "elevation": 114
+ },
+ {
+  "id": "challenge-salou-2023",
+  "category": "triathlon",
+  "title": "Challenge Salou",
+  "date": "2023-06-04",
+  "place": "Salou, Tarragona",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 41.08,
+   "lng": 1.13
+  },
+  "distance": 113,
+  "time": "5:06:36",
+  "status": "ok",
+  "type": "Media distancia",
+  "elevation": 742
+ },
+ {
+  "id": "ironman-70-3-marbella-2023",
+  "category": "triathlon",
+  "title": "Ironman 70.3 Marbella",
+  "date": "2023-05-07",
+  "place": "Marbella, Málaga",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 36.51,
+   "lng": -4.88
+  },
+  "distance": 113,
+  "time": "6:01:51",
+  "status": "ok",
+  "type": "Media distancia",
+  "elevation": 1632
+ },
+ {
+  "id": "badwater-cape-fear-2023",
+  "category": "ultra",
+  "title": "Badwater Cape Fear",
+  "date": "2023-03-18",
+  "place": "Cape Fear, Carolina del Norte",
+  "country": "Estados Unidos",
+  "code": "US",
+  "coordinates": {
+   "lat": 33.87,
+   "lng": -78.0
+  },
+  "distance": 80.5,
+  "time": "8:44:00",
+  "status": "ok",
+  "elevation": 58
+ },
+ {
+  "id": "global-limits-camboya-2022",
+  "category": "staged",
+  "title": "Global Limits Camboya",
+  "date": "2022-11-27",
+  "place": "Camboya",
+  "country": "Camboya",
+  "code": "KH",
+  "coordinates": {
+   "lat": 13.41,
+   "lng": 103.87
+  },
+  "distance": 220,
+  "time": null,
+  "status": "dnf",
+  "note": "Retirada en la etapa 5",
+  "stages": [
+   {
+    "date": "2022-11-27",
+    "distance": 32.0,
+    "time": "4:25:45",
+    "elevation": 351
+   },
+   {
+    "date": "2022-11-28",
+    "distance": 37.4,
+    "time": "5:16:35",
+    "elevation": 463
+   },
+   {
+    "date": "2022-11-29",
+    "distance": 61.4,
+    "time": "10:36:25",
+    "elevation": 716
+   },
+   {
+    "date": "2022-11-30",
+    "distance": 16.8,
+    "time": "4:27:42",
+    "elevation": 593
+   },
+   {
+    "date": "2022-11-30",
+    "distance": 14.4,
+    "time": "3:52:09",
+    "elevation": 223
+   },
+   {
+    "date": "2022-12-01",
+    "distance": 2.5,
+    "time": "0:39:02",
+    "elevation": 50
+   },
+   {
+    "date": "2022-12-01",
+    "distance": 8.8,
+    "time": "1:57:32",
+    "elevation": 56
+   },
+   {
+    "date": "2022-12-02",
+    "distance": 10.0,
+    "time": "0:42:55",
+    "elevation": 25
+   }
+  ]
+ },
+ {
+  "id": "maraton-de-nueva-york-2022",
+  "category": "marathon",
+  "title": "Maratón de Nueva York",
+  "date": "2022-11-06",
+  "place": "Nueva York",
+  "country": "Estados Unidos",
+  "code": "US",
+  "coordinates": {
+   "lat": 40.77,
+   "lng": -73.97
+  },
+  "distance": 42.195,
+  "time": "3:58:00",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 25,
+  "elevation": 816
+ },
+ {
+  "id": "challenge-peguera-2022",
+  "category": "triathlon",
+  "title": "Challenge Peguera",
+  "date": "2022-10-15",
+  "place": "Peguera, Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.54,
+   "lng": 2.45
+  },
+  "distance": 113,
+  "time": "6:02:00",
+  "status": "ok",
+  "type": "Media distancia",
+  "elevation": 1271
+ },
+ {
+  "id": "triatlon-sprint-sa-r-pita-2022",
+  "category": "triathlon",
+  "title": "Triatlón Sprint Sa Ràpita",
+  "date": "2022-09-11",
+  "place": "Sa Ràpita, Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.36,
+   "lng": 2.95
+  },
+  "distance": 25.75,
+  "time": "1:12:48",
+  "status": "ok",
+  "type": "Sprint",
+  "elevation": 166
+ },
+ {
+  "id": "triatlon-olimpico-de-palma-2022",
+  "category": "triathlon",
+  "title": "Triatlón Olímpico de Palma",
+  "date": "2022-09-04",
+  "place": "Palma de Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.57,
+   "lng": 2.65
+  },
+  "distance": 51.5,
+  "time": "2:43:00",
+  "status": "ok",
+  "type": "Olímpico",
+  "elevation": 344
+ },
+ {
+  "id": "ironman-vitoria-2022",
+  "category": "triathlon",
+  "title": "Ironman Vitoria",
+  "date": "2022-07-10",
+  "place": "Vitoria-Gasteiz",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 42.85,
+   "lng": -2.67
+  },
+  "distance": 226,
+  "time": null,
+  "status": "dnf",
+  "type": "Ironman",
+  "note": "Retirada en la carrera a pie"
+ },
+ {
+  "id": "mds-2022",
+  "category": "staged",
+  "title": "Marathon des Sables",
+  "date": "2022-03-27",
+  "place": "Desierto del Sáhara",
+  "country": "Marruecos",
+  "code": "MA",
+  "coordinates": {
+   "lat": 31.16,
+   "lng": -4.26
+  },
+  "distance": 250,
+  "time": "45:33:52",
+  "status": "ok",
+  "highlight": true,
+  "stages": [
+   {
+    "date": "2022-03-27",
+    "distance": 32.3,
+    "time": "4:39:22",
+    "elevation": 274
+   },
+   {
+    "date": "2022-03-28",
+    "distance": 45.0,
+    "time": "7:13:13",
+    "elevation": 741
+   },
+   {
+    "date": "2022-03-29",
+    "distance": 33.6,
+    "time": "6:37:25",
+    "elevation": 1123
+   },
+   {
+    "date": "2022-03-30",
+    "distance": 98.9,
+    "time": "20:01:56",
+    "elevation": 1208
+   },
+   {
+    "date": "2022-04-01",
+    "distance": 42.3,
+    "time": "7:00:38",
+    "elevation": 423
+   },
+   {
+    "date": "2022-04-02",
+    "distance": 7.0,
+    "time": "1:46:29",
+    "elevation": 107
+   }
+  ],
+  "image": "./assets/images/mds2022.jpg",
+  "photos": [
+   {
+    "url": "./assets/images/mds2022/mds-1.jpg",
+    "caption": "Nuestra haima"
+   },
+   {
+    "url": "./assets/images/mds2022/mds-2.jpg",
+    "caption": "Con el gran Fulvio Villano"
+   }
+  ]
+ },
+ {
+  "id": "nyc-virtual-marathon-2021",
+  "category": "marathon",
+  "title": "NYC Virtual Marathon",
+  "date": "2021-11-07",
+  "place": "Llucmajor, Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.49,
+   "lng": 2.89
+  },
+  "distance": 42.195,
+  "time": "3:28:54",
+  "status": "ok",
+  "type": "Virtual",
+  "elevation": 435
+ },
+ {
+  "id": "mallorca-140-6-relevos-2021",
+  "category": "triathlon",
+  "title": "Mallorca 140.6 (relevos)",
+  "date": "2021-09-25",
+  "place": "Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.85,
+   "lng": 3.12
+  },
+  "distance": 91,
+  "time": "3:35:28",
+  "status": "ok",
+  "type": "Relevos",
+  "note": "Campeón por equipos (natación y ciclismo)",
+  "highlight": true,
+  "elevation": 495
+ },
+ {
+  "id": "24-horas-de-villenave-d-ornon-2021",
+  "category": "ultra",
+  "title": "24 Horas de Villenave-d'Ornon",
+  "date": "2021-08-28",
+  "place": "Villenave-d'Ornon",
+  "country": "Francia",
+  "code": "FR",
+  "coordinates": {
+   "lat": 44.78,
+   "lng": -0.55
+  },
+  "distance": 170.78,
+  "time": "24:00:00",
+  "status": "ok",
+  "type": "Por tiempo",
+  "note": "Subcampeón de su categoría de edad",
+  "highlight": true
+ },
+ {
+  "id": "comrades-virtual-race-2021",
+  "category": "ultra",
+  "title": "Comrades Virtual Race",
+  "date": "2021-06-13",
+  "place": "Llucmajor, Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.49,
+   "lng": 2.89
+  },
+  "distance": 45,
+  "time": "4:38:45",
+  "status": "ok",
+  "type": "Virtual",
+  "elevation": 190
+ },
+ {
+  "id": "triatlon-sprint-pollen-a-2021",
+  "category": "triathlon",
+  "title": "Triatlón Sprint Pollença",
+  "date": "2021-05-30",
+  "place": "Port de Pollença, Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.91,
+   "lng": 3.08
+  },
+  "distance": 25.75,
+  "time": "1:21:19",
+  "status": "ok",
+  "type": "Sprint",
+  "note": "Campeonato Balear",
+  "elevation": 177
+ },
+ {
+  "id": "formentera-all-round-trail-2021",
+  "category": "ultra",
+  "title": "Formentera All Round Trail",
+  "date": "2021-05-15",
+  "place": "Formentera",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 38.7,
+   "lng": 1.45
+  },
+  "distance": 72.5,
+  "time": "9:59:47",
+  "status": "ok",
+  "elevation": 1220
+ },
+ {
+  "id": "maraton-llucmajor-palma-2020",
+  "category": "marathon",
+  "title": "Maratón Llucmajor – Palma",
+  "date": "2020-12-07",
+  "place": "Llucmajor, Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.49,
+   "lng": 2.89
+  },
+  "distance": 42.195,
+  "time": "3:40:39",
+  "status": "ok",
+  "type": "Por su cuenta",
+  "note": "Corrido en solitario, sin prueba oficial",
+  "elevation": 446
+ },
+ {
+  "id": "duatlon-de-sa-pobla-2019",
+  "category": "triathlon",
+  "title": "Duatlón de Sa Pobla",
+  "date": "2019-12-15",
+  "place": "Sa Pobla, Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.77,
+   "lng": 3.02
+  },
+  "distance": null,
+  "time": "1:29:38",
+  "status": "ok",
+  "type": "Duatlón",
+  "elevation": 199
+ },
+ {
+  "id": "rock-n-roll-las-vegas-2019",
+  "category": "marathon",
+  "title": "Rock ’n’ Roll Las Vegas",
+  "date": "2019-11-17",
+  "place": "Las Vegas",
+  "country": "Estados Unidos",
+  "code": "US",
+  "coordinates": {
+   "lat": 36.11,
+   "lng": -115.17
+  },
+  "distance": 42.195,
+  "time": "3:38:12",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 24,
+  "elevation": 94
+ },
+ {
+  "id": "polar-circle-marathon-2019",
+  "category": "marathon",
+  "title": "Polar Circle Marathon",
+  "date": "2019-10-26",
+  "place": "Kangerlussuaq",
+  "country": "Groenlandia",
+  "code": "GL",
+  "coordinates": {
+   "lat": 67.01,
+   "lng": -50.69
+  },
+  "distance": 42.195,
+  "time": "4:08:14",
+  "status": "ok",
+  "type": "Hielo y nieve",
+  "number": 23,
+  "elevation": 690
+ },
+ {
+  "id": "triatlon-olimpico-de-palma-2019",
+  "category": "triathlon",
+  "title": "Triatlón Olímpico de Palma",
+  "date": "2019-09-08",
+  "place": "Palma de Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.57,
+   "lng": 2.65
+  },
+  "distance": 51.5,
+  "time": "2:19:43",
+  "status": "ok",
+  "type": "Olímpico",
+  "elevation": 173
+ },
+ {
+  "id": "triatlon-nocturno-sa-pobla-2019",
+  "category": "triathlon",
+  "title": "Triatlón Nocturno Sa Pobla",
+  "date": "2019-08-31",
+  "place": "Sa Pobla, Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.77,
+   "lng": 3.02
+  },
+  "distance": null,
+  "time": "1:05:40",
+  "status": "ok",
+  "type": "Sprint",
+  "elevation": 48
+ },
+ {
+  "id": "triatlon-sprint-andratx-2019",
+  "category": "triathlon",
+  "title": "Triatlón Sprint Andratx",
+  "date": "2019-06-16",
+  "place": "Andratx, Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.55,
+   "lng": 2.39
+  },
+  "distance": 25.75,
+  "time": null,
+  "status": "dnf",
+  "type": "Sprint"
+ },
+ {
+  "id": "total-tri-mallorca-2019",
+  "category": "triathlon",
+  "title": "Total Tri Mallorca",
+  "date": "2019-06-02",
+  "place": "Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.85,
+   "lng": 3.12
+  },
+  "distance": 51.5,
+  "time": "2:35:56",
+  "status": "ok",
+  "type": "Olímpico",
+  "elevation": 505
+ },
+ {
+  "id": "costa-brava-stage-run-2019",
+  "category": "staged",
+  "title": "Costa Brava Stage Run",
+  "date": "2019-05-03",
+  "place": "Costa Brava, Girona",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 41.9,
+   "lng": 3.15
+  },
+  "distance": 125,
+  "time": "20:31:24",
+  "status": "ok",
+  "stages": [
+   {
+    "date": "2019-05-03",
+    "distance": 22.5,
+    "time": "3:02:21",
+    "elevation": 1003
+   },
+   {
+    "date": "2019-05-04",
+    "distance": 58.6,
+    "time": "9:23:27",
+    "elevation": 2500
+   },
+   {
+    "date": "2019-05-05",
+    "distance": 55.2,
+    "time": "8:04:35",
+    "elevation": 2389
+   }
+  ]
+ },
+ {
+  "id": "rovaniemi-300-2019",
+  "category": "ultra",
+  "title": "Rovaniemi 300",
+  "date": "2019-02-23",
+  "place": "Rovaniemi",
+  "country": "Finlandia",
+  "code": "FI",
+  "coordinates": {
+   "lat": 66.5,
+   "lng": 25.73
+  },
+  "distance": 300,
+  "time": null,
+  "status": "dnf",
+  "note": "Retirada en el km 150"
+ },
+ {
+  "id": "maraton-de-atenas-2018",
+  "category": "marathon",
+  "title": "Maratón de Atenas",
+  "date": "2018-11-11",
+  "place": "Atenas",
+  "country": "Grecia",
+  "code": "GR",
+  "coordinates": {
+   "lat": 37.97,
+   "lng": 23.74
+  },
+  "distance": 42.195,
+  "time": "3:34:29",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 22,
+  "elevation": 467
+ },
+ {
+  "id": "fire-ice-ultra-2018",
+  "category": "staged",
+  "title": "Fire & Ice Ultra",
+  "date": "2018-08-27",
+  "place": "Islandia",
+  "country": "Islandia",
+  "code": "IS",
+  "coordinates": {
+   "lat": 65.6,
+   "lng": -16.9
+  },
+  "distance": 250,
+  "time": "29:29:53",
+  "status": "ok",
+  "stages": [
+   {
+    "date": "2018-08-27",
+    "distance": 36.5,
+    "time": "3:39:52",
+    "elevation": 725
+   },
+   {
+    "date": "2018-08-28",
+    "distance": 41.8,
+    "time": "5:22:12",
+    "elevation": 401
+   },
+   {
+    "date": "2018-08-29",
+    "distance": 42.8,
+    "time": "5:21:37",
+    "elevation": 628
+   },
+   {
+    "date": "2018-08-30",
+    "distance": 70.5,
+    "time": "8:52:37",
+    "elevation": 184
+   },
+   {
+    "date": "2018-08-31",
+    "distance": 38.9,
+    "time": "3:48:33",
+    "elevation": 116
+   },
+   {
+    "date": "2018-09-01",
+    "distance": 19.0,
+    "time": "2:24:38",
+    "elevation": 243
+   }
+  ],
+  "image": "./assets/images/fire-ice-ultra.jpg"
+ },
+ {
+  "id": "ironman-frankfurt-2018",
+  "category": "triathlon",
+  "title": "Ironman Frankfurt",
+  "date": "2018-07-08",
+  "place": "Fráncfort",
+  "country": "Alemania",
+  "code": "DE",
+  "coordinates": {
+   "lat": 50.11,
+   "lng": 8.68
+  },
+  "distance": 226,
+  "time": "12:28:36",
+  "status": "ok",
+  "type": "Ironman",
+  "note": "Campeonato de Europa",
+  "highlight": true,
+  "segments": [
+   {
+    "name": "Natación",
+    "time": "1:14"
+   },
+   {
+    "name": "Ciclismo",
+    "time": "6:17"
+   },
+   {
+    "name": "Carrera",
+    "time": "4:40"
+   }
+  ],
+  "elevation": 1747,
+  "image": "./assets/images/frankfurt-ironman.jpeg"
+ },
+ {
+  "id": "comrades-marathon-2018",
+  "category": "ultra",
+  "title": "Comrades Marathon",
+  "date": "2018-06-10",
+  "place": "Durban – Pietermaritzburg",
+  "country": "Sudáfrica",
+  "code": "ZA",
+  "coordinates": {
+   "lat": -29.75,
+   "lng": 30.7
+  },
+  "distance": 90,
+  "time": "9:30:54",
+  "status": "ok",
+  "elevation": 1492
+ },
+ {
+  "id": "triatlon-olimpico-mallorca-2018",
+  "category": "triathlon",
+  "title": "Triatlón Olímpico Mallorca",
+  "date": "2018-05-05",
+  "place": "Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.85,
+   "lng": 3.12
+  },
+  "distance": 51.5,
+  "time": "2:21:30",
+  "status": "ok",
+  "type": "Olímpico",
+  "elevation": 272
+ },
+ {
+  "id": "maraton-de-paris-2018",
+  "category": "marathon",
+  "title": "Maratón de París",
+  "date": "2018-04-08",
+  "place": "París",
+  "country": "Francia",
+  "code": "FR",
+  "coordinates": {
+   "lat": 48.87,
+   "lng": 2.31
+  },
+  "distance": 42.195,
+  "time": "3:33:46",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 21,
+  "elevation": 380
+ },
+ {
+  "id": "powerman-mallorca-2018",
+  "category": "triathlon",
+  "title": "Powerman Mallorca",
+  "date": "2018-02-17",
+  "place": "Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.85,
+   "lng": 3.12
+  },
+  "distance": null,
+  "time": "1:36:14",
+  "status": "ok",
+  "type": "Duatlón",
+  "elevation": 268
+ },
+ {
+  "id": "long-course-weekend-mallorca-2017",
+  "category": "triathlon",
+  "title": "Long Course Weekend Mallorca",
+  "date": "2017-11-04",
+  "place": "Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.85,
+   "lng": 3.12
+  },
+  "distance": 185.8,
+  "time": null,
+  "status": "ok",
+  "type": "Larga distancia",
+  "note": "Tres pruebas en tres días",
+  "segments": [
+   {
+    "name": "Natación",
+    "time": "1:08:50"
+   },
+   {
+    "name": "Ciclismo",
+    "time": "5:18:05"
+   },
+   {
+    "name": "Carrera",
+    "time": "0:42:48"
+   }
+  ]
+ },
+ {
+  "id": "24-horas-de-vigo-2017",
+  "category": "ultra",
+  "title": "24 Horas de Vigo",
+  "date": "2017-08-26",
+  "place": "Vigo",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 42.23,
+   "lng": -8.72
+  },
+  "distance": 163,
+  "time": "24:00:00",
+  "status": "ok",
+  "type": "Por tiempo",
+  "elevation": 219
+ },
+ {
+  "id": "101-km-de-ronda-2017",
+  "category": "ultra",
+  "title": "101 km de Ronda",
+  "date": "2017-05-13",
+  "place": "Ronda, Málaga",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 36.74,
+   "lng": -5.17
+  },
+  "distance": 101,
+  "time": "13:18:12",
+  "status": "ok",
+  "elevation": 2314
+ },
+ {
+  "id": "maraton-de-roma-2017",
+  "category": "marathon",
+  "title": "Maratón de Roma",
+  "date": "2017-04-02",
+  "place": "Roma",
+  "country": "Italia",
+  "code": "IT",
+  "coordinates": {
+   "lat": 41.89,
+   "lng": 12.49
+  },
+  "distance": 42.195,
+  "time": "3:20:08",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 20,
+  "elevation": 440
+ },
+ {
+  "id": "rovaniemi-66-2017",
+  "category": "ultra",
+  "title": "Rovaniemi 66",
+  "date": "2017-02-18",
+  "place": "Rovaniemi",
+  "country": "Finlandia",
+  "code": "FI",
+  "coordinates": {
+   "lat": 66.5,
+   "lng": 25.73
+  },
+  "distance": 66,
+  "time": "6:59:00",
+  "status": "ok",
+  "note": "1.º de la general y récord de la prueba",
+  "highlight": true,
+  "elevation": 375
+ },
+ {
+  "id": "maraton-de-miami-2017",
+  "category": "marathon",
+  "title": "Maratón de Miami",
+  "date": "2017-01-29",
+  "place": "Miami",
+  "country": "Estados Unidos",
+  "code": "US",
+  "coordinates": {
+   "lat": 25.78,
+   "lng": -80.19
+  },
+  "distance": 42.195,
+  "time": "3:08:48",
+  "status": "ok",
+  "type": "Asfalto",
+  "note": "Mejor marca personal en maratón",
+  "number": 19,
+  "highlight": true,
+  "elevation": 53
+ },
+ {
+  "id": "duatlon-de-sa-pobla-2016",
+  "category": "triathlon",
+  "title": "Duatlón de Sa Pobla",
+  "date": "2016-12-04",
+  "place": "Sa Pobla, Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.77,
+   "lng": 3.02
+  },
+  "distance": null,
+  "time": "1:20:39",
+  "status": "ok",
+  "type": "Duatlón",
+  "elevation": 231
+ },
+ {
+  "id": "maraton-de-dublin-2016",
+  "category": "marathon",
+  "title": "Maratón de Dublín",
+  "date": "2016-10-30",
+  "place": "Dublín",
+  "country": "Irlanda",
+  "code": "IE",
+  "coordinates": {
+   "lat": 53.34,
+   "lng": -6.25
+  },
+  "distance": 42.195,
+  "time": "3:26:49",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 18,
+  "elevation": 208
+ },
+ {
+  "id": "half-menorca-2016",
+  "category": "triathlon",
+  "title": "Half Menorca",
+  "date": "2016-09-18",
+  "place": "Menorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.98,
+   "lng": 4.09
+  },
+  "distance": 113,
+  "time": "5:12:56",
+  "status": "ok",
+  "type": "Media distancia",
+  "elevation": 1843
+ },
+ {
+  "id": "triatlon-olimpico-de-palma-2016",
+  "category": "triathlon",
+  "title": "Triatlón Olímpico de Palma",
+  "date": "2016-09-04",
+  "place": "Palma de Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.57,
+   "lng": 2.65
+  },
+  "distance": 51.5,
+  "time": "2:14:46",
+  "status": "ok",
+  "type": "Olímpico",
+  "elevation": 594
+ },
+ {
+  "id": "triatlon-can-picafort-2016",
+  "category": "triathlon",
+  "title": "Triatlón Can Picafort",
+  "date": "2016-08-07",
+  "place": "Can Picafort, Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.76,
+   "lng": 3.15
+  },
+  "distance": 25.75,
+  "time": "1:15:22",
+  "status": "ok",
+  "type": "Sprint",
+  "elevation": 374
+ },
+ {
+  "id": "rovaniemi-300-2016",
+  "category": "ultra",
+  "title": "Rovaniemi 300",
+  "date": "2016-02-20",
+  "place": "Rovaniemi",
+  "country": "Finlandia",
+  "code": "FI",
+  "coordinates": {
+   "lat": 66.5,
+   "lng": 25.73
+  },
+  "distance": 308,
+  "time": null,
+  "status": "dnf",
+  "note": "Retirada en el km 40"
+ },
+ {
+  "id": "maraton-de-malaga-2015",
+  "category": "marathon",
+  "title": "Maratón de Málaga",
+  "date": "2015-12-06",
+  "place": "Málaga",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 36.72,
+   "lng": -4.42
+  },
+  "distance": 42.195,
+  "time": "3:28:50",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 17,
+  "elevation": 107
+ },
+ {
+  "id": "canal-de-castilla-ultra-race-2015",
+  "category": "ultra",
+  "title": "Canal de Castilla Ultra Race",
+  "date": "2015-10-03",
+  "place": "Canal de Castilla, Palencia",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 42.2,
+   "lng": -4.5
+  },
+  "distance": 110,
+  "time": "13:01:33",
+  "status": "ok",
+  "elevation": 275
+ },
+ {
+  "id": "comrades-marathon-2015",
+  "category": "ultra",
+  "title": "Comrades Marathon",
+  "date": "2015-05-31",
+  "place": "Durban – Pietermaritzburg",
+  "country": "Sudáfrica",
+  "code": "ZA",
+  "coordinates": {
+   "lat": -29.75,
+   "lng": 30.7
+  },
+  "distance": 90,
+  "time": "9:12:33",
+  "status": "ok",
+  "elevation": 1734
+ },
+ {
+  "id": "maraton-de-magaluf-2015",
+  "category": "marathon",
+  "title": "Maratón de Magaluf",
+  "date": "2015-03-01",
+  "place": "Magaluf, Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.51,
+   "lng": 2.53
+  },
+  "distance": 42.195,
+  "time": "3:25:40",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 16,
+  "elevation": 233
+ },
+ {
+  "id": "100-millas-de-berlin-2014",
+  "category": "ultra",
+  "title": "100 Millas de Berlín",
+  "date": "2014-08-16",
+  "place": "Berlín",
+  "country": "Alemania",
+  "code": "DE",
+  "coordinates": {
+   "lat": 52.52,
+   "lng": 13.4
+  },
+  "distance": 160.9,
+  "time": "22:34:27",
+  "status": "ok",
+  "elevation": 373
+ },
+ {
+  "id": "maraton-de-montana-galarleiz-2014",
+  "category": "marathon",
+  "title": "Maratón de Montaña Galarleiz",
+  "date": "2014-07-20",
+  "place": "Zalla, Vizcaya",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 43.21,
+   "lng": -3.13
+  },
+  "distance": 42.195,
+  "time": "5:40:00",
+  "status": "ok",
+  "type": "Montaña",
+  "elevation": 1700
+ },
+ {
+  "id": "cami-de-cavalls-2014",
+  "category": "ultra",
+  "title": "Camí de Cavalls",
+  "date": "2014-05-16",
+  "place": "Menorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.98,
+   "lng": 4.09
+  },
+  "distance": 185,
+  "time": "34:40:00",
+  "status": "ok"
+ },
+ {
+  "id": "maraton-de-zurich-2014",
+  "category": "marathon",
+  "title": "Maratón de Zúrich",
+  "date": "2014-04-06",
+  "place": "Zúrich",
+  "country": "Suiza",
+  "code": "CH",
+  "coordinates": {
+   "lat": 47.37,
+   "lng": 8.54
+  },
+  "distance": 42.195,
+  "time": "3:29:54",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 15,
+  "elevation": 619
+ },
+ {
+  "id": "maraton-de-barcelona-2014",
+  "category": "marathon",
+  "title": "Maratón de Barcelona",
+  "date": "2014-03-16",
+  "place": "Barcelona",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 41.37,
+   "lng": 2.15
+  },
+  "distance": 42.195,
+  "time": "3:35:10",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 14,
+  "elevation": 657
+ },
+ {
+  "id": "rovaniemi-150-arctic-winter-race-2014",
+  "category": "ultra",
+  "title": "Rovaniemi 150 Arctic Winter Race",
+  "date": "2014-02-15",
+  "place": "Rovaniemi",
+  "country": "Finlandia",
+  "code": "FI",
+  "coordinates": {
+   "lat": 66.5,
+   "lng": 25.73
+  },
+  "distance": 150,
+  "time": "37:03:00",
+  "status": "ok",
+  "elevation": 1080
+ },
+ {
+  "id": "maraton-de-valencia-2013",
+  "category": "marathon",
+  "title": "Maratón de Valencia",
+  "date": "2013-11-17",
+  "place": "Valencia",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.47,
+   "lng": -0.38
+  },
+  "distance": 42.195,
+  "time": "3:16:19",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 13,
+  "elevation": 559
+ },
+ {
+  "id": "maraton-de-palma-de-mallorca-2013",
+  "category": "marathon",
+  "title": "Maratón de Palma de Mallorca",
+  "date": "2013-10-20",
+  "place": "Palma de Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.57,
+   "lng": 2.65
+  },
+  "distance": 42.195,
+  "time": "3:24:44",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 12,
+  "elevation": 591
+ },
+ {
+  "id": "madrid-segovia-2013",
+  "category": "ultra",
+  "title": "Madrid – Segovia",
+  "date": "2013-09-21",
+  "place": "Madrid – Segovia",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 40.75,
+   "lng": -3.95
+  },
+  "distance": 102,
+  "time": "14:42:59",
+  "status": "ok",
+  "elevation": 2834
+ },
+ {
+  "id": "cami-de-cavalls-2013",
+  "category": "ultra",
+  "title": "Camí de Cavalls",
+  "date": "2013-05-17",
+  "place": "Menorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.98,
+   "lng": 4.09
+  },
+  "distance": 185,
+  "time": null,
+  "status": "dnf"
+ },
+ {
+  "id": "ultra-trail-serra-de-tramuntana-2013",
+  "category": "ultra",
+  "title": "Ultra Trail Serra de Tramuntana",
+  "date": "2013-04-20",
+  "place": "Serra de Tramuntana, Mallorca",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.8,
+   "lng": 2.8
+  },
+  "distance": 112,
+  "time": "20:50:39",
+  "status": "ok",
+  "elevation": 4868
+ },
+ {
+  "id": "eco-trail-de-paris-2013",
+  "category": "ultra",
+  "title": "Eco Trail de París",
+  "date": "2013-03-16",
+  "place": "París",
+  "country": "Francia",
+  "code": "FR",
+  "coordinates": {
+   "lat": 48.87,
+   "lng": 2.31
+  },
+  "distance": 80,
+  "time": "10:12:15",
+  "status": "ok",
+  "elevation": 1706
+ },
+ {
+  "id": "maraton-de-sevilla-2013",
+  "category": "marathon",
+  "title": "Maratón de Sevilla",
+  "date": "2013-02-24",
+  "place": "Sevilla",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 37.42,
+   "lng": -6.0
+  },
+  "distance": 42.195,
+  "time": "3:49:12",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 11,
+  "elevation": 475
+ },
+ {
+  "id": "6-horas-de-valencia-2013",
+  "category": "ultra",
+  "title": "6 Horas de Valencia",
+  "date": "2013-02-03",
+  "place": "Valencia",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.47,
+   "lng": -0.38
+  },
+  "distance": 63.088,
+  "time": "6:00:00",
+  "status": "ok",
+  "type": "Por tiempo",
+  "elevation": 703
+ },
+ {
+  "id": "maraton-de-amsterdam-2012",
+  "category": "marathon",
+  "title": "Maratón de Ámsterdam",
+  "date": "2012-10-21",
+  "place": "Ámsterdam",
+  "country": "Países Bajos",
+  "code": "NL",
+  "coordinates": {
+   "lat": 52.34,
+   "lng": 4.85
+  },
+  "distance": 42.195,
+  "time": "3:50:52",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 10,
+  "elevation": 494
+ },
+ {
+  "id": "marathon-du-medoc-2012",
+  "category": "marathon",
+  "title": "Marathon du Médoc",
+  "date": "2012-09-08",
+  "place": "Pauillac, Médoc",
+  "country": "Francia",
+  "code": "FR",
+  "coordinates": {
+   "lat": 45.2,
+   "lng": -0.75
+  },
+  "distance": 42.195,
+  "time": "6:21:40",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 9,
+  "elevation": 228
+ },
+ {
+  "id": "subida-al-pico-veleta-2012",
+  "category": "ultra",
+  "title": "Subida al Pico Veleta",
+  "date": "2012-08-05",
+  "place": "Granada",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 37.06,
+   "lng": -3.37
+  },
+  "distance": 50,
+  "time": "6:27:17",
+  "status": "ok",
+  "elevation": 2673
+ },
+ {
+  "id": "100-km-de-colmenar-viejo-2012",
+  "category": "ultra",
+  "title": "100 km de Colmenar Viejo",
+  "date": "2012-06-09",
+  "place": "Colmenar Viejo, Madrid",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 40.66,
+   "lng": -3.77
+  },
+  "distance": 100,
+  "time": "14:23:27",
+  "status": "ok",
+  "elevation": 2053
+ },
+ {
+  "id": "maraton-de-aguilar-de-campoo-2012",
+  "category": "marathon",
+  "title": "Maratón de Aguilar de Campoo",
+  "date": "2012-05-20",
+  "place": "Aguilar de Campoo, Palencia",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 42.79,
+   "lng": -4.26
+  },
+  "distance": 42.195,
+  "time": "3:33:49",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 8,
+  "elevation": 273
+ },
+ {
+  "id": "maraton-de-boston-2012",
+  "category": "marathon",
+  "title": "Maratón de Boston",
+  "date": "2012-04-16",
+  "place": "Boston",
+  "country": "Estados Unidos",
+  "code": "US",
+  "coordinates": {
+   "lat": 42.35,
+   "lng": -71.08
+  },
+  "distance": 42.195,
+  "time": "4:41:02",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 7,
+  "elevation": 581
+ },
+ {
+  "id": "baikal-ice-marathon-2012",
+  "category": "marathon",
+  "title": "Baikal Ice Marathon",
+  "date": "2012-03-03",
+  "place": "Lago Baikal",
+  "country": "Rusia",
+  "code": "RU",
+  "coordinates": {
+   "lat": 51.85,
+   "lng": 104.86
+  },
+  "distance": 42.195,
+  "time": "4:10:56",
+  "status": "ok",
+  "type": "Hielo y nieve",
+  "number": 6,
+  "elevation": 19
+ },
+ {
+  "id": "6-horas-de-valencia-2012",
+  "category": "ultra",
+  "title": "6 Horas de Valencia",
+  "date": "2012-02-05",
+  "place": "Valencia",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 39.47,
+   "lng": -0.38
+  },
+  "distance": 59.663,
+  "time": "6:00:00",
+  "status": "ok",
+  "type": "Por tiempo",
+  "elevation": 568
+ },
+ {
+  "id": "maraton-de-chicago-2011",
+  "category": "marathon",
+  "title": "Maratón de Chicago",
+  "date": "2011-10-09",
+  "place": "Chicago",
+  "country": "Estados Unidos",
+  "code": "US",
+  "coordinates": {
+   "lat": 41.88,
+   "lng": -87.62
+  },
+  "distance": 42.195,
+  "time": "4:27:49",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 5,
+  "elevation": 39
+ },
+ {
+  "id": "los-10-000-del-soplao-2011",
+  "category": "marathon",
+  "title": "Los 10.000 del Soplao",
+  "date": "2011-05-21",
+  "place": "Cabezón de la Sal, Cantabria",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 43.31,
+   "lng": -4.24
+  },
+  "distance": 42.195,
+  "time": "7:37:07",
+  "status": "ok",
+  "type": "Montaña",
+  "elevation": 1971
+ },
+ {
+  "id": "maraton-de-roterdam-2011",
+  "category": "marathon",
+  "title": "Maratón de Róterdam",
+  "date": "2011-04-10",
+  "place": "Róterdam",
+  "country": "Países Bajos",
+  "code": "NL",
+  "coordinates": {
+   "lat": 51.92,
+   "lng": 4.48
+  },
+  "distance": 42.195,
+  "time": "3:57:16",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 4,
+  "elevation": 341
+ },
+ {
+  "id": "maraton-de-berlin-2010",
+  "category": "marathon",
+  "title": "Maratón de Berlín",
+  "date": "2010-09-26",
+  "place": "Berlín",
+  "country": "Alemania",
+  "code": "DE",
+  "coordinates": {
+   "lat": 52.52,
+   "lng": 13.4
+  },
+  "distance": 42.195,
+  "time": "3:50:51",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 3,
+  "elevation": 163
+ },
+ {
+  "id": "maraton-de-madrid-2010",
+  "category": "marathon",
+  "title": "Maratón de Madrid",
+  "date": "2010-04-25",
+  "place": "Madrid",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 40.42,
+   "lng": -3.69
+  },
+  "distance": 42.195,
+  "time": "4:24:27",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 2
+ },
+ {
+  "id": "maraton-de-nueva-york-2009",
+  "category": "marathon",
+  "title": "Maratón de Nueva York",
+  "date": "2009-11-01",
+  "place": "Nueva York",
+  "country": "Estados Unidos",
+  "code": "US",
+  "coordinates": {
+   "lat": 40.77,
+   "lng": -73.97
+  },
+  "distance": 42.195,
+  "time": "4:06:27",
+  "status": "ok",
+  "type": "Asfalto",
+  "number": 1,
+  "elevation": 169
+ }
+]

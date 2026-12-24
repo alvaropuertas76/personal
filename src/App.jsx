@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Calendar from './pages/Calendar';
@@ -19,7 +19,6 @@ import Marathons from './pages/categories/Marathons';
 import Ultramarathons from './pages/categories/Ultramarathons';
 import StagedUltramarathons from './pages/categories/StagedUltramarathons';
 import Triathlons from './pages/categories/Triathlons';
-import FutureProjects from './pages/categories/FutureProjects';
 import Statistics from './pages/categories/Statistics';
 
 function App() {  
@@ -34,7 +33,7 @@ function App() {
             <Route path="ultramarathons" element={<Ultramarathons />} />
             <Route path="staged-ultramarathons" element={<StagedUltramarathons />} />
             <Route path="triathlons" element={<Triathlons />} />
-            <Route path="future-projects" element={<FutureProjects />} />            
+            <Route path="future-projects" element={<Navigate to="/next-challenges" replace />} />            
             <Route path="statistics" element={<Statistics />} />
             <Route path="race/:id" element={<RaceDetail />} /><Route path="next-challenges" element={<NextChallenges />} />
             <Route path="supporter-zone" element={<SupporterZone />} />            <Route path="social-media" element={<SocialMedia />} />
