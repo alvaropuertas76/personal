@@ -3,9 +3,9 @@
  */
 
 // API key de OpenWeatherMap obtenida de variables de entorno
-const WEATHER_API_KEY = import.meta.env.VITE_OPENWEATHERMAP_API_KEY || process.env.OPENWEATHERMAP_API_KEY || '';
+const WEATHER_API_KEY = import.meta.env.VITE_OPENWEATHERMAP_API_KEY || '';
 if (!WEATHER_API_KEY) {
-  console.error('¡Error! API key de OpenWeatherMap no encontrada. Asegúrate de definir la variable de entorno VITE_OPENWEATHERMAP_API_KEY');
+  console.warn('Sin pronóstico del tiempo: falta VITE_OPENWEATHERMAP_API_KEY en .env.local');
 }
 const WEATHER_API_URL = 'https://api.openweathermap.org/data/2.5/weather';
 
@@ -45,6 +45,8 @@ const weatherCache = {
  * @returns {Promise} - Promesa con los datos del pronóstico
  */
 export const getWeatherForecast = async (location, lang = 'es') => {
+  if (!WEATHER_API_KEY) return null;
+
   try {
     if (!location) {
       console.warn('Ubicación no proporcionada para el pronóstico del tiempo');
@@ -67,7 +69,6 @@ export const getWeatherForecast = async (location, lang = 'es') => {
     const encodedLocation = encodeURIComponent(location);
     const url = `${WEATHER_API_URL}?q=${encodedLocation}&appid=${WEATHER_API_KEY}&units=metric&lang=${lang}`;
     
-    // Mostrar la URL completa para fines de depuración (Recomendación: quita esto en producción)
     // Versión para mostrar en la consola de desarrollo (sin la clave API)
     console.log('URL de la API:', url.replace(WEATHER_API_KEY, 'API_KEY_HIDDEN'));
       const response = await fetch(url);

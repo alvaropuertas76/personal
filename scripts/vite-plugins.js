@@ -24,7 +24,7 @@ export function privateConfig(env) {
 
     if (!password || !apiKey || !calendarId) {
       console.warn(
-        '\n⚠️  Zona privada desactivada: faltan PRIVATE_PASSWORD, GOOGLE_CALENDAR_API_KEY o GOOGLE_CALENDAR_ID.\n'
+        '\n⚠️  Zona privada desactivada: faltan PRIVATE_PASSWORD, GOOGLE_CALENDAR_API_KEY o GOOGLE_CALENDAR_ID en .env.local. El resto de la web funciona igual.\n'
       );
       return null;
     }
