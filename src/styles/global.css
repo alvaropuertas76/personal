@@ -203,7 +203,23 @@ a:focus, button:focus {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* Google Maps container styling */
+/* Mapas de OpenStreetMap en tonos oscuros */
+.map-dark .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.88);
+}
+
+.map-dark .leaflet-control-zoom a,
+.map-dark .leaflet-control-attribution {
+  background-color: theme('colors.surface');
+  border-color: theme('colors.line');
+  color: theme('colors.soft');
+}
+
+.map-dark .leaflet-control-attribution a {
+  color: theme('colors.accent.soft');
+}
+
+/* Map container styling */
 .google-map-container {
   border-radius: 0.5rem;
   transition: all 0.3s ease;

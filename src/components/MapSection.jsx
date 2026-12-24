@@ -1,87 +1,78 @@
 import { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
-import { loadGoogleMaps } from '../utils/googleMaps';
+import 'leaflet/dist/leaflet.css';
+
+// Mapa de OpenStreetMap: no necesita clave ni cuenta.
+const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const ATTRIBUTION =
+  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+const ACCENT = '#f2571d';
 
 function MapSection({ coordinates, title, route }) {
   const container = useRef(null);
-  const [status, setStatus] = useState('loading');
-  const [attempt, setAttempt] = useState(0);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    setStatus('loading');
+    let map = null;
 
-    loadGoogleMaps()
-      .then((maps) => {
+    // La librería solo se descarga al abrir un mapa
+    import('leaflet')
+      .then(({ default: L }) => {
         if (cancelled || !container.current) return;
 
-        const map = new maps.Map(container.current, {
-          center: coordinates,
-          zoom: 10,
-          mapTypeId: 'terrain',
-        });
-        new maps.Marker({ position: coordinates, map, title });
+        map = L.map(container.current, { scrollWheelZoom: false }).setView(coordinates, 10);
+        L.tileLayer(TILES, { maxZoom: 19, attribution: ATTRIBUTION }).addTo(map);
 
         if (route?.length > 1) {
-          new maps.Polyline({
-            path: route,
-            geodesic: true,
-            strokeColor: '#f2571d',
-            strokeOpacity: 1,
-            strokeWeight: 4,
-            map,
-          });
-          const bounds = new maps.LatLngBounds();
-          route.forEach((point) => bounds.extend(point));
-          map.fitBounds(bounds);
+          const line = L.polyline(route, { color: ACCENT, weight: 4 }).addTo(map);
+          map.fitBounds(line.getBounds(), { padding: [24, 24] });
         }
-        setStatus('ready');
+
+        const marker = L.circleMarker(coordinates, {
+          radius: 9,
+          color: '#ffffff',
+          weight: 3,
+          fillColor: ACCENT,
+          fillOpacity: 1,
+        }).addTo(map);
+        if (title) {
+          const label = document.createElement('span');
+          label.textContent = title;
+          marker.bindTooltip(label, { direction: 'top', offset: [0, -8] });
+        }
       })
       .catch((error) => {
-        console.error('No se pudo cargar Google Maps:', error.message);
-        if (!cancelled) setStatus('error');
+        console.error('No se pudo cargar el mapa:', error.message);
+        if (!cancelled) setFailed(true);
       });
 
     return () => {
       cancelled = true;
+      map?.remove();
     };
-  }, [coordinates, title, route, attempt]);
+  }, [coordinates, title, route]);
 
-  const externalMap = `https://www.google.com/maps/search/?api=1&query=${coordinates.lat},${coordinates.lng}`;
+  const externalMap = `https://www.openstreetmap.org/?mlat=${coordinates.lat}&mlon=${coordinates.lng}#map=11/${coordinates.lat}/${coordinates.lng}`;
 
   return (
-    <div className="relative h-96 w-full rounded-lg mb-4 overflow-hidden bg-raised">
-      <div ref={container} className="h-full w-full"></div>
-      {status !== 'ready' && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
-          {status === 'loading' ? (
-            <p>
-              <i className="fas fa-spinner fa-spin mr-2"></i>
-              Cargando el mapa...
-            </p>
-          ) : (
-            <>
-              <p>No se ha podido cargar el mapa.</p>
-              <div className="flex flex-wrap justify-center gap-3">
-                <button
-                  className="px-4 py-2 bg-accent-strong text-white rounded-lg hover:bg-accent transition-colors"
-                  onClick={() => setAttempt((n) => n + 1)}
-                >
-                  Reintentar
-                </button>
-                <a
-                  className="px-4 py-2 border border-line text-ink rounded-lg hover:bg-line transition-colors"
-                  href={externalMap}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Abrir en Google Maps
-                </a>
-              </div>
-            </>
-          )}
+    <div className="mb-4">
+      {failed ? (
+        <div className="h-96 w-full rounded-lg bg-raised flex items-center justify-center">
+          <p>No se ha podido cargar el mapa.</p>
         </div>
+      ) : (
+        // "isolate" evita que el mapa tape el menú al hacer scroll
+        <div ref={container} className="map-dark isolate h-96 w-full rounded-lg bg-raised"></div>
       )}
+      <a
+        className="inline-block mt-3 text-accent-soft hover:text-ink transition-colors"
+        href={externalMap}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Abrir el mapa en grande
+      </a>
     </div>
   );
 }
