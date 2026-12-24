@@ -1,0 +1,151 @@
+{
+ "at": "2026-12-24T15:54:25.973Z",
+ "hoy": "2026-12-24",
+ "anio": 2026,
+ "anual": {
+  "plan": 3522.9,
+  "hechos": 2664.62
+ },
+ "semanas": [
+  {
+   "inicio": "2026-12-21",
+   "plan": 97,
+   "hechos": 25.41,
+   "dias": [
+    {
+     "fecha": "2026-12-21",
+     "texto": "1h de FUERZA + 1h de rodillo",
+     "plan": 0,
+     "hecho": [
+      {
+       "deporte": "Bici",
+       "km": 34.29
+      },
+      {
+       "deporte": "Fuerza"
+      }
+     ]
+    },
+    {
+     "fecha": "2026-12-22",
+     "texto": "1h de rodillo + 90' de cc muy suave (CHALECO 6 KG)",
+     "plan": 15,
+     "hecho": []
+    },
+    {
+     "fecha": "2026-12-23",
+     "texto": "1h de FUERZA + 20' de cc Farlek 10 (2-1) + 10' enfriamiento",
+     "plan": 12,
+     "hecho": [
+      {
+       "deporte": "Carrera",
+       "km": 10
+      }
+     ]
+    },
+    {
+     "fecha": "2026-12-24",
+     "texto": "1h de rodillo + 90'de cc (CHALECO 5,5 KG)",
+     "plan": 15,
+     "hecho": [
+      {
+       "deporte": "Carrera",
+       "km": 15.41
+      }
+     ]
+    },
+    {
+     "fecha": "2026-12-25",
+     "texto": "1h de FUERZA + 1h de rodillo + 1h de paseo con (CHALECO 14 KG)",
+     "plan": 5,
+     "hecho": []
+    },
+    {
+     "fecha": "2026-12-26",
+     "texto": "1h de FUERZA + 2h 30' de cc (CHALECO 6 KG)",
+     "plan": 25,
+     "hecho": []
+    },
+    {
+     "fecha": "2026-12-27",
+     "texto": "2h 30' de cc (CHALECO 6 KG)",
+     "plan": 25,
+     "hecho": []
+    }
+   ]
+  },
+  {
+   "inicio": "2026-12-28",
+   "plan": 46,
+   "hechos": 0,
+   "dias": [
+    {
+     "fecha": "2026-12-28",
+     "texto": "1h de FUERZA + 1h de rodillo",
+     "plan": 0,
+     "hecho": []
+    },
+    {
+     "fecha": "2026-12-29",
+     "texto": "1h de rodillo + 90' de cc muy suave (CHALECO 6 KG)",
+     "plan": 15,
+     "hecho": []
+    },
+    {
+     "fecha": "2026-12-30",
+     "texto": "1h de FUERZA + 20' de cc 2 x 6 kms controlados + 10' enfriamiento",
+     "plan": 16,
+     "hecho": []
+    },
+    {
+     "fecha": "2026-12-31",
+     "texto": "1h de rodillo + 90' de cc muy suave (CHALECO 6 KG)",
+     "plan": 15,
+     "hecho": []
+    }
+   ]
+  }
+ ],
+ "historial": [
+  {
+   "inicio": "2026-11-02",
+   "plan": 71,
+   "hechos": 52.8
+  },
+  {
+   "inicio": "2026-11-09",
+   "plan": 82,
+   "hechos": 36.65
+  },
+  {
+   "inicio": "2026-11-16",
+   "plan": 82,
+   "hechos": 36.02
+  },
+  {
+   "inicio": "2026-11-23",
+   "plan": 94,
+   "hechos": 30.51
+  },
+  {
+   "inicio": "2026-11-30",
+   "plan": 82,
+   "hechos": 74.11
+  },
+  {
+   "inicio": "2026-12-07",
+   "plan": 98,
+   "hechos": 54.46
+  },
+  {
+   "inicio": "2026-12-14",
+   "plan": 78,
+   "hechos": 58.61
+  },
+  {
+   "inicio": "2026-12-21",
+   "plan": 97,
+   "hechos": 25.41
+  }
+ ]
+}
