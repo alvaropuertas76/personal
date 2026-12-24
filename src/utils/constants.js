@@ -13,7 +13,8 @@ export const NAV_LINKS = [
       { name: "Marathons", path: "/marathons", key: "marathons" },
       { name: "Ultramarathons", path: "/ultramarathons", key: "ultramarathons" },
       { name: "Staged Ultramarathons", path: "/staged-ultramarathons", key: "stagedUltramarathons" },
-      { name: "Triathlons", path: "/triathlons", key: "triathlons" }
+      { name: "Triathlons", path: "/triathlons", key: "triathlons" },
+      { name: "World Map", path: "/race-map", key: "raceMap" }
     ]
   },
   { name: "Statistics", path: "/statistics", key: "statistics" },

@@ -68,6 +68,12 @@ Si esos datos no se pueden leer, la web usa los que había en `public/mi-vida-de
   `"image": "./assets/images/archivo.jpg"` (y `"photos": [{"url": "...", "caption": "..."}]` para la galería).
 - Próximas carreras: `src/data/schedule.json`.
 
+## Mapa del mundo
+
+`/race-map` pinta en rojo los países de `src/data/races.json` y sitúa cada carrera con sus coordenadas: al
+añadir una carrera, el mapa se actualiza solo. Los países visitados sin competir se añaden en
+`src/data/visitedCountries.json`. El dibujo (`public/data/mapa-mundi.json`) sale de Natural Earth, de dominio público.
+
 ## Colores
 
 La paleta está en `tailwind.config.js` (`page`, `surface`, `raised`, `line`, `ink`, `soft`, `muted`, `accent`).

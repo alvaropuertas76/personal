@@ -30,6 +30,7 @@ export default {
     ultramarathons: 'Ultramaratones',
     stagedUltramarathons: 'Ultramaratones por Etapas',
     triathlons: 'Triatlones',
+    raceMap: 'Mapa del mundo',
     futureProjects: 'Proyectos Futuros',
     statistics: 'Estadísticas',
   },
