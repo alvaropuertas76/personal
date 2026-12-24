@@ -88,6 +88,23 @@
   "elevation": 403
  },
  {
+  "id": "la-desertica-2025",
+  "category": "ultra",
+  "title": "La Desértica",
+  "date": "2025-10-18",
+  "place": "Almería – Roquetas de Mar",
+  "country": "España",
+  "code": "ES",
+  "coordinates": {
+   "lat": 36.84,
+   "lng": -2.46
+  },
+  "distance": 71.8,
+  "time": "11:05:35",
+  "status": "ok",
+  "elevation": 1947
+ },
+ {
   "id": "atacama-crossing-2025",
   "category": "staged",
   "title": "Atacama Crossing",

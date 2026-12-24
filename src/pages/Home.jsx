@@ -30,7 +30,7 @@ function Home() {
             </div>
             <p className="text-lg text-soft mb-8">
               Passionate about technology and endurance sports, I push boundaries in both professional and athletic life.
-              With over 15 years in software architecture and more than 40 marathons and ultras completed, I believe in
+              With more than 25 years in software and over 50 marathons and ultras completed, I believe in
               the power of persistence, strategic planning, and continuous improvement.
             </p>
             <div className="flex flex-wrap justify-center gap-4">

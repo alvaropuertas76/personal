@@ -103,17 +103,17 @@ export const SITE_METADATA = {
 export const PROFESSIONAL_HIGHLIGHTS = [
   {
     title: "Software Architecture",
-    description: "Designing resilient, scalable systems with over 15 years of experience in enterprise software.",
+    description: "Architecture roles since 2012 in travel, insurance and financial services.",
     icon: "fas fa-drafting-compass"
   },
   {
     title: "Cloud Infrastructure",
-    description: "Building and optimizing AWS and Azure infrastructure for global applications.",
+    description: "Microservices on AWS and Azure with Kubernetes, Kafka and Spring Boot.",
     icon: "fas fa-cloud"
   },
   {
     title: "Technical Leadership",
-    description: "Leading engineering teams with a focus on quality, performance, and continuous delivery.",
+    description: "Currently IT Manager of the Core Engine team at Gekko, part of Accor.",
     icon: "fas fa-users-cog"
   }
 ];

@@ -25,28 +25,9 @@ export default {
   // Professional Life
   professionalLife: {
     title: 'Professional Life',
-    jobTitle: 'Senior Solution and Enterprise Architect',
-    introduction: 'With over 25 years of experience as IT software engineer, and 15 years as IT Architect, I specialize in designing scalable, resilient systems that support mission-critical business operations. My technical expertise spans cloud infrastructure, distributed systems, and enterprise application integration.',
-    careerHighlights: 'Career Highlights',
-    skillsExpertise: 'Skills & Expertise',
-    githubProjects: 'GitHub Projects',
-    githubDescription: 'Explore some of my public projects and contributions on GitHub. From architectural templates and utility libraries to open source contributions, you can find examples of my code and technical approaches.',
-    viewGitHubProfile: 'View GitHub Profile',
     sportsInfluence: 'How Endurance Sports Influences My Work',
     sportsDescription: 'My passion for ultramarathons and endurance sports has significantly shaped my approach to software architecture and leadership:',
-    projects: 'Projects at',
-    close: 'Close',
     downloadCV: 'Download CV',
-    loading: 'Loading data...',
-    error: 'Failed to load data. Please try again later.',
-    
-    // Skills
-    cloudInfrastructure: 'Cloud & Infrastructure',
-    devArchitecture: 'Development & Architecture',
-    devOpsTooling: 'DevOps & Tooling',
-    systemsIntegration: 'Systems Integration',
-    securityCompliance: 'Security & Compliance',
-    leadershipMethodology: 'Leadership & Methodology',
     
     // Sports influence
     strategicPacing: 'Strategic Pacing',

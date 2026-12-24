@@ -37,28 +37,9 @@ export default {
   // Vida Profesional
   professionalLife: {
     title: 'Vida Profesional',
-    jobTitle: 'Arquitecto Senior de Soluciones y Empresarial',
-    introduction: 'Con más de 25 años de experiencia como ingeniero de software y 15 años como Arquitecto IT, me especializo en diseñar sistemas escalables y resilientes que soportan operaciones críticas de negocio. Mi experiencia técnica abarca infraestructura cloud, sistemas distribuidos e integración de aplicaciones empresariales.',
-    careerHighlights: 'Hitos Profesionales',
-    skillsExpertise: 'Habilidades y Conocimientos',
-    githubProjects: 'Proyectos en GitHub',
-    githubDescription: 'Explora algunos de mis proyectos públicos y contribuciones en GitHub. Desde plantillas arquitectónicas y bibliotecas de utilidades hasta contribuciones de código abierto, puedes encontrar ejemplos de mi código y enfoques técnicos.',
-    viewGitHubProfile: 'Ver Perfil de GitHub',
     sportsInfluence: 'Cómo los Deportes de Resistencia Influyen en Mi Trabajo',
     sportsDescription: 'Mi pasión por los ultramaratones y deportes de resistencia ha moldeado significativamente mi enfoque hacia la arquitectura de software y el liderazgo:',
-    projects: 'Proyectos en',
-    close: 'Cerrar',
     downloadCV: 'Descargar CV',
-    loading: 'Cargando datos...',
-    error: 'Error al cargar los datos. Por favor, inténtalo de nuevo más tarde.',
-    
-    // Habilidades
-    cloudInfrastructure: 'Cloud e Infraestructura',
-    devArchitecture: 'Desarrollo y Arquitectura',
-    devOpsTooling: 'DevOps y Herramientas',
-    systemsIntegration: 'Integración de Sistemas',
-    securityCompliance: 'Seguridad y Cumplimiento',
-    leadershipMethodology: 'Liderazgo y Metodología',
     
     // Influencia deportiva
     strategicPacing: 'Ritmo Estratégico',
