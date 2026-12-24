@@ -37,7 +37,7 @@ function SupporterZone() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-accent"></div>
       </div>
     );
   }
@@ -54,7 +54,7 @@ function SupporterZone() {
   }
 
   return (
-    <div className="bg-gray-50 min-h-screen py-8">
+    <div className="bg-page min-h-screen py-8">
       <div className="container mx-auto px-4">
         <h1 className="text-3xl font-bold text-center mb-8">
           {language === 'es' ? 'Zona de Soporte' : 'Supporter Zone'}
@@ -73,14 +73,14 @@ function SupporterZone() {
           
           <div className="space-y-8">
             {supportData.supportEntries.map((entry) => (
-              <div key={entry.id} className="bg-white rounded-lg shadow-md overflow-hidden">
-                <div className="bg-blue-600 text-white py-3 px-4">
+              <div key={entry.id} className="bg-surface rounded-lg shadow-md overflow-hidden">
+                <div className="bg-accent-strong text-white py-3 px-4">
                   <h3 className="text-xl font-medium">{entry.raceTitle}</h3>
                 </div>
                 <div className="p-6">
-                  <p className="text-gray-700 mb-4">{entry.supportText}</p>
+                  <p className="text-soft mb-4">{entry.supportText}</p>
                   <div className="text-right">
-                    <span className="text-sm text-gray-500 italic">
+                    <span className="text-sm text-muted italic">
                       {language === 'es' ? 'Apoyo de: ' : 'Support from: '}
                       <strong>{entry.supporterName}</strong>
                     </span>
@@ -91,7 +91,7 @@ function SupporterZone() {
           </div>
           
           <div className="mt-10 text-center">
-            <p className="text-gray-600">
+            <p className="text-muted">
               {language === 'es' ? 
                 'Esta sección está dedicada a todas las personas que me han apoyado a lo largo de mis desafíos deportivos.' : 
                 'This section is dedicated to all those who have supported me throughout my sporting challenges.'}

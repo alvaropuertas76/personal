@@ -29,17 +29,17 @@ function LanguageSelector() {
             src={flags[language]} 
             alt={language === 'es' ? 'Español' : 'English'}
             title={language === 'es' ? 'Español' : 'English'}
-            className="w-6 h-auto"
+            className="w-6 h-auto max-w-none"
           />
         </button>
 
         {isOpen && (
-          <div className="absolute right-0 mt-2 w-40 bg-white rounded-md shadow-lg z-50">
+          <div className="absolute right-0 mt-2 w-40 bg-surface rounded-md shadow-lg z-50">
             <div className="py-1">
               <button
                 onClick={() => handleLanguageChange('es')}
                 className={`flex items-center px-4 py-2 text-sm w-full text-left ${
-                  language === 'es' ? 'bg-gray-100 font-medium' : 'hover:bg-gray-50'
+                  language === 'es' ? 'bg-raised font-medium' : 'hover:bg-raised'
                 }`}
               >
                 <img 
@@ -51,7 +51,7 @@ function LanguageSelector() {
               <button
                 onClick={() => handleLanguageChange('en')}
                 className={`flex items-center px-4 py-2 text-sm w-full text-left ${
-                  language === 'en' ? 'bg-gray-100 font-medium' : 'hover:bg-gray-50'
+                  language === 'en' ? 'bg-raised font-medium' : 'hover:bg-raised'
                 }`}
               >
                 <img 
@@ -66,7 +66,7 @@ function LanguageSelector() {
       </div>
       <Link 
         to="/private"
-        className="text-gray-700 hover:text-blue-600 transition text-sm font-medium"
+        className="text-soft hover:text-accent-soft transition text-sm font-medium"
       >
         {t?.common?.private || "Privado"}
       </Link>

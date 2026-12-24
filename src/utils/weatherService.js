@@ -68,7 +68,6 @@ export const getWeatherForecast = async (location, lang = 'es') => {
     const url = `${WEATHER_API_URL}?q=${encodedLocation}&appid=${WEATHER_API_KEY}&units=metric&lang=${lang}`;
     
     // Mostrar la URL completa para fines de depuración (Recomendación: quita esto en producción)
-    console.log('URL completa de la API:', url);
     // Versión para mostrar en la consola de desarrollo (sin la clave API)
     console.log('URL de la API:', url.replace(WEATHER_API_KEY, 'API_KEY_HIDDEN'));
       const response = await fetch(url);

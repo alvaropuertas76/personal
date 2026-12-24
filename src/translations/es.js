@@ -6,6 +6,8 @@ export default {
     professionalLife: 'Vida Profesional',
     nextChallenges: 'Próximos Retos',
     calendar: 'Calendario',
+    races: 'Carreras',
+    statistics: 'Estadísticas',
     supporterZone: 'Zona de Soporte',
     socialMedia: 'Redes Sociales'
   },
@@ -116,6 +118,12 @@ export default {
   // Estadísticas
   statistics: {
     title: 'Estadísticas de Carrera',
+    summaryTitle: 'Mi vida deportiva en cifras',
+    summaryDistance: 'km en total',
+    summaryRunning: 'km corriendo',
+    summaryHours: 'horas de actividad',
+    summaryActivities: 'actividades',
+    summaryLink: 'Ver todas las estadísticas',
     yearlyDistanceTitle: 'Kilómetros Corridos por Año',
     kilometersPerYear: 'Kilómetros por Año',
     totalStats: 'Estadísticas Totales',
@@ -144,7 +152,11 @@ export default {
     error: 'Contraseña incorrecta',
     calendar: 'Calendario de Entrenamiento',
     loading: 'Cargando calendario...',
-    calendarError: 'Error al cargar el calendario'
+    calendarError: 'Error al cargar el calendario',
+    notConfigured: 'La zona privada no está configurada en esta versión de la web.',
+    checking: 'Comprobando...',
+    empty: 'No hay eventos próximos.',
+    logout: 'Salir'
   },
 
     // Añade más secciones según necesites para otras páginas

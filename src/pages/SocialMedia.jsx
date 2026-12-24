@@ -16,7 +16,7 @@ function SocialMedia() {
         </h2>
         
         <div className="flex justify-center mb-6">
-          <div className="instagram-embed bg-white rounded-lg shadow-md overflow-hidden max-w-3xl w-full">
+          <div className="instagram-embed bg-surface rounded-lg shadow-md overflow-hidden max-w-3xl w-full">
             <iframe
               title="Instagram Feed"
               src="https://www.instagram.com/alvaropuertas76/embed"

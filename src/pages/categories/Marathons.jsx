@@ -171,31 +171,31 @@ function Marathons() {
   }, [marathons, filterYear, sortBy, searchQuery]);
 
   return (
-    <div className="bg-gray-50 min-h-screen">
+    <div className="bg-page min-h-screen">
       <div className="container mx-auto py-12 px-4">
         <h1 className="text-3xl font-bold text-center mb-2">Marathon Races</h1>
-        <p className="text-center text-gray-600 mb-8">Classic 42.2km races from around the world</p>
+        <p className="text-center text-muted mb-8">Classic 42.2km races from around the world</p>
 
         {/* Filters and Search */}
-        <div className="bg-white rounded-lg shadow-soft p-4 mb-8">
+        <div className="bg-surface rounded-lg shadow-soft p-4 mb-8">
           <div className="flex flex-wrap gap-4">
             <div className="flex-1 min-w-[200px]">
-              <label htmlFor="search" className="block text-sm font-medium text-gray-700 mb-1">Search</label>
+              <label htmlFor="search" className="block text-sm font-medium text-soft mb-1">Search</label>
               <input 
                 type="text" 
                 id="search"
                 placeholder="Search by name or location..." 
-                className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-line rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
             
             <div className="w-full sm:w-auto">
-              <label htmlFor="year-filter" className="block text-sm font-medium text-gray-700 mb-1">Year</label>
+              <label htmlFor="year-filter" className="block text-sm font-medium text-soft mb-1">Year</label>
               <select 
                 id="year-filter"
-                className="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="border border-line rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent"
                 value={filterYear}
                 onChange={(e) => setFilterYear(e.target.value)}
               >
@@ -207,10 +207,10 @@ function Marathons() {
             </div>
             
             <div className="w-full sm:w-auto">
-              <label htmlFor="sort-by" className="block text-sm font-medium text-gray-700 mb-1">Sort By</label>
+              <label htmlFor="sort-by" className="block text-sm font-medium text-soft mb-1">Sort By</label>
               <select 
                 id="sort-by"
-                className="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="border border-line rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
               >
@@ -224,7 +224,7 @@ function Marathons() {
         </div>
 
         {/* Results Count */}
-        <p className="text-gray-600 mb-6">Showing {filteredMarathons.length} marathons</p>
+        <p className="text-muted mb-6">Showing {filteredMarathons.length} marathons</p>
 
         {/* Race Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -232,7 +232,7 @@ function Marathons() {
             <Link 
               to={`/race/${marathon.id}`} 
               key={marathon.id}
-              className="bg-white rounded-lg shadow-soft overflow-hidden hover:shadow-lg transition-all duration-300 race-card"
+              className="bg-surface rounded-lg shadow-soft overflow-hidden hover:shadow-lg transition-all duration-300 race-card"
             >
               <div className="relative h-48 overflow-hidden">
                 <img 
@@ -245,28 +245,28 @@ function Marathons() {
                   }}
                 />
                 {marathon.highlight && (
-                  <div className="absolute top-0 right-0 bg-blue-600 text-white px-3 py-1 text-sm font-bold">
+                  <div className="absolute top-0 right-0 bg-accent-strong text-white px-3 py-1 text-sm font-bold">
                     Highlight
                   </div>
                 )}
               </div>
               <div className="p-4">
                 <div className="flex justify-between items-start">
-                  <h2 className="text-xl font-bold text-gray-800">{marathon.title}</h2>
-                  <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">
+                  <h2 className="text-xl font-bold text-ink">{marathon.title}</h2>
+                  <span className="bg-accent-tint text-accent-soft text-xs px-2 py-1 rounded-full">
                     {marathon.time}
                   </span>
                 </div>
-                <p className="text-gray-600 text-sm mb-2">{marathon.location}</p>
-                <p className="text-gray-500 text-sm mb-4">{marathon.date.toLocaleDateString('en-US', { 
+                <p className="text-muted text-sm mb-2">{marathon.location}</p>
+                <p className="text-muted text-sm mb-4">{marathon.date.toLocaleDateString('en-US', { 
                   year: 'numeric', 
                   month: 'long', 
                   day: 'numeric' 
                 })}</p>
-                <p className="text-gray-700 mb-4 line-clamp-2">{marathon.description}</p>
+                <p className="text-soft mb-4 line-clamp-2">{marathon.description}</p>
                 <div className="flex justify-between items-center">
-                  <span className="text-xs text-gray-500">Position: {marathon.position}</span>
-                  <span className="text-blue-600 font-medium text-sm flex items-center">
+                  <span className="text-xs text-muted">Position: {marathon.position}</span>
+                  <span className="text-accent-soft font-medium text-sm flex items-center">
                     View details
                     <svg className="w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                       <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
@@ -280,9 +280,9 @@ function Marathons() {
 
         {filteredMarathons.length === 0 && (
           <div className="text-center py-12">
-            <p className="text-gray-500 text-lg">No marathons found matching your criteria.</p>
+            <p className="text-muted text-lg">No marathons found matching your criteria.</p>
             <button 
-              className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
+              className="mt-4 px-4 py-2 bg-accent-strong text-white rounded-md hover:bg-accent transition-colors"
               onClick={() => {
                 setFilterYear('all');
                 setSortBy('date-desc');

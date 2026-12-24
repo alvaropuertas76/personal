@@ -6,6 +6,8 @@ export default {
     professionalLife: 'Professional Life',
     nextChallenges: 'Next Challenges',
     calendar: 'Calendar',
+    races: 'Races',
+    statistics: 'Statistics',
     supporterZone: 'Supporter Zone',
     socialMedia: 'Social Media'
   },
@@ -104,6 +106,12 @@ export default {
   // Statistics
   statistics: {
     title: 'Running Statistics',
+    summaryTitle: 'My Life in Sport',
+    summaryDistance: 'km in total',
+    summaryRunning: 'km running',
+    summaryHours: 'hours of activity',
+    summaryActivities: 'activities',
+    summaryLink: 'See all statistics',
     yearlyDistanceTitle: 'Kilometers Run by Year',
     kilometersPerYear: 'Kilometers per Year',
     totalStats: 'Total Statistics',
@@ -143,7 +151,11 @@ export default {
     error: 'Incorrect password',
     calendar: 'Training Calendar',
     loading: 'Loading calendar...',
-    calendarError: 'Error loading calendar'
+    calendarError: 'Error loading calendar',
+    notConfigured: 'The private area is not configured in this build.',
+    checking: 'Checking...',
+    empty: 'No upcoming events.',
+    logout: 'Log out'
   },
 
     // Add more sections as needed for other pages

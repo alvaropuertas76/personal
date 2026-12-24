@@ -45,9 +45,9 @@ function ProfessionalLife() {
   // Mostrar indicador de carga mientras se obtienen los datos
   if (loading) {
     return (
-      <div className="bg-gray-50 min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
-        <p className="ml-3 text-lg text-gray-600">{t?.professionalLife?.loading || "Loading data..."}</p>
+      <div className="bg-page min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-accent"></div>
+        <p className="ml-3 text-lg text-muted">{t?.professionalLife?.loading || "Loading data..."}</p>
       </div>
     );
   }
@@ -55,7 +55,7 @@ function ProfessionalLife() {
   // Mostrar mensaje de error si ocurre algún problema
   if (error) {
     return (
-      <div className="bg-gray-50 min-h-screen flex items-center justify-center">
+      <div className="bg-page min-h-screen flex items-center justify-center">
         <div className="text-center text-red-500">
           <h2 className="text-2xl font-bold mb-2">Error</h2>
           <p>{error}</p>
@@ -63,13 +63,13 @@ function ProfessionalLife() {
       </div>
     );
   }  return (
-    <div className="bg-gray-50 min-h-screen professional-life-container">
+    <div className="bg-page min-h-screen professional-life-container">
       <div className="container mx-auto py-12 px-4">
         <h1 className="text-3xl font-bold text-center mb-8">{t?.professionalLife?.title || "Professional Life"}</h1>
 
         {/* Introduction */}
-        <div className="bg-white rounded-lg shadow-soft p-6 mb-8">
-          <div className="flex flex-col md:flex-row gap-6 items-center"><div className="w-full md:w-1/3 flex justify-center">              <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-blue-100 shadow-soft">
+        <div className="bg-surface rounded-lg shadow-soft p-6 mb-8">
+          <div className="flex flex-col md:flex-row gap-6 items-center"><div className="w-full md:w-1/3 flex justify-center">              <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-accent shadow-soft">
                 <img 
                   src="./assets/images/perfil.jpg" 
                   alt="Álvaro Puertas Puñal" 
@@ -83,8 +83,8 @@ function ProfessionalLife() {
             </div>
             <div className="w-full md:w-2/3">
               <h2 className="text-2xl font-bold mb-3">Álvaro Puertas Puñal</h2>
-              <p className="text-lg text-blue-600 mb-4">{t?.professionalLife?.jobTitle || "Senior Solution and Enterprise Architect"}</p>
-              <p className="text-gray-700 mb-4">
+              <p className="text-lg text-accent-soft mb-4">{t?.professionalLife?.jobTitle || "Senior Solution and Enterprise Architect"}</p>
+              <p className="text-soft mb-4">
                 {t?.professionalLife?.introduction || "With over 25 years of experience as IT software engineer, and 15 years as IT Architect, I specialize in designing scalable, resilient systems that support mission-critical business operations. My technical expertise spans cloud infrastructure, distributed systems, and enterprise application integration."}
               </p>              <div className="flex flex-wrap gap-3">
                 <a 
@@ -119,8 +119,8 @@ function ProfessionalLife() {
         </div>        {/* Career Highlights */}
         <div className="mb-10">
           <h2 className="text-2xl font-bold mb-6">{t?.professionalLife?.careerHighlights || "Career Highlights"}</h2>
-          <div className="bg-white rounded-lg shadow-soft overflow-hidden">
-            <div className="border-l-4 border-teal-600 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-teal-50 transition-colors" onClick={() => openExperienceDetails('gekko')}>
+          <div className="bg-surface rounded-lg shadow-soft overflow-hidden">
+            <div className="border-l-4 border-teal-600 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-teal-500/10 transition-colors" onClick={() => openExperienceDetails('gekko')}>
               <div className="flex flex-col md:flex-row justify-between mb-2">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 flex-shrink-0">
@@ -135,9 +135,9 @@ function ProfessionalLife() {
                   </div>
                   <h3 className="text-xl font-bold">Gekko Tech - Core Engine IT Manager</h3>
                 </div>
-                <p className="text-gray-600">JUL 2025 - Presente</p>
+                <p className="text-muted">JUL 2025 - Presente</p>
               </div>
-              <p className="text-gray-700 mb-4">
+              <p className="text-soft mb-4">
                 Perteneciente a Gekko Group ( Accor Group ) Como parte del núcleo del equipo digital, me enfoco en mejorar el rendimiento, la escalabilidad y la fiabilidad de nuestra plataforma de reservas. Mi rol implica optimizar el motor de reservas principal y mantener operaciones de búsqueda y reserva de alta disponibilidad y alto rendimiento. Trabajo extensamente en mejorar los pipelines de procesamiento de datos para asegurar un flujo de datos en tiempo real y un alto rendimiento, al mismo tiempo que colaboro en decisiones arquitectónicas y mejoras a nivel de sistema.<br /><br />                Las responsabilidades clave incluyen:<br /><br />
                 <ul className="list-disc pl-5">
                     <li>Liderar un equipo con enfoque en la entrega, la colaboración y la innovación.</li>
@@ -150,13 +150,13 @@ function ProfessionalLife() {
                 Este rol combina profundos desafíos técnicos con colaboración estratégica, permitiéndome impulsar soluciones de impacto que mejoran tanto la satisfacción del usuario como la robustez del sistema.
               </p>
               <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-sm">Cloud Architecture</span>
-                <span className="px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-sm">Microservices</span>
-                <span className="px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-sm">AWS</span>
-                <span className="px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-sm">Kubernetes</span>
+                <span className="px-3 py-1 bg-teal-500/15 text-teal-300 rounded-full text-sm">Cloud Architecture</span>
+                <span className="px-3 py-1 bg-teal-500/15 text-teal-300 rounded-full text-sm">Microservices</span>
+                <span className="px-3 py-1 bg-teal-500/15 text-teal-300 rounded-full text-sm">AWS</span>
+                <span className="px-3 py-1 bg-teal-500/15 text-teal-300 rounded-full text-sm">Kubernetes</span>
               </div>
             </div>
-            <div className="border-l-4 border-blue-600 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-blue-50 transition-colors" onClick={() => openExperienceDetails('knowmad')}>
+            <div className="border-l-4 border-accent pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-accent-tint transition-colors" onClick={() => openExperienceDetails('knowmad')}>
               <div className="flex flex-col md:flex-row justify-between mb-2">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 flex-shrink-0">
@@ -168,9 +168,9 @@ function ProfessionalLife() {
                   </div>
                   <h3 className="text-xl font-bold">KnowmadMood - Solution Architect</h3>
                 </div>
-                <p className="text-gray-600">OCT 2023 - JUL 2025</p>
+                <p className="text-muted">OCT 2023 - JUL 2025</p>
               </div>
-              <p className="text-gray-700 mb-4">
+              <p className="text-soft mb-4">
                 Since October 2023, as a Solution Architect at Knowmad Mood, I lead and contribute to digital transformation and enterprise architecture projects across various IT consultancies. <br /><br />
                  My current role at TIREA focuses on modernizing legacy systems within the insurance sector, actively leveraging Generative AI, specifically GitHub Copilot, to optimize development efficiency and code quality.<br /><br />
                  
@@ -181,12 +181,12 @@ function ProfessionalLife() {
                  (Git, GitHub, ArgoCD), and design principles like SOLID and API First, all within Agile methodologies such as Scrum and Kanban.<br /><br />
               </p>
               <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">Solution Architecture</span>
-                <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">Project Management</span>
-                <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">Enterprise Architecture</span>
-                <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">Insurance Expertise</span>
+                <span className="px-3 py-1 bg-accent-tint text-accent-soft rounded-full text-sm">Solution Architecture</span>
+                <span className="px-3 py-1 bg-accent-tint text-accent-soft rounded-full text-sm">Project Management</span>
+                <span className="px-3 py-1 bg-accent-tint text-accent-soft rounded-full text-sm">Enterprise Architecture</span>
+                <span className="px-3 py-1 bg-accent-tint text-accent-soft rounded-full text-sm">Insurance Expertise</span>
               </div>
-            </div>              <div className="border-l-4 border-green-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-green-50 transition-colors" onClick={() => openExperienceDetails('smallworld')}>
+            </div>              <div className="border-l-4 border-green-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-green-500/10 transition-colors" onClick={() => openExperienceDetails('smallworld')}>
               <div className="flex flex-col md:flex-row justify-between mb-2">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 flex-shrink-0">
@@ -198,9 +198,9 @@ function ProfessionalLife() {
                   </div>
                   <h3 className="text-xl font-bold">SmallWorld Financial Services - Solution Architect</h3>
                 </div>
-                <p className="text-gray-600">SEPT 2021 - OCT 2023</p>
+                <p className="text-muted">SEPT 2021 - OCT 2023</p>
               </div>
-              <p className="text-gray-700 mb-4">
+              <p className="text-soft mb-4">
                 At SmallWorld Financial Services, I played a key role as a Solution Architect, primarily focused on Enterprise Architecture Governance (TOGAF). My core responsibilities included analyzing, defining, and designing 
                 solution architectures for critical services, establishing models, patterns, and standards for software development and code control. <br /><br />
                 
@@ -212,13 +212,13 @@ function ProfessionalLife() {
                 monitoring (ELK, Prometheus, Grafana, Instana) were fundamental, applying principles like SOLID and Design Patterns.
               </p>
               <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">Java</span>
-                <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">Spring Boot</span>
-                <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">Jenkins</span>
-                <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">Docker</span>
+                <span className="px-3 py-1 bg-green-500/15 text-green-300 rounded-full text-sm">Java</span>
+                <span className="px-3 py-1 bg-green-500/15 text-green-300 rounded-full text-sm">Spring Boot</span>
+                <span className="px-3 py-1 bg-green-500/15 text-green-300 rounded-full text-sm">Jenkins</span>
+                <span className="px-3 py-1 bg-green-500/15 text-green-300 rounded-full text-sm">Docker</span>
               </div>
             </div>              
-            <div className="border-l-4 border-purple-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-purple-50 transition-colors" onClick={() => openExperienceDetails('bancamarch')}>
+            <div className="border-l-4 border-purple-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-purple-500/10 transition-colors" onClick={() => openExperienceDetails('bancamarch')}>
               <div className="flex flex-col md:flex-row justify-between mb-2">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 flex-shrink-0">
@@ -230,20 +230,20 @@ function ProfessionalLife() {
                   </div>
                   <h3 className="text-xl font-bold">Banca March - Functional Analyst</h3>
                 </div>
-                <p className="text-gray-600">MAR 2020 - SEPT 2021</p>
+                <p className="text-muted">MAR 2020 - SEPT 2021</p>
               </div>
-              <p className="text-gray-700 mb-4">
+              <p className="text-soft mb-4">
                 In the "Wealth Project," my primary role involved functional documentation, as well as the analysis, definition, and design of new functionalities within a bank's existing technological infrastructure. This position 
                 required a deep understanding of and adaptation to legacy systems, working directly with core technologies such as COBOL, CICS, and DB2 to integrate and develop solutions that advanced project objectives.
               </p>
               <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">.NET</span>
-                <span className="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">SQL Server</span>
-                <span className="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">Angular</span>
-                <span className="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">REST APIs</span>
+                <span className="px-3 py-1 bg-purple-500/15 text-purple-300 rounded-full text-sm">.NET</span>
+                <span className="px-3 py-1 bg-purple-500/15 text-purple-300 rounded-full text-sm">SQL Server</span>
+                <span className="px-3 py-1 bg-purple-500/15 text-purple-300 rounded-full text-sm">Angular</span>
+                <span className="px-3 py-1 bg-purple-500/15 text-purple-300 rounded-full text-sm">REST APIs</span>
               </div>
             </div>              
-            <div className="border-l-4 border-red-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-red-50 transition-colors" onClick={() => openExperienceDetails('ntt')}>
+            <div className="border-l-4 border-red-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-red-500/10 transition-colors" onClick={() => openExperienceDetails('ntt')}>
               <div className="flex flex-col md:flex-row justify-between mb-2">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 flex-shrink-0">
@@ -255,9 +255,9 @@ function ProfessionalLife() {
                   </div>
                   <h3 className="text-xl font-bold">Avoris Travel - Head of Architecture</h3>
                 </div>
-                <p className="text-gray-600">JAN 2017 - MAR 2020</p>
+                <p className="text-muted">JAN 2017 - MAR 2020</p>
               </div>
-              <p className="text-gray-700 mb-4">
+              <p className="text-soft mb-4">
                 In the tourism sector, I led the modernization of booking platforms and Enterprise Architecture Governance (TOGAF) in a high-volume environment. I managed Continuous Integration Systems (Jira, Bitbucket, SonarQube, Bamboo) 
                 for over 200 repositories and 3 million lines of code, including the migration of MDBManager to AWS with RedHat OpenShift 4. I defined integration engine interfaces and product models, administered deployments (on-premises and Cloud),
                  and designed transversal microservices (Authentication, Configuration, Log, Traces). <br /><br />
@@ -267,13 +267,13 @@ function ProfessionalLife() {
                  security (OAuth2), and a robust monitoring stack (ELK, Prometheus, Grafana, Instana) and CI/CD (Jenkins, Sonar, Git).
               </p>
               <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm">Java</span>
-                <span className="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm">Spring</span>
-                <span className="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm">Oracle</span>
-                <span className="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm">GitLab CI</span>
+                <span className="px-3 py-1 bg-red-500/15 text-red-300 rounded-full text-sm">Java</span>
+                <span className="px-3 py-1 bg-red-500/15 text-red-300 rounded-full text-sm">Spring</span>
+                <span className="px-3 py-1 bg-red-500/15 text-red-300 rounded-full text-sm">Oracle</span>
+                <span className="px-3 py-1 bg-red-500/15 text-red-300 rounded-full text-sm">GitLab CI</span>
               </div>
             </div>              
-            <div className="border-l-4 border-amber-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-amber-50 transition-colors" onClick={() => openExperienceDetails('bbva')}>
+            <div className="border-l-4 border-amber-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-amber-500/10 transition-colors" onClick={() => openExperienceDetails('bbva')}>
               <div className="flex flex-col md:flex-row justify-between mb-2">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 flex-shrink-0">
@@ -285,20 +285,20 @@ function ProfessionalLife() {
                   </div>
                   <h3 className="text-xl font-bold">Hotelbeds - Solution Architect</h3>
                 </div>
-                <p className="text-gray-600">JUN 2016 - JAN 2017</p>
+                <p className="text-muted">JUN 2016 - JAN 2017</p>
               </div>
-              <p className="text-gray-700 mb-4">
+              <p className="text-soft mb-4">
                 Managed a team of developers working on digital transformation initiatives for retail banking.
                 Implemented modern front-end architectures and optimized API performance.
               </p>
               <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm">React</span>
-                <span className="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm">Node.js</span>
-                <span className="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm">MongoDB</span>
-                <span className="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm">Express</span>
+                <span className="px-3 py-1 bg-amber-500/15 text-amber-300 rounded-full text-sm">React</span>
+                <span className="px-3 py-1 bg-amber-500/15 text-amber-300 rounded-full text-sm">Node.js</span>
+                <span className="px-3 py-1 bg-amber-500/15 text-amber-300 rounded-full text-sm">MongoDB</span>
+                <span className="px-3 py-1 bg-amber-500/15 text-amber-300 rounded-full text-sm">Express</span>
               </div>
             </div>              
-            <div className="border-l-4 border-emerald-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-emerald-50 transition-colors" onClick={() => openExperienceDetails('ericsson')}>
+            <div className="border-l-4 border-emerald-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-emerald-500/10 transition-colors" onClick={() => openExperienceDetails('ericsson')}>
               <div className="flex flex-col md:flex-row justify-between mb-2">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 flex-shrink-0">
@@ -310,20 +310,20 @@ function ProfessionalLife() {
                   </div>
                   <h3 className="text-xl font-bold">Avoris Travel - Head of Architecture</h3>
                 </div>
-                <p className="text-gray-600">APR 2014 - JUN 2016</p>
+                <p className="text-muted">APR 2014 - JUN 2016</p>
               </div>
-              <p className="text-gray-700 mb-4">
+              <p className="text-soft mb-4">
                 Developed telecommunications software for mobile network operators. Specialized in high-throughput 
                 data processing and real-time analytics for network monitoring systems.
               </p>
               <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm">C++</span>
-                <span className="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm">Python</span>
-                <span className="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm">Kafka</span>
-                <span className="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm">Spark</span>
+                <span className="px-3 py-1 bg-emerald-500/15 text-emerald-300 rounded-full text-sm">C++</span>
+                <span className="px-3 py-1 bg-emerald-500/15 text-emerald-300 rounded-full text-sm">Python</span>
+                <span className="px-3 py-1 bg-emerald-500/15 text-emerald-300 rounded-full text-sm">Kafka</span>
+                <span className="px-3 py-1 bg-emerald-500/15 text-emerald-300 rounded-full text-sm">Spark</span>
               </div>
             </div>              
-            <div className="border-l-4 border-cyan-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-cyan-50 transition-colors" onClick={() => openExperienceDetails('santander')}>
+            <div className="border-l-4 border-cyan-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-cyan-500/10 transition-colors" onClick={() => openExperienceDetails('santander')}>
               <div className="flex flex-col md:flex-row justify-between mb-2">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 flex-shrink-0">
@@ -335,20 +335,20 @@ function ProfessionalLife() {
                   </div>
                   <h3 className="text-xl font-bold">Brujula Tecnologías de la Información  - Solution Architect</h3>
                 </div>
-                <p className="text-gray-600">SEPT 2012 - APR 2014</p>
+                <p className="text-muted">SEPT 2012 - APR 2014</p>
               </div>
-              <p className="text-gray-700 mb-4">
+              <p className="text-soft mb-4">
                 Designed and implemented integration solutions for core banking systems. Migrated legacy applications 
                 to microservices architecture and implemented event-driven systems.
               </p>
               <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-cyan-100 text-cyan-700 rounded-full text-sm">ESB</span>
-                <span className="px-3 py-1 bg-cyan-100 text-cyan-700 rounded-full text-sm">SOA</span>
-                <span className="px-3 py-1 bg-cyan-100 text-cyan-700 rounded-full text-sm">IBM MQ</span>
-                <span className="px-3 py-1 bg-cyan-100 text-cyan-700 rounded-full text-sm">WebSphere</span>
+                <span className="px-3 py-1 bg-cyan-500/15 text-cyan-300 rounded-full text-sm">ESB</span>
+                <span className="px-3 py-1 bg-cyan-500/15 text-cyan-300 rounded-full text-sm">SOA</span>
+                <span className="px-3 py-1 bg-cyan-500/15 text-cyan-300 rounded-full text-sm">IBM MQ</span>
+                <span className="px-3 py-1 bg-cyan-500/15 text-cyan-300 rounded-full text-sm">WebSphere</span>
               </div>
             </div>              
-            <div className="border-l-4 border-indigo-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-indigo-50 transition-colors" onClick={() => openExperienceDetails('accenture')}>
+            <div className="border-l-4 border-indigo-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-indigo-500/10 transition-colors" onClick={() => openExperienceDetails('accenture')}>
               <div className="flex flex-col md:flex-row justify-between mb-2">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 flex-shrink-0">
@@ -360,20 +360,20 @@ function ProfessionalLife() {
                   </div>
                   <h3 className="text-xl font-bold">Avalon Tecnologías de la Información - Development Manager</h3>
                 </div>
-                <p className="text-gray-600">2011 - 2012</p>
+                <p className="text-muted">2011 - 2012</p>
               </div>
-              <p className="text-gray-700 mb-4">
+              <p className="text-soft mb-4">
                 Provided technical consulting for clients in the financial sector. Specialized in system integration 
                 and data migration projects for mergers and acquisitions.
               </p>
               <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm">Java EE</span>
-                <span className="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm">Oracle</span>
-                <span className="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm">ETL</span>
-                <span className="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm">Hibernate</span>
+                <span className="px-3 py-1 bg-indigo-500/15 text-indigo-300 rounded-full text-sm">Java EE</span>
+                <span className="px-3 py-1 bg-indigo-500/15 text-indigo-300 rounded-full text-sm">Oracle</span>
+                <span className="px-3 py-1 bg-indigo-500/15 text-indigo-300 rounded-full text-sm">ETL</span>
+                <span className="px-3 py-1 bg-indigo-500/15 text-indigo-300 rounded-full text-sm">Hibernate</span>
               </div>
             </div>              
-            <div className="border-l-4 border-fuchsia-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-fuchsia-50 transition-colors" onClick={() => openExperienceDetails('telefonica')}>
+            <div className="border-l-4 border-fuchsia-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-fuchsia-500/10 transition-colors" onClick={() => openExperienceDetails('telefonica')}>
               <div className="flex flex-col md:flex-row justify-between mb-2">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 flex-shrink-0">
@@ -385,20 +385,20 @@ function ProfessionalLife() {
                   </div>
                   <h3 className="text-xl font-bold">CIC Consulting Informático - Project Manager</h3>
                 </div>
-                <p className="text-gray-600">2008 - 2011</p>
+                <p className="text-muted">2008 - 2011</p>
               </div>
-              <p className="text-gray-700 mb-4">
+              <p className="text-soft mb-4">
                 Developed internal applications for business process automation. Created solutions for customer 
                 data management and service provisioning systems.
               </p>
               <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-fuchsia-100 text-fuchsia-700 rounded-full text-sm">.NET</span>
-                <span className="px-3 py-1 bg-fuchsia-100 text-fuchsia-700 rounded-full text-sm">C#</span>
-                <span className="px-3 py-1 bg-fuchsia-100 text-fuchsia-700 rounded-full text-sm">SQL Server</span>
-                <span className="px-3 py-1 bg-fuchsia-100 text-fuchsia-700 rounded-full text-sm">WCF</span>
+                <span className="px-3 py-1 bg-fuchsia-500/15 text-fuchsia-300 rounded-full text-sm">.NET</span>
+                <span className="px-3 py-1 bg-fuchsia-500/15 text-fuchsia-300 rounded-full text-sm">C#</span>
+                <span className="px-3 py-1 bg-fuchsia-500/15 text-fuchsia-300 rounded-full text-sm">SQL Server</span>
+                <span className="px-3 py-1 bg-fuchsia-500/15 text-fuchsia-300 rounded-full text-sm">WCF</span>
               </div>
             </div>              
-            <div className="border-l-4 border-rose-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-rose-50 transition-colors" onClick={() => openExperienceDetails('ibm')}>
+            <div className="border-l-4 border-rose-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-rose-500/10 transition-colors" onClick={() => openExperienceDetails('ibm')}>
               <div className="flex flex-col md:flex-row justify-between mb-2">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 flex-shrink-0">
@@ -410,20 +410,20 @@ function ProfessionalLife() {
                   </div>
                   <h3 className="text-xl font-bold">Atos Origin - Project Manager</h3>
                 </div>
-                <p className="text-gray-600">2005 - 2008</p>
+                <p className="text-muted">2005 - 2008</p>
               </div>
-              <p className="text-gray-700 mb-4">
+              <p className="text-soft mb-4">
                 Started professional career as part of the global delivery team. Worked on mainframe modernization 
                 projects and development of web interfaces for legacy systems.
               </p>
               <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-rose-100 text-rose-700 rounded-full text-sm">COBOL</span>
-                <span className="px-3 py-1 bg-rose-100 text-rose-700 rounded-full text-sm">Java</span>
-                <span className="px-3 py-1 bg-rose-100 text-rose-700 rounded-full text-sm">DB2</span>
-                <span className="px-3 py-1 bg-rose-100 text-rose-700 rounded-full text-sm">JSP</span>
+                <span className="px-3 py-1 bg-rose-500/15 text-rose-300 rounded-full text-sm">COBOL</span>
+                <span className="px-3 py-1 bg-rose-500/15 text-rose-300 rounded-full text-sm">Java</span>
+                <span className="px-3 py-1 bg-rose-500/15 text-rose-300 rounded-full text-sm">DB2</span>
+                <span className="px-3 py-1 bg-rose-500/15 text-rose-300 rounded-full text-sm">JSP</span>
               </div>
             </div>
-              <div className="border-l-4 border-lime-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-lime-50 transition-colors" onClick={() => openExperienceDetails('microsoft')}>
+              <div className="border-l-4 border-lime-500 pl-6 py-6 pr-6 mb-1 cursor-pointer hover:bg-lime-500/10 transition-colors" onClick={() => openExperienceDetails('microsoft')}>
               <div className="flex flex-col md:flex-row justify-between mb-2">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 flex-shrink-0">
@@ -435,20 +435,20 @@ function ProfessionalLife() {
                   </div>
                   <h3 className="text-xl font-bold">Globalia Corp - Senior Engineer to Project Manager</h3>
                 </div>
-                <p className="text-gray-600">2001 - 2005</p>
+                <p className="text-muted">2001 - 2005</p>
               </div>
-              <p className="text-gray-700 mb-4">
+              <p className="text-soft mb-4">
                 Internship at Microsoft Spain during university studies. Assisted in the development of demo 
                 applications and supported technical evangelism efforts for .NET technologies.
               </p>
               <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-lime-100 text-lime-700 rounded-full text-sm">C#</span>
-                <span className="px-3 py-1 bg-lime-100 text-lime-700 rounded-full text-sm">ASP.NET</span>
-                <span className="px-3 py-1 bg-lime-100 text-lime-700 rounded-full text-sm">WPF</span>
-                <span className="px-3 py-1 bg-lime-100 text-lime-700 rounded-full text-sm">Silverlight</span>
+                <span className="px-3 py-1 bg-lime-500/15 text-lime-300 rounded-full text-sm">C#</span>
+                <span className="px-3 py-1 bg-lime-500/15 text-lime-300 rounded-full text-sm">ASP.NET</span>
+                <span className="px-3 py-1 bg-lime-500/15 text-lime-300 rounded-full text-sm">WPF</span>
+                <span className="px-3 py-1 bg-lime-500/15 text-lime-300 rounded-full text-sm">Silverlight</span>
               </div>
             </div>
-              <div className="border-l-4 border-orange-500 pl-6 py-6 pr-6 cursor-pointer hover:bg-orange-50 transition-colors" onClick={() => openExperienceDetails('university')}>
+              <div className="border-l-4 border-orange-500 pl-6 py-6 pr-6 cursor-pointer hover:bg-orange-500/10 transition-colors" onClick={() => openExperienceDetails('university')}>
               <div className="flex flex-col md:flex-row justify-between mb-2">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 flex-shrink-0">
@@ -460,17 +460,17 @@ function ProfessionalLife() {
                   </div>
                   <h3 className="text-xl font-bold">INSA (IBM) Global Services - Senior Developer</h3>
                 </div>
-                <p className="text-gray-600">2000 - 2001</p>
+                <p className="text-muted">2000 - 2001</p>
               </div>
-              <p className="text-gray-700 mb-4">
+              <p className="text-soft mb-4">
                 Provided technical support for computer labs while completing undergraduate studies. 
                 Assisted professors with course materials and helped students with programming assignments.
               </p>
               <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm">Java</span>
-                <span className="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm">PHP</span>
-                <span className="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm">MySQL</span>
-                <span className="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm">Linux</span>
+                <span className="px-3 py-1 bg-orange-500/15 text-orange-300 rounded-full text-sm">Java</span>
+                <span className="px-3 py-1 bg-orange-500/15 text-orange-300 rounded-full text-sm">PHP</span>
+                <span className="px-3 py-1 bg-orange-500/15 text-orange-300 rounded-full text-sm">MySQL</span>
+                <span className="px-3 py-1 bg-orange-500/15 text-orange-300 rounded-full text-sm">Linux</span>
               </div>
             </div>
           </div>
@@ -478,12 +478,12 @@ function ProfessionalLife() {
         <div className="mb-10">
           <h2 className="text-2xl font-bold mb-6">{t?.professionalLife?.skillsExpertise || "Skills & Expertise"}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="bg-white rounded-lg shadow-soft p-6">
-              <div className="text-3xl text-blue-600 mb-4">
+            <div className="bg-surface rounded-lg shadow-soft p-6">
+              <div className="text-3xl text-accent-soft mb-4">
                 <i className="fas fa-cloud"></i>
               </div>
               <h3 className="text-xl font-bold mb-3">{t?.professionalLife?.cloudInfrastructure || "Cloud & Infrastructure"}</h3>
-              <ul className="space-y-2 text-gray-700">
+              <ul className="space-y-2 text-soft">
                 <li className="flex items-center">
                   <i className="fas fa-check-circle text-green-500 mr-2"></i>
                   AWS Architecture (EC2, S3, RDS, Lambda)
@@ -503,12 +503,12 @@ function ProfessionalLife() {
               </ul>
             </div>
             
-            <div className="bg-white rounded-lg shadow-soft p-6">
-              <div className="text-3xl text-blue-600 mb-4">
+            <div className="bg-surface rounded-lg shadow-soft p-6">
+              <div className="text-3xl text-accent-soft mb-4">
                 <i className="fas fa-code"></i>
               </div>
               <h3 className="text-xl font-bold mb-3">{t?.professionalLife?.devArchitecture || "Development & Architecture"}</h3>
-              <ul className="space-y-2 text-gray-700">
+              <ul className="space-y-2 text-soft">
                 <li className="flex items-center">
                   <i className="fas fa-check-circle text-green-500 mr-2"></i>
                   Microservices Architecture
@@ -528,12 +528,12 @@ function ProfessionalLife() {
               </ul>
             </div>
             
-            <div className="bg-white rounded-lg shadow-soft p-6">
-              <div className="text-3xl text-blue-600 mb-4">
+            <div className="bg-surface rounded-lg shadow-soft p-6">
+              <div className="text-3xl text-accent-soft mb-4">
                 <i className="fas fa-wrench"></i>
               </div>
               <h3 className="text-xl font-bold mb-3">{t?.professionalLife?.devOpsTooling || "DevOps & Tooling"}</h3>
-              <ul className="space-y-2 text-gray-700">
+              <ul className="space-y-2 text-soft">
                 <li className="flex items-center">
                   <i className="fas fa-check-circle text-green-500 mr-2"></i>
                   CI/CD Pipeline Optimization
@@ -553,12 +553,12 @@ function ProfessionalLife() {
               </ul>
             </div>
             
-            <div className="bg-white rounded-lg shadow-soft p-6">
-              <div className="text-3xl text-blue-600 mb-4">
+            <div className="bg-surface rounded-lg shadow-soft p-6">
+              <div className="text-3xl text-accent-soft mb-4">
                 <i className="fas fa-sitemap"></i>
               </div>
               <h3 className="text-xl font-bold mb-3">{t?.professionalLife?.systemsIntegration || "Systems Integration"}</h3>
-              <ul className="space-y-2 text-gray-700">
+              <ul className="space-y-2 text-soft">
                 <li className="flex items-center">
                   <i className="fas fa-check-circle text-green-500 mr-2"></i>
                   Enterprise Application Integration
@@ -578,12 +578,12 @@ function ProfessionalLife() {
               </ul>
             </div>
             
-            <div className="bg-white rounded-lg shadow-soft p-6">
-              <div className="text-3xl text-blue-600 mb-4">
+            <div className="bg-surface rounded-lg shadow-soft p-6">
+              <div className="text-3xl text-accent-soft mb-4">
                 <i className="fas fa-shield-alt"></i>
               </div>
               <h3 className="text-xl font-bold mb-3">{t?.professionalLife?.securityCompliance || "Security & Compliance"}</h3>
-              <ul className="space-y-2 text-gray-700">
+              <ul className="space-y-2 text-soft">
                 <li className="flex items-center">
                   <i className="fas fa-check-circle text-green-500 mr-2"></i>
                   Identity & Access Management
@@ -603,12 +603,12 @@ function ProfessionalLife() {
               </ul>
             </div>
             
-            <div className="bg-white rounded-lg shadow-soft p-6">
-              <div className="text-3xl text-blue-600 mb-4">
+            <div className="bg-surface rounded-lg shadow-soft p-6">
+              <div className="text-3xl text-accent-soft mb-4">
                 <i className="fas fa-users-cog"></i>
               </div>
               <h3 className="text-xl font-bold mb-3">{t?.professionalLife?.leadershipMethodology || "Leadership & Methodology"}</h3>
-              <ul className="space-y-2 text-gray-700">
+              <ul className="space-y-2 text-soft">
                 <li className="flex items-center">
                   <i className="fas fa-check-circle text-green-500 mr-2"></i>
                   Agile & Scrum Methodologies
@@ -631,8 +631,8 @@ function ProfessionalLife() {
         </div>        {/* GitHub Projects */}
         <div className="mb-10">
           <h2 className="text-2xl font-bold mb-6">{t?.professionalLife?.githubProjects || "GitHub Projects"}</h2>
-          <div className="bg-white rounded-lg shadow-soft p-6">
-            <p className="mb-6 text-gray-700">
+          <div className="bg-surface rounded-lg shadow-soft p-6">
+            <p className="mb-6 text-soft">
               {t?.professionalLife?.githubDescription || "Explore some of my public projects and contributions on GitHub. From architectural templates and utility libraries to open source contributions, you can find examples of my code and technical approaches."}
             </p>
             
@@ -641,7 +641,7 @@ function ProfessionalLife() {
                 href={SOCIAL_LINKS.github} 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="px-6 py-3 bg-gray-800 hover:bg-gray-700 text-white rounded-lg transition-colors flex items-center"
+                className="px-6 py-3 bg-deep hover:bg-line text-white rounded-lg transition-colors flex items-center"
               >
                 <i className="fab fa-github mr-2 text-xl"></i>
                 {t?.professionalLife?.viewGitHubProfile || "View GitHub Profile"}
@@ -653,36 +653,36 @@ function ProfessionalLife() {
         {/* How Endurance Sports Influences My Work */}
         <div>
           <h2 className="text-2xl font-bold mb-6">{t?.professionalLife?.sportsInfluence || "How Endurance Sports Influences My Work"}</h2>
-          <div className="bg-white rounded-lg shadow-soft p-6">
-            <p className="text-gray-700 mb-4">
+          <div className="bg-surface rounded-lg shadow-soft p-6">
+            <p className="text-soft mb-4">
               {t?.professionalLife?.sportsDescription || "My passion for ultramarathons and endurance sports has significantly shaped my approach to software architecture and leadership:"}
             </p>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-              <div className="border-l-4 border-blue-500 pl-4 py-2">
+              <div className="border-l-4 border-accent pl-4 py-2">
                 <h3 className="font-bold mb-2">{t?.professionalLife?.strategicPacing || "Strategic Pacing"}</h3>
-                <p className="text-gray-600">
+                <p className="text-muted">
                   {t?.professionalLife?.pacingDescription || "Just as in an ultramarathon, I've learned that sustainable progress in software development requires strategic pacing, planning for obstacles, and maintaining consistent progress rather than unsustainable sprints."}
                 </p>
               </div>
               
-              <div className="border-l-4 border-blue-500 pl-4 py-2">
+              <div className="border-l-4 border-accent pl-4 py-2">
                 <h3 className="font-bold mb-2">{t?.professionalLife?.resilience || "Resilience & Problem Solving"}</h3>
-                <p className="text-gray-600">
+                <p className="text-muted">
                   {t?.professionalLife?.resilienceDescription || "Endurance racing teaches constant adaptation to changing conditions. This translates to creating resilient systems that can handle unexpected challenges and quickly adapt to changing requirements."}
                 </p>
               </div>
               
-              <div className="border-l-4 border-blue-500 pl-4 py-2">
+              <div className="border-l-4 border-accent pl-4 py-2">
                 <h3 className="font-bold mb-2">{t?.professionalLife?.preparation || "Preparation & Detail Orientation"}</h3>
-                <p className="text-gray-600">
+                <p className="text-muted">
                   {t?.professionalLife?.preparationDescription || "The meticulous preparation required for ultra-distance races mirrors the detailed planning and foresight needed in system architecture, where small oversights can cascade into significant problems."}
                 </p>
               </div>
               
-              <div className="border-l-4 border-blue-500 pl-4 py-2">
+              <div className="border-l-4 border-accent pl-4 py-2">
                 <h3 className="font-bold mb-2">{t?.professionalLife?.continuousImprovement || "Continuous Improvement"}</h3>
-                <p className="text-gray-600">
+                <p className="text-muted">
                   {t?.professionalLife?.improvementDescription || "Each race provides lessons to improve performance. Similarly, I bring a mindset of continuous refinement and evolution to software development, embracing retrospectives and iterative enhancement."}
                 </p>
               </div>            </div>
@@ -692,7 +692,7 @@ function ProfessionalLife() {
         {/* Modal de Proyectos */}
       {selectedExperience && (
         <div className="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+          <div className="bg-surface rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
             <div className="p-6">
               <div className="flex justify-between items-center mb-6">                <h2 className="text-2xl font-bold">
                   {`${t?.professionalLife?.projects || "Projects at"} `}
@@ -712,7 +712,7 @@ function ProfessionalLife() {
                 </h2>
                 <button 
                   onClick={closeExperienceDetails}
-                  className="text-gray-500 hover:text-gray-700 focus:outline-none"
+                  className="text-muted hover:text-ink focus:outline-none"
                 >
                   <i className="fas fa-times text-2xl"></i>
                 </button>
@@ -720,14 +720,14 @@ function ProfessionalLife() {
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {projectsData[selectedExperience] && projectsData[selectedExperience].map((project, index) => (
-                  <div key={index} className="bg-gray-50 rounded-lg p-5 shadow-soft">
+                  <div key={index} className="bg-page rounded-lg p-5 shadow-soft">
                     <h3 className="text-xl font-bold mb-3">{project.title}</h3>
-                    <p className="text-gray-700 mb-4">{project.description}</p>
+                    <p className="text-soft mb-4">{project.description}</p>
                     <div className="flex flex-wrap gap-2">
                       {project.technologies.map((tech, techIndex) => (
                         <span 
                           key={techIndex} 
-                          className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm"
+                          className="px-3 py-1 bg-accent-tint text-accent-soft rounded-full text-sm"
                         >
                           {tech}
                         </span>
@@ -740,7 +740,7 @@ function ProfessionalLife() {
               <div className="mt-8 text-center">
                 <button
                   onClick={closeExperienceDetails}
-                  className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+                  className="px-6 py-2 bg-accent-strong text-white rounded-lg hover:bg-accent transition"
                 >
                   {t?.professionalLife?.close || "Close"}
                 </button>

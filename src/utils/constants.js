@@ -13,10 +13,10 @@ export const NAV_LINKS = [
       { name: "Marathons", path: "/marathons", key: "marathons" },
       { name: "Ultramarathons", path: "/ultramarathons", key: "ultramarathons" },
       { name: "Staged Ultramarathons", path: "/staged-ultramarathons", key: "stagedUltramarathons" },
-      { name: "Triathlons", path: "/triathlons", key: "triathlons" },
-      { name: "Statistics", path: "/statistics", key: "statistics" }
+      { name: "Triathlons", path: "/triathlons", key: "triathlons" }
     ]
   },
+  { name: "Statistics", path: "/statistics", key: "statistics" },
   { name: "Next Challenges", path: "/next-challenges", key: "nextChallenges" },
   { name: "Professional Life", path: "/professional", key: "professionalLife" },
   { name: "Social Media", path: "/social-media", key: "socialMedia" },
@@ -33,18 +33,11 @@ export const SOCIAL_LINKS = {
   instagram: "https://www.instagram.com/alvaropuertas76"
 };
 
-// Google Maps configuration
-export const MAPS_CONFIG = {
-  apiKey: "AIzaSyAsAUowinOWyylVW1BtnT-NWqS-l33LGxg", 
-  defaultZoom: 7,
-  defaultCenter: { lat: 40.4168, lng: -3.7038 } // Madrid, Spain
-};
-
 // Calendar event categories with color coding
 export const CALENDAR_CATEGORIES = {
   race: {
     name: "Race",
-    color: "blue-600",
+    color: "accent",
     key: "race"
   },
   training: {

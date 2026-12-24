@@ -187,16 +187,16 @@ function Calendar() {
     }
   };
     return (
-    <div className="bg-gray-50 min-h-screen">      <div className="container mx-auto py-12 px-4">
+    <div className="bg-page min-h-screen">      <div className="container mx-auto py-12 px-4">
         <h1 className="text-3xl font-bold text-center mb-8">{t?.calendar?.title || "Calendario de Carreras y Entrenamientos"}</h1>
           {loading ? (
           <div className="text-center py-12">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500 mb-4"></div>
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-accent mb-4"></div>
             <p>{t?.calendar?.loading || "Cargando eventos..."}</p>
           </div>
         ) : error ? (
           <div className="text-center py-12">
-            <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+            <div className="bg-red-500/15 border border-red-400 text-red-300 px-4 py-3 rounded relative" role="alert">
               <strong className="font-bold">Error: </strong>
               <span className="block sm:inline">{t?.calendar?.error || error}</span>
             </div>
@@ -210,7 +210,7 @@ function Calendar() {
               id="year-select"
               value={selectedYear}
               onChange={(e) => setSelectedYear(Number(e.target.value))}
-              className="border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent"
             >
               {years.map(year => (
                 <option key={year} value={year}>{year}</option>
@@ -223,7 +223,7 @@ function Calendar() {
               id="category-select"
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent"
             >
               <option value="all">{t?.calendar?.allEvents || "Todos los eventos"}</option>
               {Object.entries(CALENDAR_CATEGORIES).map(([key, category]) => (
@@ -234,7 +234,7 @@ function Calendar() {
         </div>        {/* Category Legend */}
         <div className="flex flex-wrap justify-center gap-4 mb-8">
           <div className="flex items-center">
-            <span className="inline-block w-4 h-4 rounded-full bg-blue-600 mr-2"></span>
+            <span className="inline-block w-4 h-4 rounded-full bg-accent-strong mr-2"></span>
             <span>{t?.calendar?.categories?.race || "Carrera"}</span>
           </div>
           <div className="flex items-center">
@@ -264,7 +264,7 @@ function Calendar() {
             });
             
             return (
-              <div key={month} className="bg-white rounded-lg shadow-soft p-4">
+              <div key={month} className="bg-surface rounded-lg shadow-soft p-4">
                 <h2 className="text-lg font-bold mb-4 text-center">{month} {selectedYear}</h2>
                   {/* Days of week header */}                <div className="grid grid-cols-7 gap-1 text-center text-sm font-medium mb-2">
                   {(t?.calendar?.weekDays || ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]).map(day => (
@@ -286,7 +286,7 @@ function Calendar() {
                     
                     return (                      <div 
                         key={`${monthIndex}-${day}`}
-                        className={`relative h-10 md:h-12 flex items-center justify-center border border-gray-100 rounded-sm ${
+                        className={`relative h-10 md:h-12 flex items-center justify-center border border-line rounded-sm ${
                           hasEvent 
                             ? `calendar-day ${eventCategory} cursor-pointer hover:shadow-md transition-all` 
                             : ''
@@ -303,7 +303,7 @@ function Calendar() {
                               title={eventsForDay.map(e => e.title).join(', ')}
                             ></span>
                             {eventsForDay.length > 1 && (
-                              <span className="text-xs text-gray-500">+{eventsForDay.length - 1}</span>
+                              <span className="text-xs text-muted">+{eventsForDay.length - 1}</span>
                             )}
                           </div>
                         )}
@@ -321,7 +321,7 @@ function Calendar() {
           <div className="fixed inset-0 flex items-center justify-center z-50">
             <div className="absolute inset-0 bg-black opacity-50" onClick={() => setIsModalOpen(false)}></div>
             
-            <div className={`bg-white rounded-lg shadow-lg w-full z-10 overflow-y-auto max-h-[90vh] ${selectedDateEvents.some(event => event.garmin_link) ? 'max-w-4xl' : 'max-w-lg'} p-6`}>
+            <div className={`bg-surface rounded-lg shadow-lg w-full z-10 overflow-y-auto max-h-[90vh] ${selectedDateEvents.some(event => event.garmin_link) ? 'max-w-4xl' : 'max-w-lg'} p-6`}>
               <div className="flex justify-between items-center mb-4">
                 <h3 className="text-xl font-bold">{t?.calendar?.eventsOn || "Eventos del"} {selectedDate.toLocaleDateString(language === 'es' ? 'es-ES' : 'en-US', { 
                   year: 'numeric', 
@@ -330,7 +330,7 @@ function Calendar() {
                 })}</h3>
                 <button 
                   onClick={() => setIsModalOpen(false)} 
-                  className="text-gray-500 hover:text-gray-700"
+                  className="text-muted hover:text-ink"
                   aria-label="Cerrar"
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -340,23 +340,23 @@ function Calendar() {
               </div>
               
               {selectedDateEvents.length === 0 ? (
-                <p className="text-center text-gray-500">{t?.calendar?.noEvents || "No hay eventos para esta fecha."}</p>
+                <p className="text-center text-muted">{t?.calendar?.noEvents || "No hay eventos para esta fecha."}</p>
               ) : (
                 <div className="space-y-4">
-                  {selectedDateEvents.map(event => (                    <div key={event.id} className={`border-l-4 border-${CALENDAR_CATEGORIES[event.category].color} pl-4 p-3 bg-gray-50 rounded-r`}>
+                  {selectedDateEvents.map(event => (                    <div key={event.id} className={`border-l-4 border-${CALENDAR_CATEGORIES[event.category].color} pl-4 p-3 bg-page rounded-r`}>
                       <div className="flex justify-between items-start">
                         <h4 className="font-semibold text-lg">{event.title}</h4>
                         <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold bg-${CALENDAR_CATEGORIES[event.category].color} bg-opacity-20 text-${CALENDAR_CATEGORIES[event.category].color}`}>
                           {CALENDAR_CATEGORIES[event.category].name}
                         </span>
-                      </div>                      <p className="text-gray-500 text-sm mt-1">
+                      </div>                      <p className="text-muted text-sm mt-1">
                         {event.date.toLocaleDateString(language === 'es' ? 'es-ES' : 'en-US', { 
                           year: 'numeric', 
                           month: 'long', 
                           day: 'numeric' 
                         })}
                       </p>
-                      <p className="mt-2 text-gray-700">{event.description}</p>
+                      <p className="mt-2 text-soft">{event.description}</p>
                       
                       {event.garmin_link && (
                         <div className="mt-4 border-t pt-4">
@@ -378,8 +378,8 @@ function Calendar() {
                           <h5 className="font-medium text-sm mb-2">{t?.calendar?.weather?.title || "Pronóstico del tiempo"}</h5>
                           
                           {loadingWeather && (
-                            <div className="flex items-center text-gray-500 text-sm">
-                              <div className="inline-block animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-blue-500 mr-2"></div>
+                            <div className="flex items-center text-muted text-sm">
+                              <div className="inline-block animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-accent mr-2"></div>
                               <span>{t?.calendar?.weather?.loading || "Cargando pronóstico..."}</span>
                             </div>
                           )}
@@ -389,7 +389,7 @@ function Calendar() {
                           )}
                           
                           {weatherData && !loadingWeather && !weatherError && (
-                            <div className="bg-blue-50 p-3 rounded-md weather-forecast-content">
+                            <div className="bg-accent-tint p-3 rounded-md weather-forecast-content">
                               <div className="flex items-center mb-2">
                                 <img 
                                   src={weatherData.iconUrl} 
@@ -398,21 +398,21 @@ function Calendar() {
                                 />
                                 <div className="ml-2">
                                   <p className="font-medium">{weatherData.cityName}</p>
-                                  <p className="text-sm text-gray-600 capitalize">{weatherData.description}</p>
+                                  <p className="text-sm text-muted capitalize">{weatherData.description}</p>
                                 </div>
                               </div>
                               
                               <div className="grid grid-cols-3 gap-2 text-sm">
                                 <div>
-                                  <p className="text-gray-500">{t?.calendar?.weather?.temperature || "Temperatura"}</p>
+                                  <p className="text-muted">{t?.calendar?.weather?.temperature || "Temperatura"}</p>
                                   <p className="font-medium">{weatherData.temperature} {t?.calendar?.weather?.degrees || "°C"}</p>
                                 </div>
                                 <div>
-                                  <p className="text-gray-500">{t?.calendar?.weather?.humidity || "Humedad"}</p>
+                                  <p className="text-muted">{t?.calendar?.weather?.humidity || "Humedad"}</p>
                                   <p className="font-medium">{weatherData.humidity} {t?.calendar?.weather?.percent || "%"}</p>
                                 </div>
                                 <div>
-                                  <p className="text-gray-500">{t?.calendar?.weather?.wind || "Viento"}</p>
+                                  <p className="text-muted">{t?.calendar?.weather?.wind || "Viento"}</p>
                                   <p className="font-medium">{weatherData.windSpeed} {t?.calendar?.weather?.kmh || "km/h"}</p>
                                 </div>
                               </div>
@@ -427,7 +427,7 @@ function Calendar() {
                             href={event.link} 
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center text-blue-600 hover:text-blue-800 hover:underline" 
+                            className="inline-flex items-center text-accent-soft hover:text-ink hover:underline" 
                           >
                             {t?.calendar?.viewDetails || "Ver detalles"}
                             <svg className="w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20">
@@ -443,7 +443,7 @@ function Calendar() {
                 <div className="mt-6 flex justify-end">
                 <button 
                   onClick={() => setIsModalOpen(false)} 
-                  className="px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300 transition font-medium"
+                  className="px-4 py-2 bg-raised rounded-lg hover:bg-line transition font-medium"
                 >
                   {t?.calendar?.close || "Cerrar"}
                 </button>

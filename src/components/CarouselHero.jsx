@@ -78,7 +78,7 @@ function CarouselHero() {
               <p className="text-xl md:text-2xl text-white mb-8">{slide.subtitle}</p>
               <Link 
                 to={slide.link} 
-                className="inline-block px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
+                className="inline-block px-8 py-3 bg-accent-strong hover:bg-accent text-white rounded-lg transition-colors"
               >
                 View Race Details
               </Link>

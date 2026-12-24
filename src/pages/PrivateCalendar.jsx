@@ -1,70 +1,69 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { getPrivateConfig, lock } from '../utils/privateArea';
 import { useLanguage } from '../translations/LanguageContext.jsx';
+
+// Los eventos de día completo llegan solo con fecha (AAAA-MM-DD)
+const formatStart = ({ dateTime, date }, locale) =>
+  dateTime
+    ? new Date(dateTime).toLocaleString(locale, { dateStyle: 'full', timeStyle: 'short' })
+    : new Date(`${date}T00:00:00`).toLocaleDateString(locale, { dateStyle: 'full' });
 
 function PrivateCalendar() {
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState(false);
   const [events, setEvents] = useState([]);
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   useEffect(() => {
-    // Verificar autenticación
-    const isAuthenticated = sessionStorage.getItem('privateAuth') === 'true';
-    if (!isAuthenticated) {
-      navigate('/private');
+    const config = getPrivateConfig();
+    if (!config) {
+      navigate('/private', { replace: true });
       return;
     }
 
-    // Cargar el cliente de Google Calendar
-    const loadGoogleCalendar = async () => {
+    const controller = new AbortController();
+
+    const loadEvents = async () => {
+      const params = new URLSearchParams({
+        key: config.apiKey,
+        timeMin: new Date().toISOString(),
+        maxResults: '100',
+        singleEvents: 'true',
+        orderBy: 'startTime',
+      });
       try {
-        // Cargar el script de Google Calendar API
-        const script = document.createElement('script');
-        script.src = 'https://apis.google.com/js/api.js';
-        script.onload = initializeGoogleCalendar;
-        document.body.appendChild(script);
+        const response = await fetch(
+          `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(config.calendarId)}/events?${params}`,
+          { signal: controller.signal }
+        );
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        setEvents(data.items ?? []);
+        setLoading(false);
       } catch (err) {
-        setError(t?.private?.calendarError || 'Error loading calendar');
+        if (controller.signal.aborted) return;
+        console.error('Error al cargar el calendario:', err.message);
+        setError(true);
         setLoading(false);
       }
     };
 
-    loadGoogleCalendar();
-  }, [navigate, t]);
+    loadEvents();
+    return () => controller.abort();
+  }, [navigate]);
 
-  const initializeGoogleCalendar = () => {
-    window.gapi.load('client', async () => {
-      try {
-        await window.gapi.client.init({
-          apiKey: import.meta.env.VITE_GOOGLE_CALENDAR_API_KEY,
-          discoveryDocs: ['https://www.googleapis.com/discovery/v1/apis/calendar/v3/rest'],
-        });
-
-        // Obtener eventos del calendario
-        const response = await window.gapi.client.calendar.events.list({
-          calendarId: import.meta.env.VITE_GOOGLE_CALENDAR_ID,
-          timeMin: new Date().toISOString(),
-          maxResults: 100,
-          singleEvents: true,
-          orderBy: 'startTime',
-        });
-
-        setEvents(response.result.items);
-        setLoading(false);
-      } catch (err) {
-        setError(t?.private?.calendarError || 'Error loading calendar');
-        setLoading(false);
-      }
-    });
+  const handleLogout = () => {
+    lock();
+    navigate('/private', { replace: true });
   };
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-page flex items-center justify-center">
         <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500 mb-4"></div>
+          <div className="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-accent mb-4"></div>
           <p>{t?.private?.loading || 'Loading calendar...'}</p>
         </div>
       </div>
@@ -73,37 +72,42 @@ function PrivateCalendar() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+      <div className="min-h-screen bg-page flex items-center justify-center">
+        <div className="bg-red-500/15 border border-red-400 text-red-300 px-4 py-3 rounded relative" role="alert">
           <strong className="font-bold">Error: </strong>
-          <span className="block sm:inline">{error}</span>
+          <span className="block sm:inline">{t?.private?.calendarError || 'Error loading calendar'}</span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
+    <div className="min-h-screen bg-page py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className="text-3xl font-bold text-center mb-8">
           {t?.private?.calendar || 'Training Calendar'}
         </h1>
         
-        <div className="bg-white shadow overflow-hidden sm:rounded-md">
-          <ul className="divide-y divide-gray-200">
+        <div className="bg-surface shadow overflow-hidden sm:rounded-md">
+          {events.length === 0 && (
+            <p className="px-4 py-8 text-center text-muted">
+              {t?.private?.empty || 'No upcoming events.'}
+            </p>
+          )}
+          <ul className="divide-y divide-line">
             {events.map((event) => (
               <li key={event.id} className="px-4 py-4 sm:px-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-lg font-medium text-gray-900">
+                    <h3 className="text-lg font-medium text-ink">
                       {event.summary}
                     </h3>
-                    <p className="mt-1 text-sm text-gray-500">
-                      {new Date(event.start.dateTime || event.start.date).toLocaleString()}
+                    <p className="mt-1 text-sm text-muted">
+                      {formatStart(event.start, language)}
                     </p>
                   </div>
                   {event.description && (
-                    <p className="mt-1 text-sm text-gray-600 max-w-xl">
+                    <p className="mt-1 text-sm text-muted max-w-xl">
                       {event.description}
                     </p>
                   )}
@@ -111,6 +115,14 @@ function PrivateCalendar() {
               </li>
             ))}
           </ul>
+        </div>
+        <div className="mt-8 text-center">
+          <button
+            onClick={handleLogout}
+            className="px-4 py-2 bg-raised text-ink rounded-lg hover:bg-line transition-colors"
+          >
+            {t?.private?.logout || 'Log out'}
+          </button>
         </div>
       </div>
     </div>

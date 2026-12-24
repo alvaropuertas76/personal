@@ -123,11 +123,11 @@ function StagedUltramarathons() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
         <div>
           <h1 className="text-3xl font-bold mb-2">Staged Ultramarathons</h1>
-          <p className="text-gray-600">Multi-day ultra adventures around the world</p>
+          <p className="text-muted">Multi-day ultra adventures around the world</p>
         </div>
         <div className="mt-4 md:mt-0">          <Link 
             to="/next-challenges" 
-            className="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded transition-colors"
+            className="inline-flex items-center px-4 py-2 bg-accent-strong hover:bg-accent text-white rounded transition-colors"
           >
             <i className="fas fa-plus-circle mr-2"></i>
             Add New Staged Ultra
@@ -136,13 +136,13 @@ function StagedUltramarathons() {
       </div>
       
       {/* Filters */}
-      <div className="bg-white rounded-lg shadow-md p-4 mb-6">
+      <div className="bg-surface rounded-lg shadow-md p-4 mb-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between">
           <div className="mb-4 md:mb-0">
-            <label htmlFor="year-filter" className="mr-2 text-sm font-medium text-gray-700">Filter by year:</label>
+            <label htmlFor="year-filter" className="mr-2 text-sm font-medium text-soft">Filter by year:</label>
             <select 
               id="year-filter"
-              className="border rounded-md px-3 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="border rounded-md px-3 py-1 focus:outline-none focus:ring-2 focus:ring-accent"
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
             >
@@ -153,10 +153,10 @@ function StagedUltramarathons() {
             </select>
           </div>
           <div>
-            <label htmlFor="sort-by" className="mr-2 text-sm font-medium text-gray-700">Sort by:</label>
+            <label htmlFor="sort-by" className="mr-2 text-sm font-medium text-soft">Sort by:</label>
             <select 
               id="sort-by"
-              className="border rounded-md px-3 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="border rounded-md px-3 py-1 focus:outline-none focus:ring-2 focus:ring-accent"
               value={sorting}
               onChange={(e) => setSorting(e.target.value)}
             >
@@ -174,7 +174,7 @@ function StagedUltramarathons() {
           <Link 
             key={ultra.id} 
             to={`/race/${ultra.id}`}
-            className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow race-card"
+            className="bg-surface rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow race-card"
           >
             <div className="h-48 overflow-hidden relative">
               <img 
@@ -189,28 +189,28 @@ function StagedUltramarathons() {
             <div className="p-4">
               <div className="flex justify-between items-start">
                 <div className="space-y-1 text-sm">
-                  <div className="flex items-center text-gray-600">
+                  <div className="flex items-center text-muted">
                     <i className="far fa-calendar-alt w-4 mr-1"></i>
                     <span>{ultra.date}</span>
                   </div>
-                  <div className="flex items-center text-gray-600">
+                  <div className="flex items-center text-muted">
                     <i className="fas fa-map-marker-alt w-4 mr-1"></i>
                     <span>{ultra.location}</span>
                   </div>
-                  <div className="flex items-center text-gray-600">
+                  <div className="flex items-center text-muted">
                     <i className="fas fa-route w-4 mr-1"></i>
                     <span>{ultra.distance}</span>
                   </div>
-                  <div className="flex items-center text-gray-600">
+                  <div className="flex items-center text-muted">
                     <i className="fas fa-layer-group w-4 mr-1"></i>
                     <span>{ultra.stages}</span>
                   </div>
-                  <div className="flex items-center text-gray-600">
+                  <div className="flex items-center text-muted">
                     <i className="fas fa-stopwatch w-4 mr-1"></i>
                     <span>{ultra.finishTime}</span>
                   </div>
                 </div>
-                <div className="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full">
+                <div className="bg-orange-500/15 text-orange-300 text-xs px-2 py-1 rounded-full">
                   Staged Ultra
                 </div>
               </div>
@@ -220,12 +220,12 @@ function StagedUltramarathons() {
       </div>
       
       {sortedStagedUltras.length === 0 && (
-        <div className="text-center py-12 bg-gray-50 rounded-lg">
-          <i className="fas fa-campground text-gray-300 text-5xl mb-4"></i>
-          <p className="text-gray-500 text-lg">No staged ultramarathons found with the selected filter.</p>
+        <div className="text-center py-12 bg-page rounded-lg">
+          <i className="fas fa-campground text-soft text-5xl mb-4"></i>
+          <p className="text-muted text-lg">No staged ultramarathons found with the selected filter.</p>
           <button 
             onClick={() => setFilter("all")} 
-            className="mt-4 text-blue-600 hover:text-blue-800"
+            className="mt-4 text-accent-soft hover:text-ink"
           >
             Clear filters
           </button>

@@ -49,7 +49,7 @@ function SupporterCarousel({ images }) {
   };
 
   if (!images || images.length === 0) {
-    return <div className="h-[400px] bg-gray-200 flex items-center justify-center">No images available</div>;
+    return <div className="h-[400px] bg-raised flex items-center justify-center">No images available</div>;
   }
 
   return (

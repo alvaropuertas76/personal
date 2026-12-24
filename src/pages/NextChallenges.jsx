@@ -132,16 +132,16 @@ function NextChallenges() {
   return (
     <div className="container mx-auto px-4 py-8">
       <h1 className="text-3xl font-bold mb-2">Next Challenges</h1>
-      <p className="text-gray-600 mb-8">Upcoming races, training goals, and future aspirations</p>
+      <p className="text-muted mb-8">Upcoming races, training goals, and future aspirations</p>
       
       {/* Tab Navigation */}
-      <div className="border-b border-gray-200 mb-8">
+      <div className="border-b border-line mb-8">
         <nav className="flex space-x-8">
           <button
             className={`py-4 px-1 border-b-2 font-medium text-sm ${
               activeTab === "upcoming" 
-                ? "border-blue-500 text-blue-600" 
-                : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                ? "border-accent text-accent-soft" 
+                : "border-transparent text-muted hover:text-ink hover:border-line"
             }`}
             onClick={() => setActiveTab("upcoming")}
           >
@@ -150,8 +150,8 @@ function NextChallenges() {
           <button
             className={`py-4 px-1 border-b-2 font-medium text-sm ${
               activeTab === "training" 
-                ? "border-blue-500 text-blue-600" 
-                : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                ? "border-accent text-accent-soft" 
+                : "border-transparent text-muted hover:text-ink hover:border-line"
             }`}
             onClick={() => setActiveTab("training")}
           >
@@ -160,8 +160,8 @@ function NextChallenges() {
           <button
             className={`py-4 px-1 border-b-2 font-medium text-sm ${
               activeTab === "wishlist" 
-                ? "border-blue-500 text-blue-600" 
-                : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                ? "border-accent text-accent-soft" 
+                : "border-transparent text-muted hover:text-ink hover:border-line"
             }`}
             onClick={() => setActiveTab("wishlist")}
           >
@@ -173,9 +173,9 @@ function NextChallenges() {
       {/* Upcoming Races Tab */}
       {activeTab === "upcoming" && (
         <div className="animate-fade-in">
-          <div className="mb-8 bg-blue-50 rounded-lg p-6">
+          <div className="mb-8 bg-accent-tint rounded-lg p-6">
             <h2 className="text-xl font-bold mb-3">2024-2025 Race Schedule</h2>
-            <p className="text-gray-600">
+            <p className="text-muted">
               My focus for the upcoming year is building endurance and speed for both road marathons and trail ultras, 
               with the Atacama Crossing as my primary target event in early 2025.
             </p>
@@ -183,7 +183,7 @@ function NextChallenges() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {upcomingRaces.map(race => (
-              <div key={race.id} className="race-card bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
+              <div key={race.id} className="race-card bg-surface rounded-lg shadow-md overflow-hidden flex flex-col">
                 <div className="h-48 overflow-hidden">
                   <img 
                     src={race.image} 
@@ -200,16 +200,16 @@ function NextChallenges() {
                     <h3 className="text-xl font-semibold">{race.title}</h3>
                     <span className={`px-2 py-1 text-xs rounded-full ${
                       race.status === "registered" 
-                        ? "bg-green-100 text-green-800" 
+                        ? "bg-green-500/15 text-green-300" 
                         : race.status === "training" 
-                        ? "bg-yellow-100 text-yellow-800" 
-                        : "bg-blue-100 text-blue-800"
+                        ? "bg-yellow-500/15 text-yellow-300" 
+                        : "bg-accent-tint text-accent-soft"
                     }`}>
                       {race.status === "registered" ? "Registered" : 
                        race.status === "training" ? "Training" : "Planned"}
                     </span>
                   </div>
-                  <div className="mb-4 space-y-1 text-sm text-gray-600">
+                  <div className="mb-4 space-y-1 text-sm text-muted">
                     <div className="flex items-center">
                       <i className="far fa-calendar-alt w-4 mr-1"></i>
                       <span>{race.date}</span>
@@ -223,11 +223,11 @@ function NextChallenges() {
                       <span>{race.distance}</span>
                     </div>
                   </div>
-                  <p className="text-gray-700 mb-4 text-sm line-clamp-3">{race.description}</p>
+                  <p className="text-soft mb-4 text-sm line-clamp-3">{race.description}</p>
                 </div>                <div className="p-4 pt-0 mt-auto">
                   <Link 
                     to="/next-challenges" 
-                    className="inline-block w-full text-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
+                    className="inline-block w-full text-center px-4 py-2 bg-accent-strong hover:bg-accent text-white rounded-lg transition-colors"
                   >
                     View Race Details
                   </Link>
@@ -241,9 +241,9 @@ function NextChallenges() {
       {/* Training Targets Tab */}
       {activeTab === "training" && (
         <div className="animate-fade-in">
-          <div className="mb-8 bg-blue-50 rounded-lg p-6">
+          <div className="mb-8 bg-accent-tint rounded-lg p-6">
             <h2 className="text-xl font-bold mb-3">Current Training Phase</h2>
-            <p className="text-gray-600">
+            <p className="text-muted">
               Base building phase for Atacama Crossing, focusing on increasing weekly mileage, 
               back-to-back long runs, and heat acclimatization training.
             </p>
@@ -251,83 +251,83 @@ function NextChallenges() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {trainingTargets.map((target, index) => (
-              <div key={index} className="bg-white rounded-lg shadow-md p-6">
+              <div key={index} className="bg-surface rounded-lg shadow-md p-6">
                 <h3 className="font-semibold text-lg mb-3">{target.title}</h3>
                 <div className="flex justify-between mb-1">
-                  <span className="text-sm text-gray-700">
+                  <span className="text-sm text-soft">
                     Currently: {target.current} {target.unit}
                   </span>
-                  <span className="text-sm text-gray-700">
+                  <span className="text-sm text-soft">
                     Target: {target.target} {target.unit}
                   </span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2.5">
+                <div className="w-full bg-raised rounded-full h-2.5">
                   <div 
-                    className="bg-blue-600 h-2.5 rounded-full" 
+                    className="bg-accent-strong h-2.5 rounded-full" 
                     style={{ width: `${target.percentage}%` }}
                   ></div>
                 </div>
-                <div className="mt-2 text-right text-sm text-gray-600">
+                <div className="mt-2 text-right text-sm text-muted">
                   {target.percentage}% of goal
                 </div>
               </div>
             ))}
           </div>
           
-          <div className="mt-8 bg-white rounded-lg shadow-md p-6">
+          <div className="mt-8 bg-surface rounded-lg shadow-md p-6">
             <h3 className="font-semibold text-lg mb-4">Weekly Training Schedule</h3>
             <div className="overflow-x-auto">
               <table className="min-w-full">
-                <thead className="bg-gray-50">
+                <thead className="bg-page">
                   <tr>
-                    <th className="py-3 px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Day</th>
-                    <th className="py-3 px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Morning</th>
-                    <th className="py-3 px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Evening</th>
-                    <th className="py-3 px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Notes</th>
+                    <th className="py-3 px-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Day</th>
+                    <th className="py-3 px-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Morning</th>
+                    <th className="py-3 px-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Evening</th>
+                    <th className="py-3 px-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Notes</th>
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
+                <tbody className="bg-surface divide-y divide-line">
                   <tr>
-                    <td className="py-4 px-4 text-sm font-medium text-gray-900">Monday</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Recovery Run (8km)</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Strength Training</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Easy pace, focus on form</td>
+                    <td className="py-4 px-4 text-sm font-medium text-ink">Monday</td>
+                    <td className="py-4 px-4 text-sm text-muted">Recovery Run (8km)</td>
+                    <td className="py-4 px-4 text-sm text-muted">Strength Training</td>
+                    <td className="py-4 px-4 text-sm text-muted">Easy pace, focus on form</td>
                   </tr>
                   <tr>
-                    <td className="py-4 px-4 text-sm font-medium text-gray-900">Tuesday</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Tempo Run (12km)</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Core Work</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Include hills</td>
+                    <td className="py-4 px-4 text-sm font-medium text-ink">Tuesday</td>
+                    <td className="py-4 px-4 text-sm text-muted">Tempo Run (12km)</td>
+                    <td className="py-4 px-4 text-sm text-muted">Core Work</td>
+                    <td className="py-4 px-4 text-sm text-muted">Include hills</td>
                   </tr>
                   <tr>
-                    <td className="py-4 px-4 text-sm font-medium text-gray-900">Wednesday</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Easy Run (10km)</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Yoga</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Recovery focused</td>
+                    <td className="py-4 px-4 text-sm font-medium text-ink">Wednesday</td>
+                    <td className="py-4 px-4 text-sm text-muted">Easy Run (10km)</td>
+                    <td className="py-4 px-4 text-sm text-muted">Yoga</td>
+                    <td className="py-4 px-4 text-sm text-muted">Recovery focused</td>
                   </tr>
                   <tr>
-                    <td className="py-4 px-4 text-sm font-medium text-gray-900">Thursday</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Interval Training (8km)</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Strength Training</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Track session</td>
+                    <td className="py-4 px-4 text-sm font-medium text-ink">Thursday</td>
+                    <td className="py-4 px-4 text-sm text-muted">Interval Training (8km)</td>
+                    <td className="py-4 px-4 text-sm text-muted">Strength Training</td>
+                    <td className="py-4 px-4 text-sm text-muted">Track session</td>
                   </tr>
                   <tr>
-                    <td className="py-4 px-4 text-sm font-medium text-gray-900">Friday</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Rest or Cross-Training</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Mobility Work</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Active recovery</td>
+                    <td className="py-4 px-4 text-sm font-medium text-ink">Friday</td>
+                    <td className="py-4 px-4 text-sm text-muted">Rest or Cross-Training</td>
+                    <td className="py-4 px-4 text-sm text-muted">Mobility Work</td>
+                    <td className="py-4 px-4 text-sm text-muted">Active recovery</td>
                   </tr>
                   <tr>
-                    <td className="py-4 px-4 text-sm font-medium text-gray-900">Saturday</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Long Run (28-32km)</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">-</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Trail routes with elevation</td>
+                    <td className="py-4 px-4 text-sm font-medium text-ink">Saturday</td>
+                    <td className="py-4 px-4 text-sm text-muted">Long Run (28-32km)</td>
+                    <td className="py-4 px-4 text-sm text-muted">-</td>
+                    <td className="py-4 px-4 text-sm text-muted">Trail routes with elevation</td>
                   </tr>
                   <tr>
-                    <td className="py-4 px-4 text-sm font-medium text-gray-900">Sunday</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Medium Long Run (15-18km)</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Recovery Stretch</td>
-                    <td className="py-4 px-4 text-sm text-gray-500">Back-to-back with Saturday</td>
+                    <td className="py-4 px-4 text-sm font-medium text-ink">Sunday</td>
+                    <td className="py-4 px-4 text-sm text-muted">Medium Long Run (15-18km)</td>
+                    <td className="py-4 px-4 text-sm text-muted">Recovery Stretch</td>
+                    <td className="py-4 px-4 text-sm text-muted">Back-to-back with Saturday</td>
                   </tr>
                 </tbody>
               </table>
@@ -339,16 +339,16 @@ function NextChallenges() {
       {/* Race Wishlist Tab */}
       {activeTab === "wishlist" && (
         <div className="animate-fade-in">
-          <div className="mb-8 bg-blue-50 rounded-lg p-6">
+          <div className="mb-8 bg-accent-tint rounded-lg p-6">
             <h2 className="text-xl font-bold mb-3">Race Bucket List</h2>
-            <p className="text-gray-600">
+            <p className="text-muted">
               These are the iconic races that represent my long-term goals and aspirations in endurance sports.
             </p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {wishlist.map((race, index) => (
-              <div key={index} className="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
+              <div key={index} className="bg-surface rounded-lg shadow-md overflow-hidden flex flex-col">
                 <div className="h-48 overflow-hidden">
                   <img 
                     src={race.image} 
@@ -367,7 +367,7 @@ function NextChallenges() {
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-semibold mb-2">{race.title}</h3>
-                  <div className="space-y-2 text-sm text-gray-600 mb-4">
+                  <div className="space-y-2 text-sm text-muted mb-4">
                     <div className="flex items-center">
                       <i className="fas fa-map-marker-alt w-4 mr-1"></i>
                       <span>{race.location}</span>
@@ -395,7 +395,7 @@ function NextChallenges() {
       <div className="mt-12 text-center">
         <Link 
           to="/next-challenges" 
-          className="inline-block bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors"
+          className="inline-block bg-accent-strong hover:bg-accent text-white px-8 py-3 rounded-lg font-semibold transition-colors"
         >
           <i className="fas fa-plus-circle mr-2"></i>
           Create New Race Challenge

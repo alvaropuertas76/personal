@@ -51,7 +51,7 @@ const VisitCounter = () => {
   return (
     <div className="flex items-center">
       <span className="mr-2">Visitantes:</span>
-      <div className="bg-gray-700 px-3 py-1 rounded text-gray-200">
+      <div className="bg-raised px-3 py-1 rounded text-soft">
         {loading ? (
           <span className="inline-block w-12 text-center">
             <i className="fas fa-spinner fa-spin"></i>
