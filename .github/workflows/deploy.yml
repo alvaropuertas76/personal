@@ -3,9 +3,13 @@ name: Build and Deploy
 # Publica la web directamente en GitHub Pages, sin guardar la versión
 # compilada en una rama del repositorio.
 # Requisito: Settings > Pages > Source = "GitHub Actions".
+#
+# De momento solo se lanza a mano, desde la pestaña Actions, para no pisar lo
+# publicado con "npm run deploy". Para publicar con cada push a main, configura
+# antes los secrets (ver README) y añade:
+#   push:
+#     branches: [main]
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
