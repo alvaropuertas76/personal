@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "tipo": "articulo",
+    "medio": "Planeta Running y Trail Run",
+    "titulo": "Boston, el lago Baikal y Rovaniemi",
+    "tituloEn": "Boston, Lake Baikal and Rovaniemi",
+    "nota": "Mis reportajes sobre el maratón de Boston, el del lago Baikal y el ultramaratón de Rovaniemi.",
+    "notaEn": "My reports on the Boston marathon, the Lake Baikal marathon and the Rovaniemi ultramarathon."
+  }
+]
