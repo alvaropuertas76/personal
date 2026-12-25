@@ -18,32 +18,32 @@ export const DREAM_RACES = [
     id: 'iditarod-trail-invitational',
     title: 'Iditarod Trail Invitational',
     place: { es: 'Alaska, Estados Unidos', en: 'Alaska, United States' },
-    distance: { es: '563 o 1.609 km', en: '563 or 1,609 km' },
+    distance: { es: '563 km', en: '563 km' },
     coordinates: { lat: 61.4614, lng: -149.7232 },
     website: 'https://itialaska.com/',
     next: { date: '2027-02-28', es: '28 de febrero de 2027', en: '28 February 2027' },
     summary: {
-      es: 'La ruta del Iditarod, pero sin perros: a pie, en bici o con esquís por el invierno de Alaska.',
-      en: 'The Iditarod route, but without dogs: on foot, by bike or on skis through the Alaskan winter.',
+      es: 'La ruta del Iditarod, pero sin perros: a pie, en bici o con esquís por el invierno de Alaska. Mi sueño es la de 563 km.',
+      en: 'The Iditarod route, but without dogs: on foot, by bike or on skis through the Alaskan winter. My dream is the 563 km race.',
     },
     facts: [
-      [{ es: 'Tiempo límite', en: 'Time limit' }, { es: '30 días (1.609 km)', en: '30 days (1,609 km)' }],
+      [{ es: 'Controles', en: 'Checkpoints' }, { es: '6', en: '6' }],
       [{ es: 'Temperatura', en: 'Temperature' }, { es: 'Hasta −45 °C', en: 'Down to −45 °C' }],
       [{ es: 'Desde', en: 'Since' }, { es: '2002', en: '2002' }],
     ],
     history: {
       es: [
         'Desde los años ochenta se compite por esta ruta sin más motor que las propias piernas, primero con las pruebas Iditabike e Iditasport. Bill Merchant se separó de aquella organización y creó la Iditarod Trail Invitational, que se celebra con ese nombre desde 2002.',
-        'Sale una semana antes que la famosa carrera de trineos de perros y comparte con ella el camino histórico: del lago Knik a McGrath, cruzando la cordillera de Alaska, y de allí hasta Nome, a orillas del mar de Bering.',
+        'Sale una semana antes que la famosa carrera de trineos de perros y comparte con ella el camino histórico: del lago Knik a McGrath, cruzando la cordillera de Alaska. Ahí acaban los 563 km; la larga sigue hasta Nome, a orillas del mar de Bering.',
       ],
       en: [
         'People have been racing along this route under their own power since the eighties, first in events called Iditabike and Iditasport. Bill Merchant broke away from that organization and created the Iditarod Trail Invitational, held under that name since 2002.',
-        'It starts a week before the famous sled dog race and shares its historic trail: from Knik Lake to McGrath, over the Alaska Range, and from there to Nome, on the shore of the Bering Sea.',
+        'It starts a week before the famous sled dog race and shares its historic trail: from Knik Lake to McGrath, over the Alaska Range. That is where the 563 km race ends; the long one carries on to Nome, on the shore of the Bering Sea.',
       ],
     },
     features: {
-      es: ['Tres distancias: 241 km, 563 km hasta McGrath y 1.609 km hasta Nome.', 'Cada uno lleva su material de supervivencia y elige su camino entre controles.', 'Para los 563 km hay que haber terminado dos pruebas clasificatorias, como la Arrowhead 135, o acreditar mucha experiencia invernal.', 'A los 1.609 km solo se puede optar tras terminar dos veces los 563.'],
-      en: ['Three distances: 241 km, 563 km to McGrath and 1,609 km to Nome.', 'Everyone carries their own survival gear and chooses their own line between checkpoints.', 'The 563 km race requires two finishes in qualifying events, such as the Arrowhead 135, or extensive winter experience.', 'The 1,609 km race is only open to those who have finished the 563 twice.'],
+      es: ['Del lago Knik a McGrath, con seis controles donde hay comida y algún sitio para dormir. También hay distancias de 241 y 1.609 km.', 'Cada uno lleva su material de supervivencia y elige su camino entre controles.', 'Para entrar hay que haber terminado dos pruebas clasificatorias, como la Arrowhead 135, o acreditar mucha experiencia invernal.'],
+      en: ['From Knik Lake to McGrath, with six checkpoints offering food and a little room to sleep. There are also 241 and 1,609 km distances.', 'Everyone carries their own survival gear and chooses their own line between checkpoints.', 'Entry requires two finishes in qualifying events, such as the Arrowhead 135, or extensive winter experience.'],
     },
     photos: [
       photo('iditarod-1', 'Anochecer junto a la ruta histórica del Iditarod', 'Dusk along the Iditarod National Historic Trail', 'Bureau of Land Management', PD, 'Iditarod National Historic Trail, Alaska (36599186731).jpg'),
@@ -55,37 +55,37 @@ export const DREAM_RACES = [
     id: '6633-arctic-ultra',
     title: '6633 Arctic Ultra',
     place: { es: 'Yukón y Territorios del Noroeste, Canadá', en: 'Yukon and Northwest Territories, Canada' },
-    distance: { es: '193 o 617 km', en: '193 or 617 km' },
+    distance: { es: '193 km', en: '193 km' },
     coordinates: { lat: 66.3717, lng: -136.7206 },
     website: 'https://www.66adventure.com/races/6633-arctic-ultra/',
     next: { date: '2028-02-24', es: '24 de febrero de 2028', en: '24 February 2028' },
     summary: {
-      es: 'Sin parar, tirando de un trineo, desde el Yukón hasta la orilla del océano Ártico.',
-      en: 'Non-stop, pulling a sled, from the Yukon to the shore of the Arctic Ocean.',
+      es: 'Sin parar, tirando de un trineo y cruzando a pie el Círculo Polar Ártico.',
+      en: 'Non-stop, pulling a sled and crossing the Arctic Circle on foot.',
     },
     facts: [
-      [{ es: 'Tiempo límite', en: 'Time limit' }, { es: '71 h o 215 h', en: '71 h or 215 h' }],
+      [{ es: 'Tiempo límite', en: 'Time limit' }, { es: '71 horas', en: '71 hours' }],
       [{ es: 'Temperatura', en: 'Temperature' }, { es: 'Hasta −50 °C', en: 'Down to −50 °C' }],
       [{ es: 'Desde', en: 'Since' }, { es: '2007', en: '2007' }],
     ],
     history: {
       es: [
         'El nombre es una latitud: 66° 33′, la del Círculo Polar Ártico, que los corredores cruzan a pie. La primera edición fue en 2007, sobre la carretera Dempster, y la creó Martin Like.',
-        'Terminar los 617 km es cosa de muy pocos: en 2023 salieron veinte y llegaron seis. Ahora se celebra cada tres años.',
+        'Hay también una distancia de 617 km que sigue hasta el océano Ártico y que terminan muy pocos: en 2023 salieron veinte y llegaron seis. Ahora la prueba se celebra cada tres años.',
       ],
       en: [
         'The name is a latitude: 66° 33′, the Arctic Circle, which runners cross on foot. The first edition was held in 2007 on the Dempster Highway, and the race was created by Martin Like.',
-        'Very few finish the 617 km: in 2023 twenty started and six made it. It is now held every three years.',
+        'There is also a 617 km distance that carries on to the Arctic Ocean, and very few finish it: in 2023 twenty started and six made it. The event is now held every three years.',
       ],
     },
     features: {
-      es: ['Salida en Eagle Plains. La corta acaba en Fort McPherson y la larga en Tuktoyaktuk, junto al Ártico.', 'Autosuficiencia: comida, hornillo, saco y refugio van en el trineo de cada uno.', 'Controles cada 50 a 110 km, con agua caliente y un sitio donde resguardarse.', '40 plazas para 2028.'],
-      en: ['It starts in Eagle Plains. The short race ends in Fort McPherson and the long one in Tuktoyaktuk, by the Arctic Ocean.', 'Self-sufficient: food, stove, sleeping bag and shelter travel on your own sled.', 'Checkpoints every 50 to 110 km, with hot water and somewhere to shelter.', '40 places for 2028.'],
+      es: ['De Eagle Plains, en el Yukón, a Fort McPherson, en los Territorios del Noroeste.', 'Autosuficiencia: comida, hornillo, saco y refugio van en el trineo de cada uno.', 'Controles cada 50 a 110 km, con agua caliente y un sitio donde resguardarse.', '40 plazas para 2028, entre las dos distancias.'],
+      en: ['From Eagle Plains, in the Yukon, to Fort McPherson, in the Northwest Territories.', 'Self-sufficient: food, stove, sleeping bag and shelter travel on your own sled.', 'Checkpoints every 50 to 110 km, with hot water and somewhere to shelter.', '40 places for 2028 across both distances.'],
     },
     photos: [
       photo('6633-1', 'Los montes Tombstone, en el Yukón, de camino a la salida', 'The Tombstone Mountains in the Yukon, on the way to the start', 'Dlogic', 'CC BY 3.0', 'Tombstone mountain range winter.jpg'),
       photo('6633-2', 'El hielo de una carretera invernal en los Territorios del Noroeste', 'The ice of a winter road in the Northwest Territories', 'Ian Mackenzie', 'CC BY 2.0', 'Ice road in the Northwest Territories -a.jpg'),
-      photo('6633-3', 'La antigua carretera de hielo a Tuktoyaktuk, hoy cerrada', 'The old ice road to Tuktoyaktuk, now closed', 'Samuell', 'CC BY 4.0', 'Tuk ice road closed.jpg'),
+      photo('6633-3', 'La antigua carretera de hielo a Tuktoyaktuk, la meta de la distancia larga', 'The old ice road to Tuktoyaktuk, where the long race finishes', 'Samuell', 'CC BY 4.0', 'Tuk ice road closed.jpg'),
     ],
   },
   {
