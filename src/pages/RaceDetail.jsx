@@ -51,7 +51,7 @@ function RaceDetail() {
   return (
     <article>
       <div className="relative h-72 md:h-96 overflow-hidden">
-        <RaceCover race={race} className={race.image ? '' : '[&>*]:hidden'} />
+        <RaceCover race={race} hero className={race.image ? '' : '[&>*]:hidden'} />
         <div className="absolute inset-0 bg-gradient-to-t from-page via-page/60 to-transparent"></div>
         <div className="absolute inset-x-0 bottom-0 container mx-auto px-4 pb-8">
           <p className="text-accent-soft font-medium mb-2">
@@ -65,6 +65,22 @@ function RaceDetail() {
           </p>
         </div>
       </div>
+
+      {race.imageCredit && (
+        <p className="container mx-auto px-4 pt-3 text-xs text-muted">
+          {race.imageCredit.url ? (
+            <>
+              {es ? 'Imagen del lugar' : 'Picture of the place'}:{' '}
+              <a href={race.imageCredit.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">
+                {race.imageCredit.author}, {race.imageCredit.license}, Wikimedia Commons
+              </a>{' '}
+              ({es ? 'recortada' : 'cropped'})
+            </>
+          ) : (
+            `${es ? 'Foto' : 'Photo'}: ${race.imageCredit.author}`
+          )}
+        </p>
+      )}
 
       <div className="container mx-auto px-4 py-8 space-y-10">
         <dl className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -144,8 +160,11 @@ function RaceDetail() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {race.photos.map((photo) => (
                 <figure key={photo.url} className="bg-surface rounded-lg overflow-hidden">
-                  <img src={photo.url} alt={photo.caption} className="w-full h-72 object-cover" loading="lazy" />
-                  <figcaption className="p-3 text-sm text-muted">{photo.caption}</figcaption>
+                  <img src={photo.url} alt={photo.caption} className={`w-full h-96 ${photo.portrait ? 'object-contain bg-deep' : 'object-cover'}`} loading="lazy" />
+                  <figcaption className="p-3 text-sm text-muted">
+                    {photo.caption}
+                    {photo.credit && ` · ${es ? 'Foto' : 'Photo'}: ${photo.credit}`}
+                  </figcaption>
                 </figure>
               ))}
             </div>

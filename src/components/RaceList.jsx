@@ -102,7 +102,7 @@ function RaceList({ category, title, intro }) {
           const distance = race.distance ? `${formatNumber(race.distance, language, 1)} km` : typeLabel(race.type);
           return (
             <Link key={race.id} to={`/race/${race.id}`} className="bg-surface rounded-lg overflow-hidden race-card flex flex-col">
-              <div className="h-40">
+              <div className="h-52">
                 <RaceCover race={race} distance={distance} />
               </div>
               <div className="p-5 flex flex-col flex-grow">
