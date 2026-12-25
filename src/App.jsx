@@ -21,6 +21,7 @@ import StagedUltramarathons from './pages/categories/StagedUltramarathons';
 import Triathlons from './pages/categories/Triathlons';
 import Statistics from './pages/categories/Statistics';
 import RaceMap from './pages/RaceMap';
+import Gear from './pages/Gear';
 
 function App() {  
   return (
@@ -34,6 +35,7 @@ function App() {
             <Route path="ultramarathons" element={<Ultramarathons />} />
             <Route path="staged-ultramarathons" element={<StagedUltramarathons />} />
             <Route path="triathlons" element={<Triathlons />} />
+            <Route path="gear" element={<Gear />} />
             <Route path="race-map" element={<RaceMap />} />
             <Route path="future-projects" element={<Navigate to="/next-challenges" replace />} />            
             <Route path="statistics" element={<Statistics />} />

@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import MapSection from '../components/MapSection';
 import RaceCover from '../components/RaceCover';
 import { useLanguage } from '../translations/LanguageContext.jsx';
+import { gearOf, useGear } from '../utils/gear';
 import { RACES, TYPE_LABELS, formatDate, formatNumber, isFinished, pace } from '../utils/races';
 
 const CATEGORIES = {
@@ -17,6 +18,7 @@ function RaceDetail() {
   const { id } = useParams();
   const { language } = useLanguage();
   const es = language === 'es';
+  const gearData = useGear();
   const race = RACES.find((item) => item.id === id);
 
   if (!race) {
@@ -35,6 +37,7 @@ function RaceDetail() {
   const position = siblings.indexOf(race);
   const newer = siblings[position - 1];
   const older = siblings[position + 1];
+  const gear = gearOf(race, gearData);
   const finished = isFinished(race);
   const km = race.distance && `${formatNumber(race.distance, language, 3)} km`;
 
@@ -116,6 +119,22 @@ function RaceDetail() {
                 </tbody>
               </table>
             </div>
+          </section>
+        )}
+
+        {gear.length > 0 && (
+          <section>
+            <h2 className="text-2xl font-bold mb-4">{es ? 'Material' : 'Gear'}</h2>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {gear.map((item) => (
+                <li key={item.id}>
+                  <Link to="/gear" className="block h-full bg-surface rounded-lg p-5 border border-line hover:border-accent transition-colors">
+                    <span className="block text-sm text-accent-soft">{item.marca}</span>
+                    <span className="block text-lg font-bold text-ink">{item.nombre}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 

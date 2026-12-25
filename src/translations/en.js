@@ -19,6 +19,7 @@ export default {
     stagedUltramarathons: 'Staged Ultramarathons',
     triathlons: 'Triathlons',
     raceMap: 'World Map',
+    gear: 'Gear',
     futureProjects: 'Future Projects',
     statistics: 'Statistics',
   },
