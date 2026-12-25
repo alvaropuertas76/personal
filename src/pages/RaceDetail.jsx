@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import Lightbox from '../components/Lightbox';
 import MapSection from '../components/MapSection';
 import RaceCover from '../components/RaceCover';
 import { useLanguage } from '../translations/LanguageContext.jsx';
@@ -19,6 +21,7 @@ function RaceDetail() {
   const { language } = useLanguage();
   const es = language === 'es';
   const gearData = useGear();
+  const [opened, setOpened] = useState(null);
   const found = RACES.find((item) => item.id === id);
   const race = found && localRace(found, language);
 
@@ -39,6 +42,14 @@ function RaceDetail() {
   const [newer, older] = [siblings[position - 1], siblings[position + 1]].map((item) => item && localRace(item, language));
   const gear = gearOf(race, gearData);
   const finished = isFinished(race);
+  const cover = race.image && {
+    url: race.image,
+    caption: `${race.title}, ${race.date.slice(0, 4)}`,
+    credit: race.imageCredit && [race.imageCredit.author, race.imageCredit.license].filter(Boolean).join(', '),
+  };
+  const photos = race.photos ?? [];
+  const gallery = cover && !photos.some((photo) => photo.url === cover.url) ? [cover, ...photos] : photos;
+  const openPhoto = (url) => setOpened(gallery.findIndex((photo) => photo.url === url));
   const km = race.distance && `${formatNumber(race.distance, language, 3)} km`;
 
   const figures = [
@@ -64,6 +75,14 @@ function RaceDetail() {
             {race.place}{race.place !== race.country && `, ${race.country}`} · {formatDate(race.date, language)}
           </p>
         </div>
+        {cover && (
+          <button
+            type="button"
+            onClick={() => openPhoto(cover.url)}
+            aria-label={es ? 'Ampliar la foto' : 'Enlarge the photo'}
+            className="absolute inset-0 w-full cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent"
+          />
+        )}
       </div>
 
       {race.imageCredit && (
@@ -160,7 +179,9 @@ function RaceDetail() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {race.photos.map((photo) => (
                 <figure key={photo.url} className="bg-surface rounded-lg overflow-hidden">
-                  <img src={photo.url} alt={photo.caption} className={`w-full h-96 ${photo.portrait ? 'object-contain bg-deep' : 'object-cover'}`} loading="lazy" />
+                  <button type="button" onClick={() => openPhoto(photo.url)} aria-label={`${es ? 'Ampliar' : 'Enlarge'}: ${photo.caption}`} className="block w-full cursor-zoom-in">
+                    <img src={photo.url} alt="" className={`w-full h-96 ${photo.portrait ? 'object-contain bg-deep' : 'object-cover'}`} loading="lazy" />
+                  </button>
                   <figcaption className="p-3 text-sm text-muted">
                     {photo.caption}
                     {photo.credit && ` · ${es ? 'Foto' : 'Photo'}: ${photo.credit}`}
@@ -182,6 +203,7 @@ function RaceDetail() {
           {newer ? <Link to={`/race/${newer.id}`} className="text-accent-soft hover:text-ink">{newer.title} {newer.date.slice(0, 4)} →</Link> : <span />}
         </nav>
       </div>
+      {opened !== null && <Lightbox photos={gallery} start={opened} onClose={() => setOpened(null)} />}
     </article>
   );
 }

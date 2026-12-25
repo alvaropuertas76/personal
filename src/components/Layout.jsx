@@ -1,9 +1,10 @@
-import React from 'react';
-import { Outlet } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import Navigation from './Navigation';
 import GoogleAnalytics from './GoogleAnalytics';
 import { SOCIAL_LINKS } from '../utils/constants';
 import { useLanguage } from '../translations/LanguageContext.jsx';
+import { pageTitle } from '../utils/pageMeta';
 
 const FOOTER = {
   es: {
@@ -23,6 +24,12 @@ const FOOTER = {
 function Layout() {
   const { t, language } = useLanguage();
   const footer = FOOTER[language] ?? FOOTER.en;
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    document.title = pageTitle(pathname, language);
+  }, [pathname, language]);
+
   const analyticsId = 'G-FSH0GKBKEB'; // Reemplaza con tu ID de Google Analytics
 
   return (

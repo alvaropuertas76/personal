@@ -1,0 +1,68 @@
+import { DREAM_RACES } from '../data/dreamRaces';
+import { RACES, formatDate, formatNumber, isFinished, localRace } from './races';
+
+// Título, descripción e imagen de cada página. Lo usan la web, para el título de
+// la pestaña, y build-utils.js, para la vista previa al compartir un enlace.
+const SITE = 'Álvaro Puertas Puñal';
+const COVER = 'inicio';
+
+const PAGES = {
+  '/': {
+    es: ['Arquitecto de software y deportista de resistencia', 'Más de 25 años en el mundo del software y más de 50 maratones y ultras terminados.'],
+    en: ['Software architect and endurance athlete', 'More than 25 years in software and over 50 marathons and ultras completed.'],
+  },
+  '/calendar': { es: ['Calendario', 'Mis próximas carreras, mes a mes.'], en: ['Calendar', 'My upcoming races, month by month.'] },
+  '/professional': { es: ['Vida profesional', 'Mi trayectoria como arquitecto de software.'], en: ['Professional life', 'My career as a software architect.'] },
+  '/projects': { es: ['Proyectos', 'Aplicaciones y proyectos en los que trabajo.'], en: ['Projects', 'Applications and projects I work on.'] },
+  '/marathons': { es: ['Maratones', 'Todos mis maratones, con tiempos, fotos y mapa.'], en: ['Marathons', 'All my marathons, with times, photos and map.'] },
+  '/ultramarathons': { es: ['Ultramaratones', 'De los 45 km a las 24 horas corriendo, y también las que no acabé.'], en: ['Ultramarathons', 'From 45 km to running for 24 hours, including the ones I did not finish.'] },
+  '/staged-ultramarathons': { es: ['Ultramaratones por etapas', 'Sáhara, Islandia, Camboya, Atacama: varios días corriendo con la casa a cuestas.'], en: ['Staged ultramarathons', 'Sahara, Iceland, Cambodia, Atacama: running for days with everything on my back.'] },
+  '/triathlons': { es: ['Triatlones', 'Del sprint al Ironman.'], en: ['Triathlons', 'From sprint to Ironman.'] },
+  '/gear': { es: ['Material', 'Las zapatillas, relojes y bicis con los que corro.'], en: ['Gear', 'The shoes, watches and bikes I race with.'] },
+  '/race-map': { es: ['Mapa de carreras', 'Todos los lugares del mundo donde he corrido.'], en: ['Race map', 'Everywhere in the world I have raced.'] },
+  '/statistics': { es: ['Mi vida deportiva en datos', 'Todos mis entrenamientos, año a año.'], en: ['My life in sport, in data', 'All my training, year by year.'] },
+  '/next-challenges': { es: ['Próximos retos', 'Hacia dónde voy y cómo me estoy preparando.'], en: ['Next challenges', 'Where I am heading and how I am preparing for it.'] },
+  '/supporter-zone': { es: ['Zona de Soporte', 'Los mensajes de ánimo que me han ayudado a llegar a la meta.'], en: ['Supporter Zone', 'The messages of encouragement that helped me reach the finish line.'] },
+  '/social-media': { es: ['Redes sociales', 'Mis últimas publicaciones y dónde seguirme.'], en: ['Social media', 'My latest posts and where to follow me.'] },
+};
+
+const raceMeta = (id, language) => {
+  const found = RACES.find((race) => race.id === id);
+  if (!found) return null;
+  const race = localRace(found, language);
+  const es = language === 'es';
+  const result = [
+    race.distance && `${formatNumber(race.distance, language, 3)} km`,
+    isFinished(race) ? race.time : es ? 'no terminada' : 'did not finish',
+  ].filter(Boolean).join(' · ');
+  const place = race.place === race.country ? race.place : `${race.place}, ${race.country}`;
+  return {
+    title: `${race.title} ${race.date.slice(0, 4)}`,
+    description: `${result}. ${place}, ${formatDate(race.date, language)}.`,
+    image: `race-${id}`,
+  };
+};
+
+const dreamMeta = (id, language) => {
+  const race = DREAM_RACES.find((item) => item.id === id);
+  return race && { title: race.title, description: race.summary[language], image: `dream-${id}` };
+};
+
+/** Datos de la página que está en `path`, o null si no existe. */
+export function pageMeta(path, language) {
+  const [, section, id] = path.match(/^\/(race|dream-race)\/([^/]+)\/?$/) ?? [];
+  if (section) return (section === 'race' ? raceMeta : dreamMeta)(id, language);
+  const page = PAGES[path.replace(/(.)\/$/, '$1')]?.[language];
+  return page ? { title: page[0], description: page[1], image: COVER } : null;
+}
+
+export const pageTitle = (path, language) => {
+  const meta = pageMeta(path, language);
+  return meta ? `${meta.title} | ${SITE}` : SITE;
+};
+
+export const SHARED_PATHS = [
+  ...Object.keys(PAGES),
+  ...RACES.map((race) => `/race/${race.id}`),
+  ...DREAM_RACES.map((race) => `/dream-race/${race.id}`),
+];

@@ -1,7 +1,6 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import esTranslations from './es';
 import enTranslations from './en';
-import { SITE_METADATA } from '../utils/constants';
 
 // Traducciones disponibles
 const translations = {
@@ -28,8 +27,6 @@ export const LanguageProvider = ({ children }) => {
   useEffect(() => {
     localStorage.setItem('language', language);
     document.documentElement.lang = language;
-    document.title = SITE_METADATA[language].title;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', SITE_METADATA[language].description);
   }, [language]);
 
   // Función para cambiar el idioma

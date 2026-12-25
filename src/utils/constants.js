@@ -91,17 +91,6 @@ export const HERO_IMAGES = [
   }
 ];
 
-// Título y descripción de la web en cada idioma
-export const SITE_METADATA = {
-  es: {
-    title: "Álvaro Puertas Puñal | Arquitecto de software y deportista de resistencia",
-    description: "Web personal de Álvaro Puertas Puñal: arquitectura de software, maratones, ultramaratones y triatlones."
-  },
-  en: {
-    title: "Álvaro Puertas Puñal | Software Architect & Endurance Athlete",
-    description: "Personal website of Álvaro Puertas Puñal: software architecture, marathons, ultramarathons and triathlons."
-  }
-};
 
 // Professional experience highlights for the homepage
 export const PROFESSIONAL_HIGHLIGHTS = [

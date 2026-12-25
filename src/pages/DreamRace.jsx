@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import Lightbox from '../components/Lightbox';
 import MapSection from '../components/MapSection';
 import { DREAM_RACES } from '../data/dreamRaces';
 import { useLanguage } from '../translations/LanguageContext.jsx';
@@ -9,6 +11,7 @@ function DreamRace() {
   const { id } = useParams();
   const { language } = useLanguage();
   const es = language === 'es';
+  const [opened, setOpened] = useState(null);
   const position = DREAM_RACES.findIndex((item) => item.id === id);
   const race = DREAM_RACES[position];
 
@@ -82,15 +85,17 @@ function DreamRace() {
         <section>
           <h2 className="text-2xl font-bold mb-4">{es ? 'El escenario' : 'The setting'}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {race.photos.map((photo) => (
+            {race.photos.map((photo, index) => (
               <figure key={photo.url} className="bg-surface rounded-lg overflow-hidden">
-                <img
-                  src={photo.url}
-                  alt={photo[language]}
-                  className="w-full h-64 object-cover"
-                  style={{ objectPosition: photo.position }}
-                  loading="lazy"
-                />
+                <button type="button" onClick={() => setOpened(index)} aria-label={`${es ? 'Ampliar' : 'Enlarge'}: ${photo[language]}`} className="block w-full cursor-zoom-in">
+                  <img
+                    src={photo.url}
+                    alt=""
+                    className="w-full h-64 object-cover"
+                    style={{ objectPosition: photo.position }}
+                    loading="lazy"
+                  />
+                </button>
                 <figcaption className="p-4 text-sm">
                   <span className="block text-soft">{photo[language]}</span>
                   <a href={photo.source} target="_blank" rel="noopener noreferrer" className="block mt-1 text-muted hover:text-ink underline underline-offset-2">
@@ -114,6 +119,17 @@ function DreamRace() {
           <Link to={`/dream-race/${following.id}`} className="text-accent-soft hover:text-ink">{following.title} →</Link>
         </nav>
       </div>
+      {opened !== null && (
+        <Lightbox
+          photos={race.photos.map((photo) => ({
+            url: photo.url,
+            caption: photo[language],
+            credit: `${photo.author}, ${photo.license[language] ?? photo.license}`,
+          }))}
+          start={opened}
+          onClose={() => setOpened(null)}
+        />
+      )}
     </article>
   );
 }
