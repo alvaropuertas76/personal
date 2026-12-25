@@ -1,103 +1,63 @@
-import React, { useState, useEffect } from 'react';
-import SupporterCarousel from '../components/SupporterCarousel';
+import { Link } from 'react-router-dom';
+import { SUPPORT_DAYS, SUPPORT_RACE } from '../data/supportMessages';
 import { useLanguage } from '../translations/LanguageContext.jsx';
+import { formatDate } from '../utils/races';
 
 function SupporterZone() {
-  const [supportData, setSupportData] = useState({
-    supportEntries: [],
-    carouselImages: []
-  });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-  const { t, language } = useLanguage();
-
-  // Cargar los datos del JSON
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch('/personal/data/support-entries.json');
-        
-        if (!response.ok) {
-          throw new Error(`Error: ${response.status}`);
-        }
-        
-        const data = await response.json();
-        setSupportData(data);
-        setLoading(false);
-      } catch (err) {
-        console.error('Error fetching support data:', err);
-        setError(true);
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, []);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-accent"></div>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center text-red-500">
-          <h2 className="text-2xl font-bold mb-2">Error</h2>
-          <p>{language === 'es' ? 'No se han podido cargar los mensajes. Prueba dentro de un rato.' : 'The messages could not be loaded. Please try again later.'}</p>
-        </div>
-      </div>
-    );
-  }
+  const { language } = useLanguage();
+  const es = language === 'es';
 
   return (
-    <div className="bg-page min-h-screen py-8">
-      <div className="container mx-auto px-4">
-        <h1 className="text-3xl font-bold text-center mb-8">
-          {language === 'es' ? 'Zona de Soporte' : 'Supporter Zone'}
-        </h1>
-
-        {/* Carrusel de imágenes */}
-        <div className="mb-12">
-          <SupporterCarousel images={supportData.carouselImages} />
+    <div className="bg-page min-h-screen">
+      <header className="relative overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${SUPPORT_RACE.image})` }}
+        />
+        <div className="absolute inset-0 bg-black/70" />
+        <div className="relative container mx-auto px-4 py-20 text-center">
+          <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            {es ? 'Zona de Soporte' : 'Supporter Zone'}
+          </h1>
+          <p className="max-w-2xl mx-auto text-lg text-white">
+            {es
+              ? 'En el Marathon des Sables 2022, al acabar cada etapa nos daban en papel los mensajes de ánimo que nos habían escrito desde casa. Estos son los míos.'
+              : 'At the 2022 Marathon des Sables, after each stage we were handed a printout of the messages of encouragement people had written to us from home. These are mine.'}
+          </p>
+          <Link
+            to={`/race/${SUPPORT_RACE.raceId}`}
+            className="inline-block mt-6 text-white underline underline-offset-4 hover:text-accent-soft"
+          >
+            {es ? 'Ver la carrera' : 'See the race'}
+          </Link>
         </div>
+      </header>
 
-        {/* Lista de entradas de soporte */}
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-semibold mb-6">
-            {language === 'es' ? 'Mensajes de Apoyo en Carreras' : 'Race Support Messages'}
-          </h2>
-          
-          <div className="space-y-8">
-            {supportData.supportEntries.map((entry) => ({ ...entry, ...entry[language] })).map((entry) => (
-              <div key={entry.id} className="bg-surface rounded-lg shadow-md overflow-hidden">
-                <div className="bg-accent-strong text-white py-3 px-4">
-                  <h3 className="text-xl font-medium">{entry.raceTitle}</h3>
-                </div>
-                <div className="p-6">
-                  <p className="text-soft mb-4">{entry.supportText}</p>
-                  <div className="text-right">
-                    <span className="text-sm text-muted italic">
-                      {language === 'es' ? 'Apoyo de: ' : 'Support from: '}
-                      <strong>{entry.supporterName}</strong>
-                    </span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          
-          <div className="mt-10 text-center">
-            <p className="text-muted">
-              {language === 'es' ? 
-                'Esta sección está dedicada a todas las personas que me han apoyado a lo largo de mis desafíos deportivos.' : 
-                'This section is dedicated to all those who have supported me throughout my sporting challenges.'}
-            </p>
-          </div>
-        </div>
+      <div className="container mx-auto px-4 py-12 max-w-6xl">
+        {SUPPORT_DAYS.map((day) => (
+          <section key={day.date} className="mb-14">
+            <h2 className="text-2xl font-semibold text-ink">{day[language]}</h2>
+            <p className="text-muted mb-6">{formatDate(day.date, language)}</p>
+            <div className="columns-1 md:columns-2 lg:columns-3 gap-5">
+              {day.messages.map((message) => (
+                <figure
+                  key={message.es}
+                  className="break-inside-avoid mb-5 bg-surface border border-line rounded-lg p-5"
+                >
+                  <blockquote className="text-soft [overflow-wrap:anywhere]">{message[language]}</blockquote>
+                  <figcaption className="mt-3 font-semibold text-ink">
+                    {message.from[language] ?? message.from}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        ))}
+        <p className="text-center text-muted">
+          {es
+            ? 'Gracias a todos los que me escribisteis.'
+            : 'Thank you to everyone who wrote to me. The messages are translated; most were written in Spanish.'}
+        </p>
       </div>
     </div>
   );
