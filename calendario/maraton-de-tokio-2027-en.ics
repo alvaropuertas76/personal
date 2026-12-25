@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Alvaro Puertas//Carreras//ES
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Álvaro Puertas races
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:maraton-de-tokio-2027@alvaropuertas76.github.io
+DTSTAMP:20261225T000000Z
+DTSTART:20270307T001000Z
+DTEND:20270307T034000Z
+SUMMARY:Álvaro: Tokyo Marathon
+LOCATION:Tokyo\, Japan
+DESCRIPTION:42.195 km. Follow me live: https://alvaropuertas76.github.io/
+ personal/live
+URL:https://alvaropuertas76.github.io/personal/live
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,62 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Alvaro Puertas//Carreras//ES
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Álvaro Puertas races
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:maraton-de-tokio-2027@alvaropuertas76.github.io
+DTSTAMP:20261225T000000Z
+DTSTART:20270307T001000Z
+DTEND:20270307T034000Z
+SUMMARY:Álvaro: Tokyo Marathon
+LOCATION:Tokyo\, Japan
+DESCRIPTION:42.195 km. Follow me live: https://alvaropuertas76.github.io/
+ personal/live
+URL:https://alvaropuertas76.github.io/personal/live
+END:VEVENT
+BEGIN:VEVENT
+UID:atacama-crossing-2027@alvaropuertas76.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270411
+SUMMARY:Álvaro: Atacama Crossing
+LOCATION:San Pedro de Atacama\, Chile
+DESCRIPTION:250 km. Follow me live: https://alvaropuertas76.github.io/per
+ sonal/live
+URL:https://alvaropuertas76.github.io/personal/live
+END:VEVENT
+BEGIN:VEVENT
+UID:gobi-march-2027@alvaropuertas76.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270621
+SUMMARY:Álvaro: Gobi March
+LOCATION:Mongolia
+DESCRIPTION:250 km. More information: https://alvaropuertas76.github.io/p
+ ersonal/next-challenges
+URL:https://alvaropuertas76.github.io/personal/next-challenges
+END:VEVENT
+BEGIN:VEVENT
+UID:namib-race-2028@alvaropuertas76.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20280521
+DTEND;VALUE=DATE:20280528
+SUMMARY:Álvaro: Namib Race
+LOCATION:Swakopmund\, Namibia
+DESCRIPTION:250 km. More information: https://alvaropuertas76.github.io/p
+ ersonal/next-challenges
+URL:https://alvaropuertas76.github.io/personal/next-challenges
+END:VEVENT
+BEGIN:VEVENT
+UID:the-last-desert-2028@alvaropuertas76.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20281113
+DTEND;VALUE=DATE:20281114
+SUMMARY:Álvaro: The Last Desert
+LOCATION:Antarctica (departing from Ushuaia\, Argentina)
+DESCRIPTION:250 km. The date is subject to change. More information: http
+ s://alvaropuertas76.github.io/personal/next-challenges
+URL:https://alvaropuertas76.github.io/personal/next-challenges
+END:VEVENT
+END:VCALENDAR

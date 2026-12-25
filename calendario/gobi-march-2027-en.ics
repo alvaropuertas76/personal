@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Alvaro Puertas//Carreras//ES
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Álvaro Puertas races
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:gobi-march-2027@alvaropuertas76.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270621
+SUMMARY:Álvaro: Gobi March
+LOCATION:Mongolia
+DESCRIPTION:250 km. More information: https://alvaropuertas76.github.io/p
+ ersonal/next-challenges
+URL:https://alvaropuertas76.github.io/personal/next-challenges
+END:VEVENT
+END:VCALENDAR

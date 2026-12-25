@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Alvaro Puertas//Carreras//ES
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Carreras de Álvaro Puertas
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:maraton-de-tokio-2027@alvaropuertas76.github.io
+DTSTAMP:20261225T000000Z
+DTSTART:20270307T001000Z
+DTEND:20270307T034000Z
+SUMMARY:Álvaro: Maratón de Tokio
+LOCATION:Tokio\, Japón
+DESCRIPTION:42\,195 km. Sígueme en directo: https://alvaropuertas76.gith
+ ub.io/personal/live
+URL:https://alvaropuertas76.github.io/personal/live
+END:VEVENT
+END:VCALENDAR

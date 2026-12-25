@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Alvaro Puertas//Carreras//ES
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Carreras de Álvaro Puertas
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:the-last-desert-2028@alvaropuertas76.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20281113
+DTEND;VALUE=DATE:20281114
+SUMMARY:Álvaro: The Last Desert
+LOCATION:Antártida (salida desde Ushuaia\, Argentina)
+DESCRIPTION:250 km. La fecha puede cambiar. Más información: https://al
+ varopuertas76.github.io/personal/next-challenges
+URL:https://alvaropuertas76.github.io/personal/next-challenges
+END:VEVENT
+END:VCALENDAR
