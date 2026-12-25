@@ -1,74 +1,67 @@
-import React, { useState } from 'react';
-import { useLanguage } from '../translations/LanguageContext.jsx';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import Flag from './Flag';
+import { useLanguage } from '../translations/LanguageContext.jsx';
+
+const LANGUAGES = [['es', 'Español'], ['en', 'English']];
 
 function LanguageSelector() {
-  const { language, changeLanguage, flags, t } = useLanguage();
+  const { language, changeLanguage, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
+  const menu = useRef(null);
 
-  // Alternar el menú desplegable
-  const toggleDropdown = () => {
-    setIsOpen(!isOpen);
-  };
-
-  // Cambiar el idioma y cerrar el menú
-  const handleLanguageChange = (lang) => {
-    changeLanguage(lang);
+  const choose = (code) => {
+    changeLanguage(code);
     setIsOpen(false);
   };
 
+  // Se cierra con Escape o al pulsar fuera
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const close = (event) => {
+      if (event.key === 'Escape' || (event.type === 'pointerdown' && !menu.current.contains(event.target))) setIsOpen(false);
+    };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, [isOpen]);
+
   return (
     <div className="flex items-center space-x-4">
-      <div className="relative">
+      <div className="relative" ref={menu}>
         <button
-          onClick={toggleDropdown}
-          className="flex items-center space-x-1 focus:outline-none"
-          aria-label="Language selector"
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          className="flex items-center gap-1.5 rounded-full border border-line py-1 pl-1 pr-2.5 text-sm font-medium text-soft hover:border-accent hover:text-ink transition-colors"
+          aria-label={language === 'es' ? 'Cambiar idioma: Español' : 'Change language: English'}
+          aria-expanded={isOpen}
         >
-          <img 
-            src={flags[language]} 
-            alt={language === 'es' ? 'Español' : 'English'}
-            title={language === 'es' ? 'Español' : 'English'}
-            className="w-6 h-auto max-w-none"
-          />
+          <Flag language={language} />
+          {language.toUpperCase()}
         </button>
 
         {isOpen && (
-          <div className="absolute right-0 mt-2 w-40 bg-surface rounded-md shadow-lg z-50">
-            <div className="py-1">
+          <div className="absolute left-0 xl:left-auto xl:right-0 mt-2 w-40 rounded-md border border-line bg-surface py-1 shadow-lg z-50">
+            {LANGUAGES.map(([code, name]) => (
               <button
-                onClick={() => handleLanguageChange('es')}
-                className={`flex items-center px-4 py-2 text-sm w-full text-left ${
-                  language === 'es' ? 'bg-raised font-medium' : 'hover:bg-raised'
-                }`}
+                key={code}
+                type="button"
+                lang={code}
+                onClick={() => choose(code)}
+                className={`flex items-center gap-3 px-4 py-2 text-sm w-full text-left ${language === code ? 'bg-accent-tint text-accent-soft font-medium' : 'text-soft hover:bg-raised'}`}
               >
-                <img 
-                  src={flags.es} 
-                  alt="Español" 
-                  className="w-5 h-auto mr-3" 
-                /> Español
+                <Flag language={code} />
+                {name}
               </button>
-              <button
-                onClick={() => handleLanguageChange('en')}
-                className={`flex items-center px-4 py-2 text-sm w-full text-left ${
-                  language === 'en' ? 'bg-raised font-medium' : 'hover:bg-raised'
-                }`}
-              >
-                <img 
-                  src={flags.en} 
-                  alt="English" 
-                  className="w-5 h-auto mr-3" 
-                /> English
-              </button>
-            </div>
+            ))}
           </div>
         )}
       </div>
-      <Link 
-        to="/private"
-        className="text-soft hover:text-accent-soft transition text-sm font-medium"
-      >
-        {t?.common?.private || "Privado"}
+      <Link to="/private" className="text-soft hover:text-accent-soft transition text-sm font-medium">
+        {t?.common?.private || 'Privado'}
       </Link>
     </div>
   );

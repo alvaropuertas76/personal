@@ -42,11 +42,6 @@ export const LanguageProvider = ({ children }) => {
     language,
     changeLanguage,
     t,
-    // Rutas a las imágenes de banderas reales
-    flags: {
-      es: './assets/images/country/es.png',
-      en: './assets/images/country/gb.png',
-    },
   };
 
   return (
