@@ -99,6 +99,9 @@ function NextGoal() {
             <a href={race.website} target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-4 hover:text-accent-soft">
               {es ? 'Web de la carrera' : 'Race website'}
             </a>
+            <Link to="/live" className="text-white underline underline-offset-4 hover:text-accent-soft">
+              {es ? 'Sígueme en directo' : 'Follow me live'}
+            </Link>
             <Link to="/supporter-zone" className="text-white underline underline-offset-4 hover:text-accent-soft">
               {es ? 'Mándame ánimos' : 'Send me a message'}
             </Link>

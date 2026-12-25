@@ -24,6 +24,7 @@ const PAGES = {
   '/statistics': { es: ['Mi vida deportiva en datos', 'Todos mis entrenamientos, año a año.'], en: ['My life in sport, in data', 'All my training, year by year.'] },
   '/next-challenges': { es: ['Próximos retos', 'Hacia dónde voy y cómo me estoy preparando.'], en: ['Next challenges', 'Where I am heading and how I am preparing for it.'] },
   '/next-goal': { es: ['Camino a mi próximo gran reto', 'Cuenta atrás, kilómetros de cada semana y tiradas largas, al día.'], en: ['The road to my next big challenge', 'Countdown, weekly mileage and long runs, updated daily.'] },
+  '/live': { es: ['Sígueme en directo', 'Por dónde voy y a qué hora debería pasar por cada punto el día de la carrera.'], en: ['Follow me live', 'Where I am and when I should reach each point on race day.'] },
   '/supporter-zone': { es: ['Zona de Soporte', 'Los mensajes de ánimo que me han ayudado a llegar a la meta.'], en: ['Supporter Zone', 'The messages of encouragement that helped me reach the finish line.'] },
   '/social-media': { es: ['Redes sociales', 'Mis últimas publicaciones y dónde seguirme.'], en: ['Social media', 'My latest posts and where to follow me.'] },
 };

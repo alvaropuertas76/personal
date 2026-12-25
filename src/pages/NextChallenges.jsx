@@ -79,6 +79,11 @@ function NextChallenges() {
                   {es ? 'Cómo va la preparación' : 'How training is going'}
                 </Link>
               )}
+              {race.live && (
+                <Link to="/live" className={`mb-2 self-start font-medium underline underline-offset-4 ${race.goal ? 'text-white' : 'text-accent-soft'}`}>
+                  {es ? 'Cómo seguirme en directo' : 'How to follow me live'}
+                </Link>
+              )}
               <a href={race.website} target="_blank" rel="noopener noreferrer" className={`font-medium underline underline-offset-4 ${race.goal ? 'text-white' : 'text-accent-soft'}`}>
                 {es ? 'Web de la carrera' : 'Race website'}
               </a>

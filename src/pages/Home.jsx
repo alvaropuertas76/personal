@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import CarouselHero from '../components/CarouselHero';
+import LiveBanner from '../components/LiveBanner';
 import SportSummary from '../components/SportSummary';
 import { RACE_TOTALS } from '../utils/races';
 import { useLanguage } from '../translations/LanguageContext.jsx';
@@ -35,6 +36,7 @@ function Home() {
   const pick = (value) => value[language] ?? value;
   return (
     <div>
+      <LiveBanner />
       {/* Hero Carousel */}
       <CarouselHero />      {/* Introduction */}
       <section className="py-16 bg-surface">

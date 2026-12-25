@@ -10,7 +10,15 @@
       "en": "The last of my six Majors. I will run it as a long training run on the way to Atacama.",
       "titleEn": "Tokyo Marathon",
       "placeEn": "Tokyo, Japan",
-      "distanceEn": "42.195 km"
+      "distanceEn": "42.195 km",
+      "live": {
+        "opens": "2027-03-07T09:10:00+09:00",
+        "closes": "2027-03-07T16:10:00+09:00",
+        "timeZone": "Asia/Tokyo",
+        "city": "Tokio",
+        "cityEn": "Tokyo",
+        "splits": [5, 10, 15, 20, 21.0975, 25, 30, 35, 40, 42.195]
+      }
     },
     {
       "title": "Atacama Crossing",
@@ -20,6 +28,13 @@
       "distance": "250 km",
       "goal": true,
       "previous": "atacama-crossing-2025",
+      "live": {
+        "opens": "2027-04-04T00:00:00-04:00",
+        "closes": "2027-04-10T23:59:00-04:00",
+        "previousMap": "https://en.follow.me.cz/tracking-en/?race_id=798&lang=en_GB&embedded",
+        "previousYear": "2025",
+        "previousBib": "114"
+      },
       "website": "https://www.racingtheplanet.com/atacamacrossing",
       "es": "250 km por etapas y en autosuficiencia por el desierto de Atacama. El gran objetivo del año y mi segundo intento.",
       "en": "250 km in stages, self-supported, across the Atacama Desert. My main goal of the year and my second attempt."
