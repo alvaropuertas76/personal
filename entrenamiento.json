@@ -24,13 +24,15 @@
       {
        "deporte": "Fuerza"
       }
-     ]
+     ],
+     "textoEn": "1h of STRENGTH + 1h on the indoor trainer"
     },
     {
      "fecha": "2026-12-22",
      "texto": "1h de rodillo + 90' de cc muy suave (CHALECO 6 KG)",
      "plan": 15,
-     "hecho": []
+     "hecho": [],
+     "textoEn": "1h on the indoor trainer + 90' very easy run (6 KG VEST)"
     },
     {
      "fecha": "2026-12-23",
@@ -41,7 +43,8 @@
        "deporte": "Carrera",
        "km": 10
       }
-     ]
+     ],
+     "textoEn": "1h of STRENGTH + 20' run, fartlek 10 (2-1) + 10' cool-down"
     },
     {
      "fecha": "2026-12-24",
@@ -52,25 +55,29 @@
        "deporte": "Carrera",
        "km": 15.41
       }
-     ]
+     ],
+     "textoEn": "1h on the indoor trainer + 90' run (5.5 KG VEST)"
     },
     {
      "fecha": "2026-12-25",
      "texto": "1h de FUERZA + 1h de rodillo + 1h de paseo con (CHALECO 14 KG)",
      "plan": 5,
-     "hecho": []
+     "hecho": [],
+     "textoEn": "1h of STRENGTH + 1h on the indoor trainer + 1h walk (14 KG VEST)"
     },
     {
      "fecha": "2026-12-26",
      "texto": "1h de FUERZA + 2h 30' de cc (CHALECO 6 KG)",
      "plan": 25,
-     "hecho": []
+     "hecho": [],
+     "textoEn": "1h of STRENGTH + 2h 30' run (6 KG VEST)"
     },
     {
      "fecha": "2026-12-27",
      "texto": "2h 30' de cc (CHALECO 6 KG)",
      "plan": 25,
-     "hecho": []
+     "hecho": [],
+     "textoEn": "2h 30' run (6 KG VEST)"
     }
    ]
   },
@@ -83,25 +90,29 @@
      "fecha": "2026-12-28",
      "texto": "1h de FUERZA + 1h de rodillo",
      "plan": 0,
-     "hecho": []
+     "hecho": [],
+     "textoEn": "1h of STRENGTH + 1h on the indoor trainer"
     },
     {
      "fecha": "2026-12-29",
      "texto": "1h de rodillo + 90' de cc muy suave (CHALECO 6 KG)",
      "plan": 15,
-     "hecho": []
+     "hecho": [],
+     "textoEn": "1h on the indoor trainer + 90' very easy run (6 KG VEST)"
     },
     {
      "fecha": "2026-12-30",
      "texto": "1h de FUERZA + 20' de cc 2 x 6 kms controlados + 10' enfriamiento",
      "plan": 16,
-     "hecho": []
+     "hecho": [],
+     "textoEn": "1h of STRENGTH + 20' run, 2 x 6 km at a controlled pace + 10' cool-down"
     },
     {
      "fecha": "2026-12-31",
      "texto": "1h de rodillo + 90' de cc muy suave (CHALECO 6 KG)",
      "plan": 15,
-     "hecho": []
+     "hecho": [],
+     "textoEn": "1h on the indoor trainer + 90' very easy run (6 KG VEST)"
     }
    ]
   }
