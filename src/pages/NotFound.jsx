@@ -1,49 +1,36 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../translations/LanguageContext.jsx';
+
+const TEXT = {
+  es: { title: 'Página no encontrada', detail: 'La página que buscas ya no existe o ha cambiado de sitio.', home: 'Volver al inicio', calendar: 'Ver el calendario', races: '¿Buscas carreras? Están aquí:' },
+  en: { title: 'Page not found', detail: 'The page you are looking for no longer exists or has moved.', home: 'Back to the homepage', calendar: 'View the calendar', races: 'Looking for races? They are here:' },
+};
+
+const CATEGORIES = [
+  ['/marathons', 'marathons'], ['/ultramarathons', 'ultramarathons'],
+  ['/staged-ultramarathons', 'stagedUltramarathons'], ['/triathlons', 'triathlons'],
+];
 
 function NotFound() {
+  const { language, t } = useLanguage();
+  const text = TEXT[language] ?? TEXT.en;
   return (
     <div className="min-h-screen flex items-center justify-center bg-page">
       <div className="max-w-lg w-full text-center p-6">
-        <div className="mb-8">
-          <h1 className="text-9xl font-bold text-accent-soft">404</h1>
-          <h2 className="text-3xl font-bold text-ink mt-2">Page Not Found</h2>
+        <h1 className="mb-8">
+          <span className="block text-9xl font-bold text-accent-soft">404</span>
+          <span className="block text-3xl font-bold text-ink mt-2">{text.title}</span>
+        </h1>
+        <p className="text-muted mb-8">{text.detail}</p>
+        <div className="flex flex-col sm:flex-row justify-center gap-4">
+          <Link to="/" className="px-6 py-3 bg-accent-strong text-white rounded-lg hover:bg-accent transition-colors">{text.home}</Link>
+          <Link to="/calendar" className="px-6 py-3 border border-accent text-accent-soft rounded-lg hover:bg-accent-tint transition-colors">{text.calendar}</Link>
         </div>
-        <p className="text-muted mb-8">
-          The page you are looking for might have been removed or is temporarily unavailable.
-        </p>
-        <div className="space-y-4">
-          <Link 
-            to="/" 
-            className="block w-full sm:w-auto sm:inline-block px-6 py-3 bg-accent-strong text-white rounded-lg hover:bg-accent transition-colors"
-          >
-            Return to Homepage
-          </Link>
-          <Link
-            to="/calendar"
-            className="block w-full sm:w-auto sm:inline-block px-6 py-3 ml-0 sm:ml-4 mt-4 sm:mt-0 border border-accent text-accent-soft rounded-lg hover:bg-accent-tint transition-colors"
-          >
-            View Race Calendar
-          </Link>
-        </div>
-        <div className="mt-12">
-          <p className="text-muted">
-            Looking for races? Check out these categories:
-          </p>
-          <div className="flex flex-wrap justify-center gap-2 mt-3">
-            <Link to="/marathons" className="px-4 py-2 bg-raised hover:bg-line rounded-full text-sm text-soft transition-colors">
-              Marathons
-            </Link>
-            <Link to="/ultramarathons" className="px-4 py-2 bg-raised hover:bg-line rounded-full text-sm text-soft transition-colors">
-              Ultramarathons
-            </Link>
-            <Link to="/staged-ultramarathons" className="px-4 py-2 bg-raised hover:bg-line rounded-full text-sm text-soft transition-colors">
-              Staged Ultras
-            </Link>
-            <Link to="/triathlons" className="px-4 py-2 bg-raised hover:bg-line rounded-full text-sm text-soft transition-colors">
-              Triathlons
-            </Link>
-          </div>
+        <p className="text-muted mt-12">{text.races}</p>
+        <div className="flex flex-wrap justify-center gap-2 mt-3">
+          {CATEGORIES.map(([path, key]) => (
+            <Link key={path} to={path} className="px-4 py-2 bg-raised hover:bg-line rounded-full text-sm text-soft transition-colors">{t.categories[key]}</Link>
+          ))}
         </div>
       </div>
     </div>

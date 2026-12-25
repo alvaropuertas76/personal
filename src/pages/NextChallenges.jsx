@@ -2,13 +2,13 @@ import { useState } from 'react';
 import TrainingPlan from '../components/TrainingPlan';
 import schedule from '../data/schedule.json';
 import { useLanguage } from '../translations/LanguageContext.jsx';
-import { formatDate } from '../utils/races';
+import { formatDate, localEvent } from '../utils/races';
 
 const WISHLIST = [
-  { title: 'UTMB', place: 'Chamonix, Francia', distance: '170 km' },
-  { title: 'Badwater 135', place: 'Death Valley, Estados Unidos', distance: '217 km' },
-  { title: 'Western States 100', place: 'California, Estados Unidos', distance: '161 km' },
-  { title: 'Spartathlon', place: 'Atenas – Esparta, Grecia', distance: '246 km' },
+  { title: 'UTMB', place: 'Chamonix, Francia', placeEn: 'Chamonix, France', distance: '170 km' },
+  { title: 'Badwater 135', place: 'Death Valley, Estados Unidos', placeEn: 'Death Valley, United States', distance: '217 km' },
+  { title: 'Western States 100', place: 'California, Estados Unidos', placeEn: 'California, United States', distance: '161 km' },
+  { title: 'Spartathlon', place: 'Atenas – Esparta, Grecia', placeEn: 'Athens – Sparta, Greece', distance: '246 km' },
 ];
 
 const daysTo = (iso) => {
@@ -66,7 +66,7 @@ function NextChallenges() {
 
       {tab === 'schedule' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-fade-in">
-          {schedule.races.map((race) => (
+          {schedule.races.map((race) => localEvent(race, language)).map((race) => (
             <article key={race.title} className={`rounded-lg p-6 flex flex-col ${race.goal ? 'bg-accent-strong text-white' : 'bg-surface'}`}>
               <p className={`text-sm font-semibold ${race.goal ? 'text-white' : 'text-accent-soft'}`}>
                 {countdown(race)}{race.goal && (es ? ' · Objetivo del año' : ' · Goal of the year')}
@@ -89,7 +89,7 @@ function NextChallenges() {
 
       {tab === 'wishlist' && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 animate-fade-in">
-          {WISHLIST.map((race) => (
+          {WISHLIST.map((race) => localEvent(race, language)).map((race) => (
             <article key={race.title} className="bg-surface rounded-lg p-6">
               <h2 className="text-xl font-bold">{race.title}</h2>
               <p className="text-muted">{race.place}</p>

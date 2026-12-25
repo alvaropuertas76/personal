@@ -84,6 +84,17 @@ Connect sobre un artículo salen en la web. `src/data/material.json` es una copi
 añadir una carrera, el mapa se actualiza solo. Los países visitados sin competir salen en naranja y se añaden en
 `src/data/visitedCountries.json`. El dibujo (`public/data/mapa-mundi.json`) sale de Natural Earth, de dominio público.
 
+## Idiomas
+
+La web está en español e inglés. La primera visita usa el idioma del navegador; después, el que se elija en el menú.
+
+- Textos generales: `src/translations/es.js` y `en.js`, o el objeto `TEXT` de cada página.
+- Carreras: `races.json` está en español; `src/data/races.en.json` tiene los títulos, lugares y notas en inglés.
+  Al añadir una carrera con texto en español, añade ahí su traducción.
+- Estadísticas (`public/mi-vida-deportiva.html`): cada texto es `tx('español','inglés')`.
+- Plan de entrenamiento y notas del material: `traducciones.json`, en la rama `datos`. Lo amplía la tarea diaria
+  y lo aplica `scripts/traducir.js`.
+
 ## Colores
 
 La paleta está en `tailwind.config.js` (`page`, `surface`, `raised`, `line`, `ink`, `soft`, `muted`, `accent`).

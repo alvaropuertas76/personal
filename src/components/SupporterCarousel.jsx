@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { useLanguage } from '../translations/LanguageContext.jsx';
 
 function SupporterCarousel({ images }) {
+  const { language } = useLanguage();
+  const es = language === 'es';
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
 
@@ -49,7 +52,7 @@ function SupporterCarousel({ images }) {
   };
 
   if (!images || images.length === 0) {
-    return <div className="h-[400px] bg-raised flex items-center justify-center">No images available</div>;
+    return <div className="h-[400px] bg-raised flex items-center justify-center">{es ? 'No hay imágenes' : 'No images available'}</div>;
   }
 
   return (
@@ -76,8 +79,8 @@ function SupporterCarousel({ images }) {
           
           <div className="absolute inset-0 flex items-center justify-center text-center px-4">
             <div className="max-w-3xl animate-fade-in">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">{slide.title}</h2>
-              <p className="text-lg md:text-xl text-white mb-6">{slide.subtitle}</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">{slide[language]?.title ?? slide.title}</h2>
+              <p className="text-lg md:text-xl text-white mb-6">{slide[language]?.subtitle ?? slide.subtitle}</p>
             </div>
           </div>
         </div>
@@ -87,7 +90,7 @@ function SupporterCarousel({ images }) {
       <button 
         onClick={goToPrevSlide}
         className="absolute left-4 top-1/2 transform -translate-y-1/2 z-20 bg-black bg-opacity-50 hover:bg-opacity-75 text-white p-3 rounded-full transition-all"
-        aria-label="Previous slide"
+        aria-label={es ? 'Imagen anterior' : 'Previous image'}
       >
         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -97,7 +100,7 @@ function SupporterCarousel({ images }) {
       <button 
         onClick={goToNextSlide}
         className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20 bg-black bg-opacity-50 hover:bg-opacity-75 text-white p-3 rounded-full transition-all"
-        aria-label="Next slide"
+        aria-label={es ? 'Imagen siguiente' : 'Next image'}
       >
         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -113,7 +116,7 @@ function SupporterCarousel({ images }) {
             className={`w-3 h-3 rounded-full transition-all ${
               index === currentSlide ? 'bg-white scale-110' : 'bg-white bg-opacity-50'
             }`}
-            aria-label={`Go to slide ${index + 1}`}
+            aria-label={`${es ? 'Ir a la imagen' : 'Go to image'} ${index + 1}`}
           ></button>
         ))}
       </div>

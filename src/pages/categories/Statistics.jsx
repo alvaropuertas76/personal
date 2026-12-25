@@ -7,9 +7,9 @@ import { useLanguage } from '../../translations/LanguageContext.jsx';
 const DASHBOARD_URL = `${import.meta.env.BASE_URL}mi-vida-deportiva.html`;
 
 function Statistics() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { hash } = useLocation();
-  const [src] = useState(DASHBOARD_URL + hash); // /statistics#2017 abre ese año
+  const [initialHash] = useState(hash); // /statistics#2017 abre ese año
   const [height, setHeight] = useState(null);
   const [presenting, setPresenting] = useState(false);
   const observers = useRef([]);
@@ -42,7 +42,8 @@ function Statistics() {
   return (
     <div style={{ background: '#0b0e14', minHeight: height ?? '100vh' }}>
       <iframe
-        src={src}
+        key={language}
+        src={`${DASHBOARD_URL}?lang=${language}${initialHash}`}
         title={t.statistics.title}
         onLoad={handleLoad}
         className={presenting ? 'fixed inset-0 w-full border-0' : 'block w-full border-0'}

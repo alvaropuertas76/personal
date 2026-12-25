@@ -4,36 +4,63 @@
       "id": "mds2022",
       "raceTitle": "Marathon des Sables 2022",
       "supportText": "Durante el Marathon des Sables 2022, recibí un apoyo increíble de mi familia y amigos. Sus mensajes diarios me llegaban a través del sistema de correo del campamento y me daban la fuerza necesaria para enfrentar el calor del desierto. Especialmente en la etapa larga de 86km, cuando pensé en abandonar, recordé todos esos mensajes de ánimo y pude continuar hasta la meta.",
-      "supporterName": "Familia y amigos"
+      "supporterName": "Familia y amigos",
+      "en": {
+        "raceTitle": "Marathon des Sables 2022",
+        "supportText": "During the 2022 Marathon des Sables I received incredible support from my family and friends. Their daily messages reached me through the camp's mail system and gave me the strength I needed to face the desert heat. Especially on the 86 km long stage, when I thought about giving up, I remembered all those words of encouragement and was able to carry on to the finish.",
+        "supporterName": "Family and friends"
+      }
     },
     {
       "id": "fire-ice-ultra-2018",
       "raceTitle": "Fire & Ice Ultra 2018",
       "supportText": "En el Fire & Ice Ultra de Islandia, mi equipo de entrenamiento me preparó durante meses, diseñando un plan específico para las condiciones extremas que enfrentaría. Durante la carrera, aunque estaba solo en el terreno, sentía como si todos ellos corrieran a mi lado. Sus consejos sobre cómo manejar el frío extremo y el terreno volcánico fueron fundamentales para completar los 250km.",
-      "supporterName": "Equipo de entrenamiento"
+      "supporterName": "Equipo de entrenamiento",
+      "en": {
+        "raceTitle": "Fire & Ice Ultra 2018",
+        "supportText": "For the Fire & Ice Ultra in Iceland, my training team prepared me for months, with a plan designed for the extreme conditions I would face. During the race, even though I was alone out there, it felt as if they were all running beside me. Their advice on how to handle the extreme cold and the volcanic terrain was essential to completing the 250 km.",
+        "supporterName": "Training team"
+      }
     },
     {
       "id": "ironman-frankfurt-2018",
       "raceTitle": "Ironman Frankfurt 2018",
       "supportText": "Mi primer Ironman fue un desafío enorme, y sin el apoyo de mi club de triatlón no habría sido posible. Desde las largas sesiones de natación en aguas abiertas hasta los entrenamientos de bicicleta de 5 horas los domingos, siempre tuve compañeros a mi lado. El día de la carrera, verlos en varios puntos del recorrido gritando mi nombre me dio la energía extra que necesitaba para llegar a la meta después de más de 11 horas de esfuerzo.",
-      "supporterName": "Club de triatlón Madrid"
+      "supporterName": "Club de triatlón Madrid",
+      "en": {
+        "raceTitle": "Ironman Frankfurt 2018",
+        "supportText": "My first Ironman was a huge challenge, and it would not have been possible without the support of my triathlon club. From the long open-water swims to the 5-hour bike rides on Sundays, I always had teammates by my side. On race day, seeing them at several points along the course shouting my name gave me the extra energy I needed to reach the finish after more than 11 hours of effort.",
+        "supporterName": "Madrid triathlon club"
+      }
     }
   ],
   "carouselImages": [
     {
       "url": "./assets/images/mds2022.jpg",
       "title": "Apoyo en el desierto",
-      "subtitle": "Mensajes que atraviesan el Sahara"
+      "subtitle": "Mensajes que atraviesan el Sahara",
+      "en": {
+        "title": "Support in the desert",
+        "subtitle": "Messages that cross the Sahara"
+      }
     },
     {
       "url": "./assets/images/fire-ice-ultra.jpg",
       "title": "Fuerza en la distancia",
-      "subtitle": "250km con apoyo virtual constante"
+      "subtitle": "250km con apoyo virtual constante",
+      "en": {
+        "title": "Strength from afar",
+        "subtitle": "250 km with constant support from a distance"
+      }
     },
     {
       "url": "./assets/images/frankfurt-ironman.jpeg",
       "title": "Espíritu de equipo",
-      "subtitle": "Un triatlón nunca se hace solo"
+      "subtitle": "Un triatlón nunca se hace solo",
+      "en": {
+        "title": "Team spirit",
+        "subtitle": "You never do a triathlon alone"
+      }
     }
   ]
 }

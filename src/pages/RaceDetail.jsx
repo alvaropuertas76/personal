@@ -2,8 +2,8 @@ import { Link, useParams } from 'react-router-dom';
 import MapSection from '../components/MapSection';
 import RaceCover from '../components/RaceCover';
 import { useLanguage } from '../translations/LanguageContext.jsx';
-import { gearOf, useGear } from '../utils/gear';
-import { RACES, TYPE_LABELS, formatDate, formatNumber, isFinished, pace } from '../utils/races';
+import { gearOf, gearText, useGear } from '../utils/gear';
+import { RACES, TYPE_LABELS, formatDate, formatNumber, isFinished, localRace, pace } from '../utils/races';
 
 const CATEGORIES = {
   marathon: { path: '/marathons', es: 'Maratones', en: 'Marathons' },
@@ -19,7 +19,8 @@ function RaceDetail() {
   const { language } = useLanguage();
   const es = language === 'es';
   const gearData = useGear();
-  const race = RACES.find((item) => item.id === id);
+  const found = RACES.find((item) => item.id === id);
+  const race = found && localRace(found, language);
 
   if (!race) {
     return (
@@ -34,9 +35,8 @@ function RaceDetail() {
 
   const category = CATEGORIES[race.category];
   const siblings = RACES.filter((item) => item.category === race.category);
-  const position = siblings.indexOf(race);
-  const newer = siblings[position - 1];
-  const older = siblings[position + 1];
+  const position = siblings.indexOf(found);
+  const [newer, older] = [siblings[position - 1], siblings[position + 1]].map((item) => item && localRace(item, language));
   const gear = gearOf(race, gearData);
   const finished = isFinished(race);
   const km = race.distance && `${formatNumber(race.distance, language, 3)} km`;
@@ -76,7 +76,7 @@ function RaceDetail() {
           ))}
         </dl>
 
-        {race.note && es && <p className="text-lg text-ink bg-accent-tint rounded-lg p-5">{race.note}</p>}
+        {race.note && <p className="text-lg text-ink bg-accent-tint rounded-lg p-5">{race.note}</p>}
 
         {race.segments && (
           <section>
@@ -130,7 +130,7 @@ function RaceDetail() {
                 <li key={item.id}>
                   <Link to="/gear" className="block h-full bg-surface rounded-lg p-5 border border-line hover:border-accent transition-colors">
                     <span className="block text-sm text-accent-soft">{item.marca}</span>
-                    <span className="block text-lg font-bold text-ink">{item.nombre}</span>
+                    <span className="block text-lg font-bold text-ink">{gearText(item, language).nombre}</span>
                   </Link>
                 </li>
               ))}

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import CarouselHero from '../components/CarouselHero';
 import SportSummary from '../components/SportSummary';
@@ -6,9 +5,34 @@ import { RACE_TOTALS } from '../utils/races';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { PROFESSIONAL_HIGHLIGHTS, RACE_HIGHLIGHTS } from '../utils/constants';
 
+const TEXT = {
+  es: {
+    role: 'Arquitecto de software y deportista de resistencia',
+    intro: 'Me apasionan la tecnología y los deportes de resistencia, y en los dos busco siempre ir un poco más allá. Con más de 25 años en el mundo del software y más de 50 maratones y ultras terminados, creo en la constancia, la planificación y la mejora continua.',
+    professional: 'Vida profesional', challenges: 'Próximos retos',
+    professionalTitle: 'En lo profesional', professionalLink: 'Conocer mi trayectoria',
+    racesTitle: 'Carreras destacadas', racesLink: 'Ver mis ultramaratones por etapas',
+    ctaTitle: 'Preparado para el siguiente reto',
+    cta: 'Ya sea diseñando una arquitectura sólida o corriendo por un desierto, siempre estoy buscando el siguiente reto.',
+    upcoming: 'Próximas carreras', calendar: 'Ver el calendario',
+  },
+  en: {
+    role: 'Software Architect & Endurance Athlete',
+    intro: 'I am passionate about technology and endurance sports, and in both I always try to go a little further. With more than 25 years in software and over 50 marathons and ultras completed, I believe in persistence, planning and continuous improvement.',
+    professional: 'Professional life', challenges: 'Next challenges',
+    professionalTitle: 'Professional highlights', professionalLink: 'Learn more about my career',
+    racesTitle: 'Race highlights', racesLink: 'See my staged ultramarathons',
+    ctaTitle: 'Ready for the next challenge',
+    cta: 'Whether designing solid architecture or running across a desert, I am always looking for the next challenge.',
+    upcoming: 'Upcoming races', calendar: 'View the calendar',
+  },
+};
+
 function Home() {
   const { language } = useLanguage();
   const es = language === 'es';
+  const text = TEXT[language] ?? TEXT.en;
+  const pick = (value) => value[language] ?? value;
   return (
     <div>
       {/* Hero Carousel */}
@@ -19,32 +43,30 @@ function Home() {
             <div className="flex justify-center mb-6">
               <img 
                 src="./assets/images/firma-clara.png" 
-                alt="Firma de Álvaro Puertas Puñal" 
+                alt={es ? 'Firma de Álvaro Puertas Puñal' : 'Signature of Álvaro Puertas Puñal'} 
                 className="w-64 h-auto"
               />
             </div>
             <div className="flex items-center justify-center mb-6">
               <span className="h-px bg-accent-strong w-12 mx-4"></span>
-              <span className="text-xl text-accent-soft">Software Architect & Endurance Athlete</span>
+              <span className="text-xl text-accent-soft">{text.role}</span>
               <span className="h-px bg-accent-strong w-12 mx-4"></span>
             </div>
             <p className="text-lg text-soft mb-8">
-              Passionate about technology and endurance sports, I push boundaries in both professional and athletic life.
-              With more than 25 years in software and over 50 marathons and ultras completed, I believe in
-              the power of persistence, strategic planning, and continuous improvement.
+              {text.intro}
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link 
                 to="/professional"
                 className="px-6 py-3 bg-accent-strong hover:bg-accent text-white rounded-lg transition-colors"
               >
-                Professional Life
+                {text.professional}
               </Link>
               <Link 
                 to="/next-challenges"
                 className="px-6 py-3 border border-accent text-accent-soft hover:bg-accent-tint rounded-lg transition-colors"
               >
-                Next Challenges
+                {text.challenges}
               </Link>
             </div>
           </div>
@@ -54,7 +76,7 @@ function Home() {
       {/* Professional Highlights */}
       <section className="py-16 bg-page">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12">Professional Highlights</h2>
+          <h2 className="text-3xl font-bold text-center mb-12">{text.professionalTitle}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {PROFESSIONAL_HIGHLIGHTS.map((highlight, index) => (
               <div 
@@ -64,8 +86,8 @@ function Home() {
                 <div className="text-4xl text-accent-soft mb-4">
                   <i className={highlight.icon}></i>
                 </div>
-                <h3 className="text-xl font-bold mb-3">{highlight.title}</h3>
-                <p className="text-muted">{highlight.description}</p>
+                <h3 className="text-xl font-bold mb-3">{pick(highlight.title)}</h3>
+                <p className="text-muted">{pick(highlight.description)}</p>
               </div>
             ))}
           </div>
@@ -74,7 +96,7 @@ function Home() {
               to="/professional"
               className="inline-flex items-center text-accent-soft font-medium hover:text-ink"
             >
-              Learn more about my professional background
+              {text.professionalLink}
               <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
               </svg>
@@ -86,7 +108,7 @@ function Home() {
       {/* Athletic Highlights */}
       <section className="py-16 bg-surface">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12">Race Highlights</h2>
+          <h2 className="text-3xl font-bold text-center mb-12">{text.racesTitle}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {RACE_HIGHLIGHTS.map((highlight, index) => (
               <div 
@@ -96,8 +118,8 @@ function Home() {
                 <div className="text-4xl text-accent-soft mb-4">
                   <i className={highlight.icon}></i>
                 </div>
-                <h3 className="text-xl font-bold mb-3">{highlight.title}</h3>
-                <p className="text-muted">{highlight.description}</p>
+                <h3 className="text-xl font-bold mb-3">{pick(highlight.title)}</h3>
+                <p className="text-muted">{pick(highlight.description)}</p>
               </div>
             ))}
           </div>
@@ -106,7 +128,7 @@ function Home() {
               to="/staged-ultramarathons"
               className="inline-flex items-center text-accent-soft font-medium hover:text-ink"
             >
-              Explore my race history
+              {text.racesLink}
               <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
               </svg>
@@ -121,23 +143,22 @@ function Home() {
       {/* CTA Section */}
       <section className="py-16 bg-accent-strong text-white">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-6">Ready for the Next Challenge</h2>
+          <h2 className="text-3xl font-bold mb-6">{text.ctaTitle}</h2>
           <p className="text-xl mb-8 max-w-2xl mx-auto">
-            Whether it's building robust software architecture or conquering extreme endurance races,
-            I'm always looking for the next challenge to push my limits.
+            {text.cta}
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link 
               to="/next-challenges"
               className="px-6 py-3 bg-white text-accent-strong hover:bg-orange-50 rounded-lg transition-colors"
             >
-              Upcoming Races
+              {text.upcoming}
             </Link>
             <Link 
               to="/calendar"
               className="px-6 py-3 border border-white text-white hover:bg-white/10 rounded-lg transition-colors"
             >
-              View Calendar
+              {text.calendar}
             </Link>
           </div>
         </div>

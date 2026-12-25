@@ -1,6 +1,7 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import RaceTypeIcon from './RaceTypeIcon';
+import { localRace } from '../utils/races';
 import { MAP_COLORS, MAP_SIZE, RACED, VISITED, countryName, groupPlaces } from '../utils/worldMap';
 
 const MAX_ZOOM = 60;
@@ -186,7 +187,7 @@ function WorldMap({ countries, places, focus, language, text, typeNames, onGroup
         const left = group.x + x;
         const top = group.y + y;
         if (left < -40 || left > width + 40 || top < -20 || top > height + 20) return null;
-        const label = `${group.places.length > 1 ? text.places(group.places.length) : group.races[0].place}: ${group.types.map(([type, n]) => `${n} ${typeNames[type][n > 1 ? 1 : 0]}`).join(', ')}`;
+        const label = `${group.places.length > 1 ? text.places(group.places.length) : localRace(group.races[0], language).place}: ${group.types.map(([type, n]) => `${n} ${typeNames[type][n > 1 ? 1 : 0]}`).join(', ')}`;
         return (
           <button
             key={group.key}

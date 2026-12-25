@@ -1,6 +1,7 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import esTranslations from './es';
 import enTranslations from './en';
+import { SITE_METADATA } from '../utils/constants';
 
 // Traducciones disponibles
 const translations = {
@@ -16,17 +17,19 @@ export const useLanguage = () => useContext(LanguageContext);
 
 // Proveedor del contexto de idioma
 export const LanguageProvider = ({ children }) => {
-  // Intentar obtener el idioma guardado en localStorage, o usar 'es' por defecto
+  // El idioma elegido antes o, en la primera visita, el del navegador
   const [language, setLanguage] = useState(() => {
     const savedLanguage = localStorage.getItem('language');
-    return savedLanguage || 'es';
+    if (translations[savedLanguage]) return savedLanguage;
+    return navigator.language?.toLowerCase().startsWith('es') ? 'es' : 'en';
   });
 
   // Guardar el idioma en localStorage cuando cambie
   useEffect(() => {
     localStorage.setItem('language', language);
-    // También podríamos establecer el atributo lang en el elemento html
     document.documentElement.lang = language;
+    document.title = SITE_METADATA[language].title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', SITE_METADATA[language].description);
   }, [language]);
 
   // Función para cambiar el idioma

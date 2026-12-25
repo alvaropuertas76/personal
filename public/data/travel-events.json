@@ -5,6 +5,10 @@
     "date": "2024-10-05",
     "category": "travel",
     "description": "Travel to Morocco for race preparations",
-    "link": null
+    "link": null,
+    "es": {
+      "title": "Expedición al desierto del Sáhara",
+      "description": "Viaje a Marruecos para preparar la carrera"
+    }
   }
 ]

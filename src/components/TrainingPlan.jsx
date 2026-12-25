@@ -41,7 +41,7 @@ function TrainingPlan() {
               <span className="sm:hidden capitalize">{formatDate(day.fecha, language, { weekday: 'short' })} </span>
               {Number(day.fecha.slice(8))}
             </span>
-            <span className="text-soft">{day.texto || (es ? 'Descanso' : 'Rest')}</span>
+            <span className="text-soft">{(es ? day.texto : day.textoEn ?? day.texto) || (es ? 'Descanso' : 'Rest')}</span>
             <span className="col-start-2 sm:col-start-3 sm:text-right text-sm text-muted">
               {day.plan > 0 && <>{km(day.plan)}</>}
               {showDone && day.hecho.length > 0 && (
@@ -69,7 +69,7 @@ function TrainingPlan() {
             <div className="w-full bg-raised rounded-full h-2.5 overflow-hidden" role="progressbar" aria-valuenow={percent(done, plan)} aria-valuemin="0" aria-valuemax="100" aria-label={label}>
               <div className="bg-accent h-full rounded-full" style={{ width: `${Math.min(percent(done, plan), 100)}%` }}></div>
             </div>
-            <p className="mt-2 text-sm text-muted">{percent(done, plan)} % {es ? 'del plan' : 'of plan'}</p>
+            <p className="mt-2 text-sm text-muted">{percent(done, plan)}{es ? ' %' : '%'} {es ? 'del plan' : 'of plan'}</p>
           </div>
         ))}
       </div>

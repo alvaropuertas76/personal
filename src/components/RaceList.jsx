@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import RaceCover from './RaceCover';
 import { useLanguage } from '../translations/LanguageContext.jsx';
-import { RACES, TYPE_LABELS, formatDate, formatNumber, isFinished, toSeconds } from '../utils/races';
+import { RACES, TYPE_LABELS, formatDate, formatNumber, isFinished, localRace, toSeconds } from '../utils/races';
 
 const TEXT = {
   es: {
@@ -35,7 +35,10 @@ function RaceList({ category, title, intro }) {
   const [type, setType] = useState('');
   const [sort, setSort] = useState('newest');
 
-  const all = useMemo(() => RACES.filter((race) => race.category === category), [category]);
+  const all = useMemo(
+    () => RACES.filter((race) => race.category === category).map((race) => localRace(race, language)),
+    [category, language],
+  );
   const years = [...new Set(all.map((race) => race.date.slice(0, 4)))].sort().reverse();
   const types = [...new Set(all.map((race) => race.type).filter(Boolean))].sort();
   const typeLabel = (value) => (language === 'es' ? value : TYPE_LABELS[value] ?? value);
@@ -107,7 +110,7 @@ function RaceList({ category, title, intro }) {
                   {race.title}
                 </h2>
                 <p className="text-muted text-sm mt-1">{race.place}, {formatDate(race.date, language)}</p>
-                {race.note && language === 'es' && <p className="text-soft text-sm mt-3">{race.note}</p>}
+                {race.note && <p className="text-soft text-sm mt-3">{race.note}</p>}
                 <div className="flex justify-between items-end mt-auto pt-4">
                   <span className={isFinished(race) ? 'text-2xl font-bold text-ink' : 'text-muted'}>
                     {isFinished(race) ? race.time ?? '' : text.dnf}

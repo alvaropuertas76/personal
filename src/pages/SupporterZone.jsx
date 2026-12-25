@@ -8,7 +8,7 @@ function SupporterZone() {
     carouselImages: []
   });
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState(false);
   const { t, language } = useLanguage();
 
   // Cargar los datos del JSON
@@ -26,7 +26,7 @@ function SupporterZone() {
         setLoading(false);
       } catch (err) {
         console.error('Error fetching support data:', err);
-        setError('Failed to load support data. Please try again later.');
+        setError(true);
         setLoading(false);
       }
     };
@@ -47,7 +47,7 @@ function SupporterZone() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center text-red-500">
           <h2 className="text-2xl font-bold mb-2">Error</h2>
-          <p>{error}</p>
+          <p>{language === 'es' ? 'No se han podido cargar los mensajes. Prueba dentro de un rato.' : 'The messages could not be loaded. Please try again later.'}</p>
         </div>
       </div>
     );
@@ -72,7 +72,7 @@ function SupporterZone() {
           </h2>
           
           <div className="space-y-8">
-            {supportData.supportEntries.map((entry) => (
+            {supportData.supportEntries.map((entry) => ({ ...entry, ...entry[language] })).map((entry) => (
               <div key={entry.id} className="bg-surface rounded-lg shadow-md overflow-hidden">
                 <div className="bg-accent-strong text-white py-3 px-4">
                   <h3 className="text-xl font-medium">{entry.raceTitle}</h3>

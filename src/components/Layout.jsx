@@ -1,12 +1,28 @@
 import React from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
 import Navigation from './Navigation';
 import GoogleAnalytics from './GoogleAnalytics';
-import { SOCIAL_LINKS, SITE_METADATA } from '../utils/constants';
+import { SOCIAL_LINKS } from '../utils/constants';
+import { useLanguage } from '../translations/LanguageContext.jsx';
+
+const FOOTER = {
+  es: {
+    about: 'Arquitecto de software y deportista de resistencia. Me gusta poner a prueba los límites, en la tecnología y en el deporte.',
+    links: 'Enlaces rápidos', contact: 'Contacto',
+    write: 'Escríbeme si quieres hablar de un proyecto o de una carrera.',
+    rights: 'Todos los derechos reservados.', powered: '¡Impulsada por mí!',
+  },
+  en: {
+    about: 'Software architect and endurance athlete. I like testing limits, in technology and in sport.',
+    links: 'Quick links', contact: 'Contact',
+    write: 'Get in touch if you want to talk about a project or a race.',
+    rights: 'All rights reserved.', powered: 'Powered by Me!!!',
+  },
+};
 
 function Layout() {
-  const location = useLocation();
-  const isHomePage = location.pathname === '/';
+  const { t, language } = useLanguage();
+  const footer = FOOTER[language] ?? FOOTER.en;
   const analyticsId = 'G-FSH0GKBKEB'; // Reemplaza con tu ID de Google Analytics
 
   return (
@@ -33,7 +49,7 @@ function Layout() {
             <div>
               <h3 className="text-xl font-bold mb-4">Álvaro Puertas Puñal</h3>
               <p className="text-soft mb-4">
-                Software Architect & Endurance Athlete passionate about pushing boundaries in technology and athletic performance.
+                {footer.about}
               </p>
               <div className="flex space-x-4">
                 <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-soft hover:text-white transition">
@@ -53,31 +69,31 @@ function Layout() {
 
             {/* Column 2: Quick Links */}
             <div>
-              <h3 className="text-xl font-bold mb-4">Quick Links</h3>
+              <h3 className="text-xl font-bold mb-4">{footer.links}</h3>
               <ul className="space-y-2">
                 <li>
-                  <a href="/personal/" className="text-soft hover:text-white transition">Home</a>
+                  <a href="/personal/" className="text-soft hover:text-white transition">{t.navigation.home}</a>
                 </li>
                 <li>
-                  <a href="/personal/calendar" className="text-soft hover:text-white transition">Race Calendar</a>
+                  <a href="/personal/calendar" className="text-soft hover:text-white transition">{t.navigation.calendar}</a>
                 </li>
                 <li>
-                  <a href="/personal/professional" className="text-soft hover:text-white transition">Professional Life</a>
+                  <a href="/personal/professional" className="text-soft hover:text-white transition">{t.navigation.professionalLife}</a>
                 </li>
                 <li>
-                  <a href="/personal/statistics" className="text-soft hover:text-ink transition">Statistics</a>
+                  <a href="/personal/statistics" className="text-soft hover:text-ink transition">{t.navigation.statistics}</a>
                 </li>
                 <li>
-                  <a href="/personal/next-challenges" className="text-soft hover:text-white transition">Next Challenges</a>
+                  <a href="/personal/next-challenges" className="text-soft hover:text-white transition">{t.navigation.nextChallenges}</a>
                 </li>
               </ul>
             </div>
 
             {/* Column 3: Contact */}
             <div>
-              <h3 className="text-xl font-bold mb-4">Contact</h3>
+              <h3 className="text-xl font-bold mb-4">{footer.contact}</h3>
               <p className="text-soft mb-2">
-                Feel free to reach out for professional inquiries or race collaboration.
+                {footer.write}
               </p>
               <p className="text-soft">
                 <i className="fas fa-envelope mr-2"></i>
@@ -85,9 +101,9 @@ function Layout() {
               </p>            </div>
           </div>          <div className="border-t border-line mt-8 pt-8 text-center text-muted">
             <div className="flex flex-col md:flex-row justify-between items-center">
-              <p>&copy; {new Date().getFullYear()} Álvaro Puertas Puñal. All rights reserved.</p>
+              <p>&copy; {new Date().getFullYear()} Álvaro Puertas Puñal. {footer.rights}</p>
               <div className="mt-4 md:mt-0">
-                <p className="text-sm">Powered by Me!!!</p>
+                <p className="text-sm">{footer.powered}</p>
               </div>
             </div>
           </div>

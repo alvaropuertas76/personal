@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { HERO_IMAGES } from '../utils/constants';
+import { useLanguage } from '../translations/LanguageContext.jsx';
 
 function CarouselHero() {
+  const { language } = useLanguage();
+  const es = language === 'es';
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
 
@@ -75,12 +78,12 @@ function CarouselHero() {
           <div className="absolute inset-0 flex items-center justify-center text-center px-4">
             <div className="max-w-3xl animate-fade-in">
               <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">{slide.title}</h2>
-              <p className="text-xl md:text-2xl text-white mb-8">{slide.subtitle}</p>
+              <p className="text-xl md:text-2xl text-white mb-8">{slide.subtitle[language] ?? slide.subtitle.en}</p>
               <Link 
                 to={slide.link} 
                 className="inline-block px-8 py-3 bg-accent-strong hover:bg-accent text-white rounded-lg transition-colors"
               >
-                View Race Details
+                {es ? 'Ver la carrera' : 'View the race'}
               </Link>
             </div>
           </div>
@@ -90,6 +93,7 @@ function CarouselHero() {
       {/* Navigation Arrows */}
       <button 
         onClick={goToPrevSlide}
+        aria-label={es ? 'Imagen anterior' : 'Previous image'}
         className="absolute left-4 top-1/2 transform -translate-y-1/2 z-20 bg-black bg-opacity-50 hover:bg-opacity-75 text-white p-3 rounded-full transition-all"
       >
         <i className="fas fa-chevron-left"></i>
@@ -97,6 +101,7 @@ function CarouselHero() {
       
       <button 
         onClick={goToNextSlide}
+        aria-label={es ? 'Imagen siguiente' : 'Next image'}
         className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20 bg-black bg-opacity-50 hover:bg-opacity-75 text-white p-3 rounded-full transition-all"
       >
         <i className="fas fa-chevron-right"></i>
@@ -111,7 +116,7 @@ function CarouselHero() {
             className={`w-3 h-3 rounded-full transition-all ${
               index === currentSlide ? 'bg-white scale-125' : 'bg-white bg-opacity-50 hover:bg-opacity-75'
             }`}
-            aria-label={`Go to slide ${index + 1}`}
+            aria-label={`${es ? 'Ir a la imagen' : 'Go to image'} ${index + 1}`}
           ></button>
         ))}
       </div>

@@ -2,8 +2,8 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { useLanguage } from '../translations/LanguageContext.jsx';
-import { formatDate, formatNumber } from '../utils/races';
-import { inUse, racesWith, reachedLimit, useGear } from '../utils/gear';
+import { formatDate, formatNumber, localRace } from '../utils/races';
+import { gearText, inUse, racesWith, reachedLimit, useGear } from '../utils/gear';
 
 const TEXT = {
   es: {
@@ -20,7 +20,7 @@ const TEXT = {
     filters: { current: 'In use', raced: 'Used in races', all: 'All' },
     shoes: 'Shoes', others: { bici: 'Cycling', natacion: 'Swimming', otros: 'Other gear' },
     brands: 'Kilometres by brand', since: 'Since', uses: (n) => (n === 1 ? '1 outing' : `${n} outings`), of: 'of', limit: 'End of its useful life', retired: 'Retired',
-    note: 'My opinion (in Spanish)', races: 'Races', more: (n) => `and ${n} more`, less: 'Show less', updated: 'Garmin data updated on',
+    note: 'My opinion', races: 'Races', more: (n) => `and ${n} more`, less: 'Show less', updated: 'Garmin data updated on',
   },
 };
 
@@ -28,6 +28,7 @@ const SHOWN = 3;
 
 function GearCard({ item, races, language, text }) {
   const [open, setOpen] = useState(false);
+  const { nombre, nota, notaLang } = gearText(item, language);
   const shoes = item.tipo === 'zapatillas';
   const percent = item.limite ? Math.min(100, (item.km / item.limite) * 100) : 0;
   let status = null;
@@ -37,7 +38,7 @@ function GearCard({ item, races, language, text }) {
   return (
     <li className="flex flex-col rounded-lg border border-line bg-surface p-5">
       <p className="text-sm text-accent-soft min-h-5">{item.marca}</p>
-      <h3 className="text-lg font-bold">{item.nombre}</h3>
+      <h3 className="text-lg font-bold">{nombre}</h3>
       <p className="mt-3">
         <span className="text-3xl font-bold text-ink">{formatNumber(item.km, language)}</span>
         <span className="text-muted"> km{shoes && item.limite && !status ? ` ${text.of} ${formatNumber(item.limite, language)}` : ''}</span>
@@ -51,10 +52,10 @@ function GearCard({ item, races, language, text }) {
         {text.since} {formatDate(item.desde, language, { month: 'short', year: 'numeric' })} · {text.uses(item.usos)}
         {status && ` · ${status}`}
       </p>
-      {item.nota && (
+      {nota && (
         <div className="mt-4 border-l-2 border-accent pl-3">
           <p className="text-sm font-semibold text-ink">{text.note}</p>
-          <p className="text-sm text-soft" lang="es">{item.nota}</p>
+          <p className="text-sm text-soft" lang={notaLang}>{nota}</p>
         </div>
       )}
       {races.length > 0 && (
@@ -63,7 +64,7 @@ function GearCard({ item, races, language, text }) {
           <ul className="space-y-1 text-sm">
             {(open ? races : races.slice(0, SHOWN)).map((race) => (
               <li key={race.id}>
-                <Link to={`/race/${race.id}`} className="text-soft hover:text-accent-soft">{race.title} <span className="text-muted">{race.date.slice(0, 4)}</span></Link>
+                <Link to={`/race/${race.id}`} className="text-soft hover:text-accent-soft">{localRace(race, language).title} <span className="text-muted">{race.date.slice(0, 4)}</span></Link>
               </li>
             ))}
           </ul>

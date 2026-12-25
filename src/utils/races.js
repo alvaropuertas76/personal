@@ -1,4 +1,5 @@
 import races from '../data/races.json';
+import english from '../data/races.en.json';
 
 // Todas las carreras salen de src/data/races.json.
 // Para añadir una foto a una ficha: "image": "./assets/images/mi-foto.jpg"
@@ -21,6 +22,24 @@ export const TYPE_LABELS = {
 };
 
 const locale = (language) => (language === 'es' ? 'es-ES' : 'en-GB');
+
+const COUNTRY = new Intl.DisplayNames(['en'], { type: 'region' });
+
+/** La carrera con sus textos en el idioma elegido. Los de races.json están en español. */
+export const localRace = (race, language) =>
+  language === 'es'
+    ? race
+    : {
+        ...race,
+        title: english.titles[race.title] ?? race.title,
+        place: english.places[race.place] ?? race.place,
+        country: COUNTRY.of(race.code),
+        note: english.notes[race.note] ?? race.note,
+        photos: race.photos?.map((photo) => ({ ...photo, caption: english.captions[photo.caption] ?? photo.caption })),
+      };
+
+export const localEvent = (race, language) =>
+  language === 'es' ? race : { ...race, title: race.titleEn ?? race.title, place: race.placeEn ?? race.place, distance: race.distanceEn ?? race.distance };
 
 export const formatDate = (iso, language, options = { dateStyle: 'long' }) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString(locale(language), options);

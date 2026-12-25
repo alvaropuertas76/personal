@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import WorldMap from '../components/WorldMap';
 import RaceTypeIcon from '../components/RaceTypeIcon';
 import { useLanguage } from '../translations/LanguageContext.jsx';
-import { RACES, formatDate, isFinished } from '../utils/races';
+import { RACES, formatDate, isFinished, localRace } from '../utils/races';
 import { MAP_COLORS, MAP_TYPES, PLACES, RACE_COUNTRIES, RACED, VISITED, countryName, mapType } from '../utils/worldMap';
 
 const TEXT = {
@@ -70,7 +70,8 @@ function RaceMap() {
   const list = places
     .filter((place) => !choice || (choice.code ? place.races[0].code === choice.code : choice.ids.has(place.key)))
     .flatMap((place) => place.races)
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map((race) => localRace(race, language));
 
   const placeNames = [...new Set(list.map((race) => race.place))];
   const countryCodes = [...new Set(list.map((race) => race.code))];

@@ -66,15 +66,6 @@ export const CALENDAR_CATEGORIES = {
   }
 };
 
-// Race categories for filtering and organization
-export const RACE_CATEGORIES = [
-  { id: "marathons", name: "Marathons", description: "Classic 42.2km races" },
-  { id: "ultramarathons", name: "Ultramarathons", description: "Races beyond the marathon distance" },
-  { id: "staged-ultramarathons", name: "Staged Ultramarathons", description: "Multi-day ultra adventures" },
-  { id: "triathlons", name: "Triathlons", description: "Swim, bike, run events" },
-  { id: "supporter-space", name: "Supporter Space", description: "Supporter Space" }
-];
-
 // Placeholder image for when no image is available
 export const PLACEHOLDER_IMAGE = "./assets/images/placeholder-race.jpg";
 
@@ -83,46 +74,59 @@ export const HERO_IMAGES = [
   {
     url: "./assets/images/mds2022.jpg",
     title: "Marathon des Sables",
-    subtitle: "250km across the Sahara Desert",
+    subtitle: { es: "250 km por el desierto del Sáhara", en: "250 km across the Sahara Desert" },
     link: "/race/mds-2022"
   },
   {
     url: "./assets/images/fire-ice-ultra.jpg",
     title: "Fire & Ice Ultra",
-    subtitle: "250km through Iceland's volcanic landscape",
+    subtitle: { es: "250 km por los volcanes de Islandia", en: "250 km through Iceland's volcanic landscape" },
     link: "/race/fire-ice-ultra-2018" 
   },
   {
     url: "./assets/images/frankfurt-ironman.jpeg",
     title: "Ironman Frankfurt",
-    subtitle: "Full distance triathlon in Germany",
+    subtitle: { es: "Triatlón de larga distancia en Alemania", en: "Full-distance triathlon in Germany" },
     link: "/race/ironman-frankfurt-2018"
   }
 ];
 
-// Website metadata
+// Título y descripción de la web en cada idioma
 export const SITE_METADATA = {
-  title: "Álvaro Puertas Puñal | Software Architect & Endurance Athlete",
-  description: "Personal website of Álvaro Puertas Puñal, Software Architect and endurance athlete specialized in ultramarathons and extreme races.",
-  author: "Álvaro Puertas Puñal",
-  keywords: "software architect, ultramarathon, marathon, endurance athlete, trail running, triathlon"
+  es: {
+    title: "Álvaro Puertas Puñal | Arquitecto de software y deportista de resistencia",
+    description: "Web personal de Álvaro Puertas Puñal: arquitectura de software, maratones, ultramaratones y triatlones."
+  },
+  en: {
+    title: "Álvaro Puertas Puñal | Software Architect & Endurance Athlete",
+    description: "Personal website of Álvaro Puertas Puñal: software architecture, marathons, ultramarathons and triathlons."
+  }
 };
 
 // Professional experience highlights for the homepage
 export const PROFESSIONAL_HIGHLIGHTS = [
   {
-    title: "Software Architecture",
-    description: "Architecture roles since 2012 in travel, insurance and financial services.",
+    title: { es: "Arquitectura de software", en: "Software Architecture" },
+    description: {
+      es: "En puestos de arquitectura desde 2012: turismo, seguros y servicios financieros.",
+      en: "Architecture roles since 2012 in travel, insurance and financial services."
+    },
     icon: "fas fa-drafting-compass"
   },
   {
-    title: "Cloud Infrastructure",
-    description: "Microservices on AWS and Azure with Kubernetes, Kafka and Spring Boot.",
+    title: { es: "Infraestructura en la nube", en: "Cloud Infrastructure" },
+    description: {
+      es: "Microservicios en AWS y Azure con Kubernetes, Kafka y Spring Boot.",
+      en: "Microservices on AWS and Azure with Kubernetes, Kafka and Spring Boot."
+    },
     icon: "fas fa-cloud"
   },
   {
-    title: "Technical Leadership",
-    description: "Currently IT Manager of the Core Engine team at Gekko, part of Accor.",
+    title: { es: "Liderazgo técnico", en: "Technical Leadership" },
+    description: {
+      es: "Ahora, IT Manager del equipo Core Engine en Gekko, del grupo Accor.",
+      en: "Currently IT Manager of the Core Engine team at Gekko, part of Accor."
+    },
     icon: "fas fa-users-cog"
   }
 ];
@@ -131,17 +135,26 @@ export const PROFESSIONAL_HIGHLIGHTS = [
 export const RACE_HIGHLIGHTS = [
   {
     title: "Marathon des Sables",
-    description: "Completed the legendary 250km self-supported race across the Sahara Desert in 2022.",
+    description: {
+      es: "La legendaria carrera de 250 km en autosuficiencia por el desierto del Sáhara, terminada en 2022.",
+      en: "The legendary 250 km self-supported race across the Sahara Desert, completed in 2022."
+    },
     icon: "fas fa-sun"
   },
   {
     title: "Ironman Frankfurt",
-    description: "Finished full Ironman distance triathlon in 12:28:36 (3.8km swim, 180km bike, 42.2km run).",
+    description: {
+      es: "Distancia Ironman en 12:28:36: 3,8 km nadando, 180 km en bici y 42,2 km corriendo.",
+      en: "Full Ironman distance in 12:28:36: 3.8 km swim, 180 km bike and 42.2 km run."
+    },
     icon: "fas fa-swimmer"
   },
   {
     title: "Fire & Ice Ultra",
-    description: "Conquered 250km across Iceland's volcanic terrain and glacial rivers in 6 days.",
+    description: {
+      es: "250 km en 6 días entre volcanes y ríos glaciares de Islandia.",
+      en: "250 km in 6 days across Iceland's volcanic terrain and glacial rivers."
+    },
     icon: "fas fa-fire"
   }
 ];

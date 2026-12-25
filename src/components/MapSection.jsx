@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import 'leaflet/dist/leaflet.css';
+import { useLanguage } from '../translations/LanguageContext.jsx';
 
 // Mapa de OpenStreetMap: no necesita clave ni cuenta.
 const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
@@ -9,6 +10,7 @@ const ATTRIBUTION =
 const ACCENT = '#f2571d';
 
 function MapSection({ coordinates, title, route }) {
+  const es = useLanguage().language === 'es';
   const container = useRef(null);
   const [failed, setFailed] = useState(false);
 
@@ -59,7 +61,7 @@ function MapSection({ coordinates, title, route }) {
     <div className="mb-4">
       {failed ? (
         <div className="h-96 w-full rounded-lg bg-raised flex items-center justify-center">
-          <p>No se ha podido cargar el mapa.</p>
+          <p>{es ? 'No se ha podido cargar el mapa.' : 'The map could not be loaded.'}</p>
         </div>
       ) : (
         // "isolate" evita que el mapa tape el menú al hacer scroll
@@ -71,7 +73,7 @@ function MapSection({ coordinates, title, route }) {
         target="_blank"
         rel="noopener noreferrer"
       >
-        Abrir el mapa en grande
+        {es ? 'Abrir el mapa en grande' : 'Open the larger map'}
       </a>
     </div>
   );

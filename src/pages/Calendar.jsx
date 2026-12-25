@@ -1,32 +1,38 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { CALENDAR_CATEGORIES } from '../utils/constants';
 import schedule from '../data/schedule.json';
-import { RACES, isFinished } from '../utils/races';
+import { RACES, formatNumber, isFinished, localEvent, localRace } from '../utils/races';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { getWeatherForecast, getLocationFromEvent } from '../utils/weatherService';
 
 // Las carreras del calendario salen de los mismos datos que las fichas
-const RACE_EVENTS = [
-  ...RACES.map((race) => ({
-    id: race.id,
-    title: race.title,
-    date: race.date,
-    category: 'race',
-    location: `${race.place}, ${race.country}`,
-    description: [race.distance && `${race.distance} km`, isFinished(race) ? race.time : 'DNF', race.note]
-      .filter(Boolean)
-      .join(' · '),
-    link: `/race/${race.id}`,
-  })),
-  ...schedule.races.map((race) => ({
-    id: `${race.title}-${race.start}`,
-    title: race.title,
-    date: race.start,
-    category: 'race',
-    location: race.place,
-    description: `${race.distance}. ${race.es}`,
-    link: '/next-challenges',
-  })),
+const raceEvents = (language) => [
+  ...RACES.map((item) => {
+    const race = localRace(item, language);
+    return {
+      id: race.id,
+      title: race.title,
+      date: race.date,
+      category: 'race',
+      location: `${race.place}, ${race.country}`,
+      description: [race.distance && `${formatNumber(race.distance, language, 3)} km`, isFinished(race) ? race.time : null, race.note]
+        .filter(Boolean)
+        .join(' · '),
+      link: `./race/${race.id}`,
+    };
+  }),
+  ...schedule.races.map((item) => {
+    const race = localEvent(item, language);
+    return {
+      id: `${item.title}-${race.start}`,
+      title: race.title,
+      date: race.start,
+      category: 'race',
+      location: race.place,
+      description: `${race.distance}. ${race[language] ?? race.en}`,
+      link: './next-challenges',
+    };
+  }),
 ];
 const FIRST_RACE_YEAR = Math.min(...RACES.map((race) => Number(race.date.slice(0, 4))));
 
@@ -34,7 +40,7 @@ function Calendar() {
   // State for the selected year (default to current year)
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [events, setEvents] = useState([]);
+  const [otherEvents, setOtherEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   // Estados para el modal
@@ -75,24 +81,9 @@ function Calendar() {
           fetchFileData('travel')
         ]);
           // Combinar todos los datos
-        const allData = [...RACE_EVENTS, ...trainingData, ...restData, ...travelData];
+        const allData = [...trainingData, ...restData, ...travelData];
         
-        // Convertir las fechas de string a objetos Date
-        const eventsWithDates = allData.map(event => {
-          // Asegurarnos de que la fecha se interpreta correctamente
-          // Convertir YYYY-MM-DD a un array [año, mes, día]
-          const [year, month, day] = event.date.split('-').map(Number);
-          
-          // Crear una nueva fecha usando el constructor Date con año, mes (0-indexado), día
-          // Importante: en JavaScript, los meses son 0-indexados (0 = enero, 11 = diciembre)
-          const dateObj = new Date(year, month - 1, day);
-          
-          return {
-            ...event,
-            date: dateObj
-          };
-        });
-          setEvents(eventsWithDates);
+        setOtherEvents(allData);
       } catch (error) {
         console.error("Error cargando eventos:", error);
         setError("No se pudieron cargar los eventos. Por favor, inténtalo de nuevo más tarde.");
@@ -102,6 +93,16 @@ function Calendar() {
     };
     
     fetchEvents();  }, []);
+  // Eventos en el idioma elegido, con la fecha como objeto Date
+  const events = useMemo(
+    () =>
+      [...raceEvents(language), ...otherEvents.map((event) => ({ ...event, ...event[language] }))].map((event) => {
+        const [year, month, day] = event.date.split('-').map(Number);
+        return { ...event, date: new Date(year, month - 1, day) };
+      }),
+    [language, otherEvents],
+  );
+
   // Generate array of months
   const months = t?.calendar?.months || [
     "Enero", "Febrero", "Marzo", "Abril", 
@@ -251,7 +252,7 @@ function Calendar() {
             >
               <option value="all">{t?.calendar?.allEvents || "Todos los eventos"}</option>
               {Object.entries(CALENDAR_CATEGORIES).map(([key, category]) => (
-                <option key={key} value={key}>{category.name}</option>
+                <option key={key} value={key}>{t.calendar.categories[key] ?? category.name}</option>
               ))}
             </select>
           </div>
@@ -316,7 +317,7 @@ function Calendar() {
                             : ''
                         }`}
                         onClick={() => handleDayClick(date, eventsForDay)}
-                        title={hasEvent ? `${eventsForDay.length} event(s): ${eventsForDay.map(e => e.title).join(', ')}` : ''}
+                        title={hasEvent ? `${eventsForDay.map(e => e.title).join(', ')}` : ''}
                       >
                         <span className="text-sm">{day}</span>
                           {/* Event indicator */}
@@ -355,7 +356,7 @@ function Calendar() {
                 <button 
                   onClick={() => setIsModalOpen(false)} 
                   className="text-muted hover:text-ink"
-                  aria-label="Cerrar"
+                  aria-label={t.calendar.close}
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -371,7 +372,7 @@ function Calendar() {
                       <div className="flex justify-between items-start">
                         <h4 className="font-semibold text-lg">{event.title}</h4>
                         <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold bg-${CALENDAR_CATEGORIES[event.category].color} bg-opacity-20 text-${CALENDAR_CATEGORIES[event.category].color}`}>
-                          {CALENDAR_CATEGORIES[event.category].name}
+                          {t.calendar.categories[event.category]}
                         </span>
                       </div>                      <p className="text-muted text-sm mt-1">
                         {event.date.toLocaleDateString(language === 'es' ? 'es-ES' : 'en-US', { 
