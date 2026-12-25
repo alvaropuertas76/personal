@@ -19,9 +19,11 @@ const PAGES = {
   '/staged-ultramarathons': { es: ['Ultramaratones por etapas', 'Sáhara, Islandia, Camboya, Atacama: varios días corriendo con la casa a cuestas.'], en: ['Staged ultramarathons', 'Sahara, Iceland, Cambodia, Atacama: running for days with everything on my back.'] },
   '/triathlons': { es: ['Triatlones', 'Del sprint al Ironman.'], en: ['Triathlons', 'From sprint to Ironman.'] },
   '/gear': { es: ['Material', 'Las zapatillas, relojes y bicis con los que corro.'], en: ['Gear', 'The shoes, watches and bikes I race with.'] },
+  '/records': { es: ['Récords y curiosidades', 'Mis mejores marcas, la carrera más fría, la más calurosa y mi evolución en maratón.'], en: ['Records and trivia', 'My best times, my coldest and hottest races and how my marathon times have changed.'] },
   '/race-map': { es: ['Mapa de carreras', 'Todos los lugares del mundo donde he corrido.'], en: ['Race map', 'Everywhere in the world I have raced.'] },
   '/statistics': { es: ['Mi vida deportiva en datos', 'Todos mis entrenamientos, año a año.'], en: ['My life in sport, in data', 'All my training, year by year.'] },
   '/next-challenges': { es: ['Próximos retos', 'Hacia dónde voy y cómo me estoy preparando.'], en: ['Next challenges', 'Where I am heading and how I am preparing for it.'] },
+  '/next-goal': { es: ['Camino a mi próximo gran reto', 'Cuenta atrás, kilómetros de cada semana y tiradas largas, al día.'], en: ['The road to my next big challenge', 'Countdown, weekly mileage and long runs, updated daily.'] },
   '/supporter-zone': { es: ['Zona de Soporte', 'Los mensajes de ánimo que me han ayudado a llegar a la meta.'], en: ['Supporter Zone', 'The messages of encouragement that helped me reach the finish line.'] },
   '/social-media': { es: ['Redes sociales', 'Mis últimas publicaciones y dónde seguirme.'], en: ['Social media', 'My latest posts and where to follow me.'] },
 };

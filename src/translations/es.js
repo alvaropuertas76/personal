@@ -19,6 +19,7 @@ export default {
     ultramarathons: 'Ultramaratones',
     stagedUltramarathons: 'Ultramaratones por Etapas',
     triathlons: 'Triatlones',
+    records: 'Récords y curiosidades',
     raceMap: 'Mapa del mundo',
     gear: 'Material',
     career: 'Trayectoria',

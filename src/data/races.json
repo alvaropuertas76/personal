@@ -27,7 +27,8 @@
     "portrait": true
    }
   ],
-  "track": true
+  "track": true,
+  "temperature": 3.3
  },
  {
   "id": "challenge-roth-2026",
@@ -120,7 +121,8 @@
     "caption": "En plena noche polar"
    }
   ],
-  "track": true
+  "track": true,
+  "temperature": -3.9
  },
  {
   "id": "la-desertica-2025",
@@ -148,7 +150,8 @@
     "portrait": true
    }
   ],
-  "track": true
+  "track": true,
+  "temperature": 15.9
  },
  {
   "id": "atacama-crossing-2025",
@@ -223,7 +226,8 @@
     "caption": "Llegando a la zona de carrera"
    }
   ],
-  "track": true
+  "track": true,
+  "temperature": 17.1
  },
  {
   "id": "thames-path-100-2024",
@@ -273,7 +277,8 @@
    "license": "CC BY-SA 3.0",
    "url": "https://commons.wikimedia.org/wiki/File:Les_sitges_de_Burjassot,_Pa%C3%ADs_Valenci%C3%A0.JPG"
   },
-  "track": true
+  "track": true,
+  "temperature": 10.7
  },
  {
   "id": "maraton-de-murcia-2024",
@@ -300,7 +305,8 @@
    "license": "CC BY-SA 4.0",
    "url": "https://commons.wikimedia.org/wiki/File:Catedral_de_Murcia._Plaza.jpg"
   },
-  "track": true
+  "track": true,
+  "temperature": 5.7
  },
  {
   "id": "maraton-de-budapest-2023",
@@ -327,7 +333,8 @@
    "license": "CC BY 3.0",
    "url": "https://commons.wikimedia.org/wiki/File:Budapest,_view_from_the_Gell%C3%A9rt_Hill_to_the_Chain_Bridge_and_to_the_Hungarian_Parliament.jpg"
   },
-  "track": true
+  "track": true,
+  "temperature": 11.8
  },
  {
   "id": "challenge-salou-2023",
@@ -353,7 +360,8 @@
    "license": "CC BY 3.0",
    "url": "https://commons.wikimedia.org/wiki/File:Salou_Beach.JPG"
   },
-  "track": true
+  "track": true,
+  "temperature": 21.9
  },
  {
   "id": "ironman-70-3-marbella-2023",
@@ -379,7 +387,8 @@
    "license": "CC BY-SA 2.0",
    "url": "https://commons.wikimedia.org/wiki/File:Marbella_2015_10_20_1843_(24740866695).jpg"
   },
-  "track": true
+  "track": true,
+  "temperature": 17.9
  },
  {
   "id": "badwater-cape-fear-2023",
@@ -412,7 +421,8 @@
     "portrait": true
    }
   ],
-  "track": true
+  "track": true,
+  "temperature": 17.6
  },
  {
   "id": "global-limits-camboya-2022",
@@ -488,7 +498,8 @@
     "caption": "Entre la vegetación"
    }
   ],
-  "track": true
+  "track": true,
+  "temperature": 32.2
  },
  {
   "id": "maraton-de-nueva-york-2022",
@@ -726,7 +737,8 @@
    "author": "Olaf Tausch",
    "license": "CC BY 3.0",
    "url": "https://commons.wikimedia.org/wiki/File:Torre_de_Cala_Pi_02.jpg"
-  }
+  },
+  "temperature": 13.2
  },
  {
   "id": "mallorca-140-6-relevos-2021",
@@ -780,7 +792,8 @@
    "license": "CC BY-SA 3.0",
    "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint-Martin_de_Villenave-d'Ornon_vue_rue.JPG"
   },
-  "track": true
+  "track": true,
+  "temperature": 17.5
  },
  {
   "id": "comrades-virtual-race-2021",
@@ -805,7 +818,8 @@
    "author": "Antoni Salvà",
    "license": "CC BY-SA 3.0",
    "url": "https://commons.wikimedia.org/wiki/File:Plaza_de_Espa%C3%B1a_en_Lluchmayor,_en_Baleares_(Espa%C3%B1a).jpg"
-  }
+  },
+  "temperature": 19.4
  },
  {
   "id": "triatlon-sprint-pollen-a-2021",
@@ -856,7 +870,8 @@
    "license": "CC BY-SA 2.0",
    "url": "https://commons.wikimedia.org/wiki/File:The_fishing_port_of_Es_Calo,_Formentera_(160740590).jpg"
   },
-  "track": true
+  "track": true,
+  "temperature": 19
  },
  {
   "id": "maraton-llucmajor-palma-2020",
@@ -882,7 +897,8 @@
    "author": "Maria Rosa Ferre",
    "license": "CC BY-SA 2.0",
    "url": "https://commons.wikimedia.org/wiki/File:Platja_de_s'Arenal_(Palma)_-_6.jpg"
-  }
+  },
+  "temperature": 10.5
  },
  {
   "id": "duatlon-de-sa-pobla-2019",
@@ -969,7 +985,8 @@
     "caption": "Las tres medallas"
    }
   ],
-  "track": true
+  "track": true,
+  "temperature": -6.7
  },
  {
   "id": "triatlon-olimpico-de-palma-2019",
@@ -1149,7 +1166,8 @@
     "caption": "La ruta"
    }
   ],
-  "track": true
+  "track": true,
+  "temperature": -3.3
  },
  {
   "id": "maraton-de-atenas-2018",
@@ -1306,7 +1324,8 @@
     "portrait": true
    }
   ],
-  "track": true
+  "track": true,
+  "temperature": 27.2
  },
  {
   "id": "comrades-marathon-2018",
@@ -1483,7 +1502,8 @@
     "url": "./assets/images/races/24-horas-de-vigo-2017-1.webp",
     "caption": "Sumando vueltas"
    }
-  ]
+  ],
+  "temperature": 20
  },
  {
   "id": "101-km-de-ronda-2017",
@@ -1513,7 +1533,8 @@
     "caption": "La meta, de noche"
    }
   ],
-  "track": true
+  "track": true,
+  "temperature": 21.1
  },
  {
   "id": "maraton-de-roma-2017",
@@ -1545,7 +1566,8 @@
     "caption": "Bajo la lluvia, junto al Vaticano"
    }
   ],
-  "track": true
+  "track": true,
+  "temperature": 11.1
  },
  {
   "id": "rovaniemi-66-2017",
@@ -1579,7 +1601,8 @@
     "portrait": true
    }
   ],
-  "track": true
+  "track": true,
+  "temperature": -6.1
  },
  {
   "id": "maraton-de-miami-2017",
@@ -1614,7 +1637,8 @@
     "portrait": true
    }
   ],
-  "track": true
+  "track": true,
+  "temperature": 13.9
  },
  {
   "id": "duatlon-de-sa-pobla-2016",
@@ -1698,7 +1722,8 @@
    "author": "Américo Toledano",
    "license": "CC BY-SA 4.0",
    "url": "https://commons.wikimedia.org/wiki/File:Puerto_de_Ciutadella_de_Menorca_-_002.jpg"
-  }
+  },
+  "temperature": 18.9
  },
  {
   "id": "triatlon-olimpico-de-palma-2016",
@@ -1723,7 +1748,8 @@
    "author": "AlbertoDV",
    "license": "CC0",
    "url": "https://commons.wikimedia.org/wiki/File:Foto_de_la_Catedral_de_Palma_de_Mallorca.jpg"
-  }
+  },
+  "temperature": 22.2
  },
  {
   "id": "triatlon-can-picafort-2016",
@@ -1748,7 +1774,8 @@
    "author": "Marc Ryckaert",
    "license": "CC BY 3.0",
    "url": "https://commons.wikimedia.org/wiki/File:Can_Picafort_Platja_de_Son_Baulo_R01.jpg"
-  }
+  },
+  "temperature": 28.9
  },
  {
   "id": "rovaniemi-300-2016",
@@ -1773,7 +1800,8 @@
    "license": "CC BY 3.0",
    "url": "https://commons.wikimedia.org/wiki/File:Frozen_river_Rovaniemi_-_panoramio.jpg"
   },
-  "track": true
+  "track": true,
+  "temperature": -3.9
  },
  {
   "id": "maraton-de-malaga-2015",
@@ -1831,7 +1859,8 @@
     "caption": "En el camino",
     "portrait": true
    }
-  ]
+  ],
+  "temperature": 7.8
  },
  {
   "id": "comrades-marathon-2015",
@@ -1912,7 +1941,8 @@
   "status": "ok",
   "elevation": 373,
   "image": "./assets/images/races/100-millas-de-berlin-2014.webp",
-  "imagePosition": 0
+  "imagePosition": 0,
+  "temperature": 12.8
  },
  {
   "id": "maraton-de-montana-galarleiz-2014",
@@ -1938,7 +1968,8 @@
    "license": "CC BY 3.0",
    "url": "https://commons.wikimedia.org/wiki/File:Ermita_de_San_Roque_y_San_Sebasti%C3%A1n_en_el_Kolitza_-_panoramio.jpg"
   },
-  "track": true
+  "track": true,
+  "temperature": 20
  },
  {
   "id": "cami-de-cavalls-2014",
@@ -1963,7 +1994,8 @@
     "caption": "La costa de Menorca"
    }
   ],
-  "track": true
+  "track": true,
+  "temperature": 16.1
  },
  {
   "id": "maraton-de-zurich-2014",
@@ -2055,7 +2087,8 @@
     "caption": "Sobre el río helado",
     "portrait": true
    }
-  ]
+  ],
+  "temperature": -1.1
  },
  {
   "id": "maraton-de-valencia-2013",

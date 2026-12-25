@@ -3,16 +3,11 @@ import TrainingPlan from '../components/TrainingPlan';
 import { DREAM_RACES } from '../data/dreamRaces';
 import schedule from '../data/schedule.json';
 import { useLanguage } from '../translations/LanguageContext.jsx';
+import { NEXT_GOAL, daysTo } from '../utils/nextGoal';
 import { formatDate, localEvent } from '../utils/races';
 
 const YEARS = [...new Set(schedule.races.map((race) => race.start.slice(0, 4)))];
 const SEASONS = YEARS.length > 1 ? `${YEARS[0]}–${YEARS.at(-1)}` : YEARS[0];
-
-const daysTo = (iso) => {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  return Math.round((new Date(`${iso}T00:00:00`) - today) / 864e5);
-};
 
 function NextChallenges() {
   const [params, setParams] = useSearchParams();
@@ -78,8 +73,13 @@ function NextChallenges() {
                 {dates(race)}{race.tentative && (es ? ' (puede cambiar)' : ' (subject to change)')}<br />{race.place}
               </p>
               <p className="text-4xl font-extrabold text-ink my-5">{race.distance}</p>
-              <p className="mb-6">{race[es ? 'es' : 'en']}</p>
-              <a href={race.website} target="_blank" rel="noopener noreferrer" className={`mt-auto font-medium underline underline-offset-4 ${race.goal ? 'text-white' : 'text-accent-soft'}`}>
+              <p className="mb-6 flex-grow">{race[es ? 'es' : 'en']}</p>
+              {race.start === NEXT_GOAL?.start && (
+                <Link to="/next-goal" className="mb-3 self-start px-5 py-2.5 rounded-lg bg-white text-accent-strong font-semibold hover:bg-orange-50">
+                  {es ? 'Cómo va la preparación' : 'How training is going'}
+                </Link>
+              )}
+              <a href={race.website} target="_blank" rel="noopener noreferrer" className={`font-medium underline underline-offset-4 ${race.goal ? 'text-white' : 'text-accent-soft'}`}>
                 {es ? 'Web de la carrera' : 'Race website'}
               </a>
             </article>
