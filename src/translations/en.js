@@ -9,7 +9,8 @@ export default {
     races: 'Races',
     statistics: 'Statistics',
     supporterZone: 'Supporter Zone',
-    socialMedia: 'Social Media'
+    media: 'Press & Social',
+    mountToCoast: 'Mount to Coast'
   },
   
   // Categories
@@ -19,6 +20,8 @@ export default {
     stagedUltramarathons: 'Staged Ultramarathons',
     triathlons: 'Triathlons',
     backpack: 'Atacama backpack',
+    press: 'Press and radio',
+    socialMedia: 'Social media',
     quests: 'Majors and deserts',
     records: 'Records and trivia',
     raceMap: 'World Map',

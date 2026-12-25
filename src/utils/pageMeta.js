@@ -28,6 +28,8 @@ const PAGES = {
   '/next-goal': { es: ['Camino a mi próximo gran reto', 'Cuenta atrás, kilómetros de cada semana y tiradas largas, al día.'], en: ['The road to my next big challenge', 'Countdown, weekly mileage and long runs, updated daily.'] },
   '/live': { es: ['Sígueme en directo', 'Por dónde voy y a qué hora debería pasar por cada punto el día de la carrera.'], en: ['Follow me live', 'Where I am and when I should reach each point on race day.'] },
   '/supporter-zone': { es: ['Zona de Soporte', 'Los mensajes de ánimo que me han ayudado a llegar a la meta.'], en: ['Supporter Zone', 'The messages of encouragement that helped me reach the finish line.'] },
+  '/press': { es: ['Prensa y radio', 'Entrevistas, reportajes y artículos sobre mis carreras.'], en: ['Press and radio', 'Interviews, features and articles about my races.'] },
+  '/mount-to-coast': { es: ['Embajador de Mount to Coast', 'Un 10 % de descuento en sus zapatillas con mi código ALVARO10.'], en: ['Mount to Coast ambassador', '10% off their running shoes with my code ALVARO10.'] },
   '/social-media': { es: ['Redes sociales', 'Mis últimas publicaciones y dónde seguirme.'], en: ['Social media', 'My latest posts and where to follow me.'] },
 };
 

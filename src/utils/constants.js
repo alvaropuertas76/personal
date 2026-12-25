@@ -31,7 +31,15 @@ export const NAV_LINKS = [
       { name: "My Projects", path: "/projects", key: "projects" }
     ]
   },
-  { name: "Social Media", path: "/social-media", key: "socialMedia" },
+  {
+    name: "Press and Social",
+    key: "media",
+    children: [
+      { name: "Press and radio", path: "/press", key: "press" },
+      { name: "Social Media", path: "/social-media", key: "socialMedia" }
+    ]
+  },
+  { name: "Mount to Coast", path: "/mount-to-coast", key: "mountToCoast" },
   { name: "Supporter Zone", path: "/supporter-zone", key: "supporterZone" }
 ];
 

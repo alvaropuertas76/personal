@@ -40,7 +40,7 @@ function Navigation() {
               alt="Álvaro Puertas Puñal" 
               className="w-10 h-10 rounded-full object-cover border-2 border-accent"
             />
-            <span className="ml-2 text-lg font-semibold text-ink whitespace-nowrap hidden sm:block">Álvaro Puertas Puñal</span>
+            <span className="ml-2 text-lg font-semibold text-ink whitespace-nowrap hidden sm:block xl:hidden 2xl:block">Álvaro Puertas Puñal</span>
           </Link>
         </div>        {/* Desktop Navigation */}
         <div className="hidden xl:flex items-center pl-6 space-x-3 2xl:space-x-4 text-[15px] 2xl:text-base whitespace-nowrap">

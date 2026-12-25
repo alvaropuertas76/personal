@@ -9,7 +9,8 @@ export default {
     races: 'Carreras',
     statistics: 'Estadísticas',
     supporterZone: 'Zona de Soporte',
-    socialMedia: 'Redes Sociales'
+    media: 'Prensa y Redes',
+    mountToCoast: 'Mount to Coast'
   },
   
   // Redes Sociales
@@ -20,6 +21,8 @@ export default {
     stagedUltramarathons: 'Ultramaratones por Etapas',
     triathlons: 'Triatlones',
     backpack: 'Mochila de Atacama',
+    press: 'Prensa y radio',
+    socialMedia: 'Redes sociales',
     quests: 'Majors y desiertos',
     records: 'Récords y curiosidades',
     raceMap: 'Mapa del mundo',
