@@ -6,7 +6,11 @@
     "category": "training",
     "description": "30km trail training run with elevation",
     "link": null,
-    "garmin_link": "https://connect.garmin.com/modern/activity/345678912"
+    "garmin_link": "https://connect.garmin.com/modern/activity/345678912",
+    "es": {
+      "title": "Tirada larga",
+      "description": "30 km por montaña con desnivel"
+    }
   },
   {
     "id": 301,
@@ -14,7 +18,11 @@
     "date": "2023-11-15",
     "category": "training",
     "description": "Intensive 3-week training block for upcoming races",
-    "link": null
+    "link": null,
+    "es": {
+      "title": "Bloque de entrenamiento",
+      "description": "Tres semanas intensivas para preparar las próximas carreras"
+    }
   },
   {
     "id": 302,
@@ -22,7 +30,11 @@
     "date": "2025-05-31",
     "category": "training",
     "description": "20' warmup, 8x2' intervals at 5k pace, rec 1', 10' cooldown",
-    "link": null
+    "link": null,
+    "es": {
+      "title": "Carrera",
+      "description": "20' de calentamiento, 8 x 2' a ritmo de 5 km con 1' de recuperación y 10' de enfriamiento"
+    }
   },
   {
     "id": 303,
@@ -30,7 +42,11 @@
     "date": "2025-06-01",
     "category": "training",
     "description": "20' warmup, 5 km at threshold pace, rest 3' + 1 km at full effort, 10' cooldown",
-    "link": null
+    "link": null,
+    "es": {
+      "title": "Carrera",
+      "description": "20' de calentamiento, 5 km a ritmo umbral, 3' de descanso, 1 km a tope y 10' de enfriamiento"
+    }
   },
   {
     "id": 304,
@@ -39,10 +55,10 @@
     "category": "training",
     "description": "1h easy run, zone 2",
     "link": null,
-    "garmin_link": "https://www.strava.com/activities/14669105215"
+    "garmin_link": "https://www.strava.com/activities/14669105215",
+    "es": {
+      "title": "Carrera",
+      "description": "1 h de rodaje suave en zona 2"
+    }
   }
 ]
-
-
-
-
