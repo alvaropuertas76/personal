@@ -110,16 +110,6 @@ export default {
   },
   
   // Social Media
-  socialMedia: {
-    title: 'Social Media',
-    loading: 'Loading posts...',
-    error: 'Could not load posts',
-    instagram: {
-      title: 'Instagram',
-      noPhotos: 'No photos available',
-      viewOnInstagram: 'View on Instagram'
-    }
-  },
     // Common
   common: {
     languageSelector: 'Select language',

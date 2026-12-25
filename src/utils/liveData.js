@@ -4,6 +4,9 @@ import { useEffect, useState } from 'react';
 // La web los lee al abrirse, así que no hace falta volver a publicarla.
 const LIVE_URL = 'https://raw.githubusercontent.com/alvaropuertas76/personal/datos/';
 
+/** Dirección de un fichero de la rama de datos, por ejemplo una imagen. */
+export const liveUrl = (file) => LIVE_URL + file;
+
 /** Devuelve `initial` y lo sustituye por la versión más reciente si se puede leer. */
 export function useLiveData(file, initial = null) {
   const [state, setState] = useState({ data: initial, loading: true });

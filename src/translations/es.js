@@ -13,17 +13,6 @@ export default {
   },
   
   // Redes Sociales
-  socialMedia: {
-    title: 'Redes Sociales',
-    loading: 'Cargando publicaciones...',
-    error: 'No se pudieron cargar las publicaciones',
-    instagram: {
-      title: 'Instagram',
-      noPhotos: 'No hay fotos disponibles',
-      viewOnInstagram: 'Ver en Instagram'
-    }
-  },
-
   // Categorías
   categories: {
     marathons: 'Maratones',
