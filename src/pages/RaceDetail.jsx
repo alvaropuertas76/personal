@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import Lightbox from '../components/Lightbox';
 import MapSection from '../components/MapSection';
 import RaceCover from '../components/RaceCover';
+import RaceRoute from '../components/RaceRoute';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { gearOf, gearText, useGear } from '../utils/gear';
 import { RACES, TYPE_LABELS, formatDate, formatNumber, isFinished, localRace, pace } from '../utils/races';
@@ -192,10 +193,14 @@ function RaceDetail() {
           </section>
         )}
 
-        <section>
-          <h2 className="text-2xl font-bold mb-4">{es ? 'Dónde fue' : 'Where it was'}</h2>
-          <MapSection key={race.id} coordinates={race.coordinates} title={race.title} />
-        </section>
+        {race.track ? (
+          <RaceRoute key={race.id} race={race} />
+        ) : (
+          <section>
+            <h2 className="text-2xl font-bold mb-4">{es ? 'Dónde fue' : 'Where it was'}</h2>
+            <MapSection key={race.id} coordinates={race.coordinates} title={race.title} />
+          </section>
+        )}
 
         <nav className="flex flex-wrap justify-between gap-4 border-t border-line pt-6">
           {older ? <Link to={`/race/${older.id}`} className="text-accent-soft hover:text-ink">← {older.title} {older.date.slice(0, 4)}</Link> : <span />}

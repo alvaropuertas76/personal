@@ -9,9 +9,14 @@ const ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 const ACCENT = '#f2571d';
 
-function MapSection({ coordinates, title, route }) {
+/**
+ * `lines`: recorridos que se dibujan, cada uno una lista de [lat, lng].
+ * `cursor`: punto [lat, lng] que se resalta sobre el recorrido.
+ */
+function MapSection({ coordinates, title, lines, cursor }) {
   const es = useLanguage().language === 'es';
   const container = useRef(null);
+  const cursorMarker = useRef(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -26,18 +31,20 @@ function MapSection({ coordinates, title, route }) {
         map = L.map(container.current, { scrollWheelZoom: false }).setView(coordinates, 10);
         L.tileLayer(TILES, { maxZoom: 19, attribution: ATTRIBUTION }).addTo(map);
 
-        if (route?.length > 1) {
-          const line = L.polyline(route, { color: ACCENT, weight: 4 }).addTo(map);
-          map.fitBounds(line.getBounds(), { padding: [24, 24] });
+        const dot = (point, options) =>
+          L.circleMarker(point, { color: '#ffffff', weight: 3, fillColor: ACCENT, fillOpacity: 1, radius: 7, ...options }).addTo(map);
+
+        if (lines?.length) {
+          map.fitBounds(L.featureGroup(lines.map((line) => L.polyline(line, { color: ACCENT, weight: 4 }).addTo(map))).getBounds(), {
+            padding: [24, 24],
+          });
+          dot(lines.at(-1).at(-1), { fillColor: '#0b0e14' });
+          dot(lines[0][0]);
+          cursorMarker.current = dot(lines[0][0], { fillColor: '#ffffff', radius: 6, opacity: 0, fillOpacity: 0 });
+          return;
         }
 
-        const marker = L.circleMarker(coordinates, {
-          radius: 9,
-          color: '#ffffff',
-          weight: 3,
-          fillColor: ACCENT,
-          fillOpacity: 1,
-        }).addTo(map);
+        const marker = dot(coordinates, { radius: 9 });
         if (title) {
           const label = document.createElement('span');
           label.textContent = title;
@@ -51,9 +58,17 @@ function MapSection({ coordinates, title, route }) {
 
     return () => {
       cancelled = true;
+      cursorMarker.current = null;
       map?.remove();
     };
-  }, [coordinates, title, route]);
+  }, [coordinates, title, lines]);
+
+  useEffect(() => {
+    const marker = cursorMarker.current;
+    if (!marker) return;
+    if (cursor) marker.setLatLng(cursor);
+    marker.setStyle({ opacity: cursor ? 1 : 0, fillOpacity: cursor ? 1 : 0 });
+  }, [cursor]);
 
   const externalMap = `https://www.openstreetmap.org/?mlat=${coordinates.lat}&mlon=${coordinates.lng}#map=11/${coordinates.lat}/${coordinates.lng}`;
 
@@ -87,7 +102,8 @@ const point = PropTypes.shape({
 MapSection.propTypes = {
   coordinates: point.isRequired,
   title: PropTypes.string,
-  route: PropTypes.arrayOf(point),
+  lines: PropTypes.arrayOf(PropTypes.array),
+  cursor: PropTypes.arrayOf(PropTypes.number),
 };
 
 export default MapSection;

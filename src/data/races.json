@@ -26,7 +26,8 @@
     "caption": "Antes de la salida",
     "portrait": true
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "challenge-roth-2026",
@@ -65,7 +66,8 @@
    "author": "GS",
    "license": "CC BY-SA 3.0",
    "url": "https://commons.wikimedia.org/wiki/File:Roth_2005_0933.JPG"
-  }
+  },
+  "track": true
  },
  {
   "id": "maraton-de-londres-2026",
@@ -86,7 +88,8 @@
   "number": 29,
   "elevation": 289,
   "image": "./assets/images/races/maraton-de-londres-2026.webp",
-  "imagePosition": 23
+  "imagePosition": 23,
+  "track": true
  },
  {
   "id": "polar-night-marathon-2026",
@@ -116,7 +119,8 @@
     "url": "./assets/images/races/polar-night-marathon-2026-2.webp",
     "caption": "En plena noche polar"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "la-desertica-2025",
@@ -143,7 +147,8 @@
     "caption": "En el camino",
     "portrait": true
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "atacama-crossing-2025",
@@ -187,7 +192,8 @@
    "author": "Diego Delso",
    "license": "CC BY-SA 4.0",
    "url": "https://commons.wikimedia.org/wiki/File:Duna_Mayor,_Valle_de_la_Luna,_San_Pedro_de_Atacama,_Chile,_2016-02-01,_DD_167.JPG"
-  }
+  },
+  "track": true
  },
  {
   "id": "javelina-jundred-100-miles-2024",
@@ -216,7 +222,8 @@
     "url": "./assets/images/races/javelina-jundred-100-miles-2024-2.webp",
     "caption": "Llegando a la zona de carrera"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "thames-path-100-2024",
@@ -265,7 +272,8 @@
    "author": "Joanbanjo",
    "license": "CC BY-SA 3.0",
    "url": "https://commons.wikimedia.org/wiki/File:Les_sitges_de_Burjassot,_Pa%C3%ADs_Valenci%C3%A0.JPG"
-  }
+  },
+  "track": true
  },
  {
   "id": "maraton-de-murcia-2024",
@@ -291,7 +299,8 @@
    "author": "Francisco Jesús Moñino Gómez",
    "license": "CC BY-SA 4.0",
    "url": "https://commons.wikimedia.org/wiki/File:Catedral_de_Murcia._Plaza.jpg"
-  }
+  },
+  "track": true
  },
  {
   "id": "maraton-de-budapest-2023",
@@ -317,7 +326,8 @@
    "author": "Dguendel",
    "license": "CC BY 3.0",
    "url": "https://commons.wikimedia.org/wiki/File:Budapest,_view_from_the_Gell%C3%A9rt_Hill_to_the_Chain_Bridge_and_to_the_Hungarian_Parliament.jpg"
-  }
+  },
+  "track": true
  },
  {
   "id": "challenge-salou-2023",
@@ -342,7 +352,8 @@
    "author": "Andy C",
    "license": "CC BY 3.0",
    "url": "https://commons.wikimedia.org/wiki/File:Salou_Beach.JPG"
-  }
+  },
+  "track": true
  },
  {
   "id": "ironman-70-3-marbella-2023",
@@ -367,7 +378,8 @@
    "author": "Harvey Barrison",
    "license": "CC BY-SA 2.0",
    "url": "https://commons.wikimedia.org/wiki/File:Marbella_2015_10_20_1843_(24740866695).jpg"
-  }
+  },
+  "track": true
  },
  {
   "id": "badwater-cape-fear-2023",
@@ -399,7 +411,8 @@
     "caption": "Bald Head Island",
     "portrait": true
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "global-limits-camboya-2022",
@@ -474,7 +487,8 @@
     "url": "./assets/images/races/global-limits-camboya-2022-1.webp",
     "caption": "Entre la vegetación"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "maraton-de-nueva-york-2022",
@@ -507,7 +521,8 @@
     "url": "./assets/images/races/maraton-de-nueva-york-2022-2.webp",
     "caption": "Con la bandera"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "challenge-peguera-2022",
@@ -685,7 +700,8 @@
     "url": "./assets/images/races/mds-2022-3.webp",
     "caption": "Con la medalla"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "nyc-virtual-marathon-2021",
@@ -763,7 +779,8 @@
    "author": "Hugon Christophe",
    "license": "CC BY-SA 3.0",
    "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint-Martin_de_Villenave-d'Ornon_vue_rue.JPG"
-  }
+  },
+  "track": true
  },
  {
   "id": "comrades-virtual-race-2021",
@@ -838,7 +855,8 @@
    "author": "Ben Coombs",
    "license": "CC BY-SA 2.0",
    "url": "https://commons.wikimedia.org/wiki/File:The_fishing_port_of_Es_Calo,_Formentera_(160740590).jpg"
-  }
+  },
+  "track": true
  },
  {
   "id": "maraton-llucmajor-palma-2020",
@@ -922,7 +940,8 @@
     "url": "./assets/images/races/rock-n-roll-las-vegas-2019-2.webp",
     "caption": "Las medallas"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "polar-circle-marathon-2019",
@@ -949,7 +968,8 @@
     "url": "./assets/images/races/polar-circle-marathon-2019-1.webp",
     "caption": "Las tres medallas"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "triatlon-olimpico-de-palma-2019",
@@ -1098,7 +1118,8 @@
     "portrait": true,
     "credit": "Laura Romero / Costa Brava Stage Run"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "rovaniemi-300-2019",
@@ -1127,7 +1148,8 @@
     "url": "./assets/images/races/rovaniemi-300-2019-2.webp",
     "caption": "La ruta"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "maraton-de-atenas-2018",
@@ -1160,7 +1182,8 @@
     "caption": "Antes de la salida",
     "portrait": true
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "fire-ice-ultra-2018",
@@ -1234,7 +1257,8 @@
     "caption": "Con la medalla",
     "portrait": true
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "ironman-frankfurt-2018",
@@ -1281,7 +1305,8 @@
     "caption": "Preparando la bici",
     "portrait": true
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "comrades-marathon-2018",
@@ -1367,7 +1392,8 @@
     "url": "./assets/images/races/maraton-de-paris-2018-2.webp",
     "caption": "Los Campos Elíseos"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "powerman-mallorca-2018",
@@ -1486,7 +1512,8 @@
     "url": "./assets/images/races/101-km-de-ronda-2017-2.webp",
     "caption": "La meta, de noche"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "maraton-de-roma-2017",
@@ -1517,7 +1544,8 @@
     "url": "./assets/images/races/maraton-de-roma-2017-2.webp",
     "caption": "Bajo la lluvia, junto al Vaticano"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "rovaniemi-66-2017",
@@ -1550,7 +1578,8 @@
     "caption": "Primero a pie",
     "portrait": true
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "maraton-de-miami-2017",
@@ -1584,7 +1613,8 @@
     "caption": "La zona de meta",
     "portrait": true
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "duatlon-de-sa-pobla-2016",
@@ -1642,7 +1672,8 @@
     "url": "./assets/images/races/maraton-de-dublin-2016-2.webp",
     "caption": "La meta"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "half-menorca-2016",
@@ -1741,7 +1772,8 @@
    "author": "Ocean Star",
    "license": "CC BY 3.0",
    "url": "https://commons.wikimedia.org/wiki/File:Frozen_river_Rovaniemi_-_panoramio.jpg"
-  }
+  },
+  "track": true
  },
  {
   "id": "maraton-de-malaga-2015",
@@ -1772,7 +1804,8 @@
     "url": "./assets/images/races/maraton-de-malaga-2015-2.webp",
     "caption": "Por el centro de Málaga"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "canal-de-castilla-ultra-race-2015",
@@ -1827,7 +1860,8 @@
     "url": "./assets/images/races/comrades-marathon-2015-2.webp",
     "caption": "En carrera"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "maraton-de-magaluf-2015",
@@ -1858,7 +1892,8 @@
     "url": "./assets/images/races/maraton-de-magaluf-2015-2.webp",
     "caption": "En la pista de atletismo"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "100-millas-de-berlin-2014",
@@ -1902,7 +1937,8 @@
    "author": "Fernando Vázquez",
    "license": "CC BY 3.0",
    "url": "https://commons.wikimedia.org/wiki/File:Ermita_de_San_Roque_y_San_Sebasti%C3%A1n_en_el_Kolitza_-_panoramio.jpg"
-  }
+  },
+  "track": true
  },
  {
   "id": "cami-de-cavalls-2014",
@@ -1926,7 +1962,8 @@
     "url": "./assets/images/races/cami-de-cavalls-2014-1.webp",
     "caption": "La costa de Menorca"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "maraton-de-zurich-2014",
@@ -1959,7 +1996,8 @@
     "caption": "Una pausa para la foto",
     "portrait": true
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "maraton-de-barcelona-2014",
@@ -1986,7 +2024,8 @@
     "url": "./assets/images/races/maraton-de-barcelona-2014-1.webp",
     "caption": "La plaza de España, el día antes"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "rovaniemi-150-arctic-winter-race-2014",
@@ -2044,7 +2083,8 @@
     "caption": "Llegando a meta sobre el agua",
     "portrait": true
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "maraton-de-palma-de-mallorca-2013",
@@ -2076,7 +2116,8 @@
     "caption": "Junto al mar",
     "portrait": true
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "madrid-segovia-2013",
@@ -2103,7 +2144,8 @@
     "caption": "En carrera",
     "portrait": true
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "cami-de-cavalls-2013",
@@ -2127,7 +2169,8 @@
    "author": "Wasquewhat",
    "license": "CC BY-SA 4.0",
    "url": "https://commons.wikimedia.org/wiki/File:2016-09-Menorca_Cami_de_Cavalls.jpg"
-  }
+  },
+  "track": true
  },
  {
   "id": "ultra-trail-serra-de-tramuntana-2013",
@@ -2154,7 +2197,8 @@
     "caption": "De noche, con el frontal",
     "portrait": true
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "eco-trail-de-paris-2013",
@@ -2179,7 +2223,8 @@
     "url": "./assets/images/races/eco-trail-de-paris-2013-1.webp",
     "caption": "En el bosque, con nieve"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "maraton-de-sevilla-2013",
@@ -2205,7 +2250,8 @@
    "author": "Frobles",
    "license": "CC BY-SA 4.0",
    "url": "https://commons.wikimedia.org/wiki/File:Salidaselmaratonciudaddesevilla2009.JPG"
-  }
+  },
+  "track": true
  },
  {
   "id": "6-horas-de-valencia-2013",
@@ -2230,7 +2276,8 @@
    "author": "Esniom",
    "license": "CC BY-SA 4.0",
    "url": "https://commons.wikimedia.org/wiki/File:L'%C3%80gora_and_Assut_de_l'Or_bridge_from_the_Turia_gardens,_Valencia.jpg"
-  }
+  },
+  "track": true
  },
  {
   "id": "maraton-de-amsterdam-2012",
@@ -2263,7 +2310,8 @@
     "url": "./assets/images/races/maraton-de-amsterdam-2012-2.webp",
     "caption": "La meta"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "marathon-du-medoc-2012",
@@ -2284,7 +2332,8 @@
   "number": 9,
   "elevation": 228,
   "image": "./assets/images/races/marathon-du-medoc-2012.webp",
-  "imagePosition": 0
+  "imagePosition": 0,
+  "track": true
  },
  {
   "id": "subida-al-pico-veleta-2012",
@@ -2314,7 +2363,8 @@
     "url": "./assets/images/races/subida-al-pico-veleta-2012-2.webp",
     "caption": "La carretera del Veleta"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "100-km-de-colmenar-viejo-2012",
@@ -2344,7 +2394,8 @@
     "caption": "En un avituallamiento",
     "portrait": true
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "maraton-de-aguilar-de-campoo-2012",
@@ -2377,7 +2428,8 @@
     "url": "./assets/images/races/maraton-de-aguilar-de-campoo-2012-2.webp",
     "caption": "En la salida"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "maraton-de-boston-2012",
@@ -2411,7 +2463,8 @@
     "caption": "Después de la meta",
     "portrait": true
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "baikal-ice-marathon-2012",
@@ -2440,7 +2493,8 @@
     "caption": "Sobre el lago helado",
     "portrait": true
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "6-horas-de-valencia-2012",
@@ -2465,7 +2519,8 @@
    "author": "Esniom",
    "license": "CC BY-SA 4.0",
    "url": "https://commons.wikimedia.org/wiki/File:L'%C3%80gora_and_Assut_de_l'Or_bridge_from_the_Turia_gardens,_Valencia.jpg"
-  }
+  },
+  "track": true
  },
  {
   "id": "maraton-de-chicago-2011",
@@ -2499,7 +2554,8 @@
     "caption": "Con la medalla",
     "portrait": true
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "los-10-000-del-soplao-2011",
@@ -2524,7 +2580,8 @@
    "author": "LBM1948",
    "license": "CC BY-SA 4.0",
    "url": "https://commons.wikimedia.org/wiki/File:Saja-Besaya,_oto%C3%B1o_2.jpg"
-  }
+  },
+  "track": true
  },
  {
   "id": "maraton-de-roterdam-2011",
@@ -2552,7 +2609,8 @@
     "url": "./assets/images/races/maraton-de-roterdam-2011-1.webp",
     "caption": "En carrera"
    }
-  ]
+  ],
+  "track": true
  },
  {
   "id": "maraton-de-berlin-2010",
