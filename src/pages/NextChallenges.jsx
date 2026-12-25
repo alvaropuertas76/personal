@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom';
+import AddToCalendar from '../components/AddToCalendar';
 import TrainingPlan from '../components/TrainingPlan';
 import { DREAM_RACES } from '../data/dreamRaces';
 import schedule from '../data/schedule.json';
@@ -59,6 +60,12 @@ function NextChallenges() {
 
       {tab === 'schedule' && (
         <div className="space-y-12 animate-fade-in">
+          <div className="-mb-4 flex flex-wrap items-start gap-x-10 gap-y-4">
+            <AddToCalendar />
+            <Link to="/majors-and-deserts" className="font-medium text-accent-soft underline underline-offset-4">
+              {es ? 'Los seis Majors y los cuatro desiertos' : 'The six Majors and the four deserts'}
+            </Link>
+          </div>
           {YEARS.map((year) => (
           <section key={year}>
           <h2 className="text-2xl font-bold mb-5">{year}</h2>
@@ -84,6 +91,7 @@ function NextChallenges() {
                   {es ? 'Cómo seguirme en directo' : 'How to follow me live'}
                 </Link>
               )}
+              <div className="mb-2"><AddToCalendar race={schedule.races.find((item) => item.start === race.start)} light={race.goal} /></div>
               <a href={race.website} target="_blank" rel="noopener noreferrer" className={`font-medium underline underline-offset-4 ${race.goal ? 'text-white' : 'text-accent-soft'}`}>
                 {es ? 'Web de la carrera' : 'Race website'}
               </a>

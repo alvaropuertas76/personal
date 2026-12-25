@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import AddToCalendar from '../components/AddToCalendar';
 import ExpectedSplits from '../components/ExpectedSplits';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { currentTime, liveRaces } from '../utils/live';
@@ -74,6 +75,8 @@ function Live() {
                 <>{es ? 'Mi dorsal: ' : 'My bib number: '}<strong className="text-3xl text-ink align-middle">{extra.dorsal}</strong></>
               ) : es ? 'Mi dorsal saldrá aquí en cuanto lo tenga.' : 'My bib number will appear here as soon as I have it.'}
             </p>
+
+            {race.phase === 'before' && <div className="mt-4"><AddToCalendar race={item} /></div>}
 
             {race.live.splits && (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6 items-start">

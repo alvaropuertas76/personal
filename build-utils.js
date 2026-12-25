@@ -14,13 +14,13 @@ writeFileSync(join(dist, '.nojekyll'), '');
 // Una página HTML por ruta, con su título y su foto: WhatsApp y las redes no
 // ejecutan JavaScript, así que solo ven lo que venga escrito en el HTML.
 const bundle = await build({
-  entryPoints: ['src/utils/pageMeta.js'],
+  entryPoints: ['src/utils/buildData.js'],
   bundle: true,
   format: 'esm',
   platform: 'node',
   write: false,
 });
-const { SHARED_PATHS, pageMeta, pageTitle } = await import(
+const { calendarFiles, SHARED_PATHS, pageMeta, pageTitle } = await import(
   `data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].contents).toString('base64')}`
 );
 
@@ -55,5 +55,8 @@ for (const path of SHARED_PATHS) {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
 }
+
+mkdirSync(join(dist, 'calendario'), { recursive: true });
+for (const [name, content] of calendarFiles()) writeFileSync(join(dist, 'calendario', name), content);
 
 console.log(`✅ ${SHARED_PATHS.length} páginas preparadas para compartir`);

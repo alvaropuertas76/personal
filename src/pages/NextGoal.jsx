@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Comparison from '../components/Comparison';
 import WeeklyKm from '../components/WeeklyKm';
 import { metresOf, sportOf } from '../../scripts/datos-lib.js';
 import { useLanguage } from '../translations/LanguageContext.jsx';
@@ -141,6 +142,16 @@ function NextGoal() {
                 </Link>
               </p>
             </section>
+
+            {previous && (
+              <section>
+                <h2 className="text-2xl font-bold mb-1">
+                  {es ? `Esta preparación y la de ${previous.date.slice(0, 4)}` : `This build-up and the one for ${previous.date.slice(0, 4)}`}
+                </h2>
+                <p className="text-muted mb-5">{es ? 'Kilómetros corriendo acumulados en las 24 semanas anteriores a la de la carrera.' : 'Total running distance over the 24 weeks before race week.'}</p>
+                <Comparison rows={activities.rows} goal={NEXT_GOAL} previous={previous} updated={new Date(activities.at).toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' })} />
+              </section>
+            )}
 
             <section>
               <h2 className="text-2xl font-bold mb-1">{es ? 'Tiradas largas' : 'Long runs'}</h2>

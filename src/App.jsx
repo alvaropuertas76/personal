@@ -26,6 +26,7 @@ import Triathlons from './pages/categories/Triathlons';
 import Statistics from './pages/categories/Statistics';
 import RaceMap from './pages/RaceMap';
 import Gear from './pages/Gear';
+import Quests from './pages/Quests';
 import Records from './pages/Records';
 
 function App() {  
@@ -41,6 +42,7 @@ function App() {
             <Route path="staged-ultramarathons" element={<StagedUltramarathons />} />
             <Route path="triathlons" element={<Triathlons />} />
             <Route path="gear" element={<Gear />} />
+            <Route path="majors-and-deserts" element={<Quests />} />
             <Route path="records" element={<Records />} />
             <Route path="projects" element={<Projects />} />
             <Route path="race-map" element={<RaceMap />} />

@@ -18,6 +18,7 @@ export default {
     ultramarathons: 'Ultramarathons',
     stagedUltramarathons: 'Staged Ultramarathons',
     triathlons: 'Triathlons',
+    quests: 'Majors and deserts',
     records: 'Records and trivia',
     raceMap: 'World Map',
     gear: 'Gear',
