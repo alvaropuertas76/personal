@@ -77,7 +77,7 @@ Connect sobre un artículo salen en la web. `src/data/material.json` es una copi
 ## Mapa del mundo
 
 `/race-map` pinta en rojo los países de `src/data/races.json` y sitúa cada carrera con sus coordenadas: al
-añadir una carrera, el mapa se actualiza solo. Los países visitados sin competir se añaden en
+añadir una carrera, el mapa se actualiza solo. Los países visitados sin competir salen en naranja y se añaden en
 `src/data/visitedCountries.json`. El dibujo (`public/data/mapa-mundi.json`) sale de Natural Earth, de dominio público.
 
 ## Colores

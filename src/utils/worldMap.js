@@ -11,7 +11,16 @@ export const RACE_COUNTRIES = (() => {
   return Object.entries(count).map(([code, total]) => ({ code, total })).sort((a, b) => b.total - a.total);
 })();
 
-export const VISITED = new Set([...RACE_COUNTRIES.map(({ code }) => code), ...visited.extra]);
+export const RACED = new Set(RACE_COUNTRIES.map(({ code }) => code));
+
+// Visitados sin competir
+export const VISITED = new Set(visited.extra.filter((code) => !RACED.has(code)));
+
+export const MAP_COLORS = {
+  raced: { fill: '#d3221c', stroke: '#ff8a80' },
+  visited: { fill: '#f28c28', stroke: '#ffc58a' },
+  pending: { fill: '#030406', stroke: '#465067' },
+};
 
 export const countryName = (code, language) => new Intl.DisplayNames([language], { type: 'region' }).of(code);
 

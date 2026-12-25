@@ -1,4 +1,14 @@
 {
-  "ayuda": "Los países de races.json salen en rojo solos. Añade aquí los demás que hayas visitado, con su código de dos letras: por ejemplo \"PT\", \"JP\".",
-  "extra": []
+  "ayuda": "Países visitados sin competir: salen en naranja. Los de races.json salen en rojo solos, y si algún día compites en uno de estos pasará a rojo. Usa el código de dos letras.",
+  "extra": [
+    "MX",
+    "CU",
+    "DO",
+    "SE",
+    "DK",
+    "RO",
+    "PT",
+    "EG",
+    "MV"
+  ]
 }

@@ -1,26 +1,29 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import RaceTypeIcon from './RaceTypeIcon';
-import { MAP_SIZE, VISITED, countryName, groupPlaces } from '../utils/worldMap';
+import { MAP_COLORS, MAP_SIZE, RACED, VISITED, countryName, groupPlaces } from '../utils/worldMap';
 
 const MAX_ZOOM = 60;
 const HOME = { k: 1, x: 0, y: 0 };
 
 const Countries = memo(function Countries({ countries, language, onSelect }) {
   return countries.map((country) => {
-    const been = VISITED.has(country.code);
+    const raced = RACED.has(country.code);
+    let colors = MAP_COLORS.pending;
+    if (raced) colors = MAP_COLORS.raced;
+    else if (VISITED.has(country.code)) colors = MAP_COLORS.visited;
     const name = country.code ? countryName(country.code, language) : country.name;
     return (
       <path
         key={country.code ?? country.name}
         d={country.d}
         data-code={country.code}
-        fill={been ? '#d3221c' : '#030406'}
-        stroke={been ? '#ff8a80' : '#465067'}
+        fill={colors.fill}
+        stroke={colors.stroke}
         strokeWidth="0.6"
         vectorEffect="non-scaling-stroke"
-        className={been ? 'cursor-pointer hover:brightness-125' : undefined}
-        onClick={been ? () => onSelect(country.code) : undefined}
+        className={raced ? 'cursor-pointer hover:brightness-125' : undefined}
+        onClick={raced ? () => onSelect(country.code) : undefined}
       >
         <title>{name}</title>
       </path>

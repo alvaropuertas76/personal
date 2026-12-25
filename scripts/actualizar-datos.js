@@ -109,7 +109,9 @@ for (const entry of options.hoja) {
     const match = String(cells[0] ?? '').trim().toLowerCase().match(/^(\d{1,2})-([a-zé]{3})/);
     if (!match || !MONTHS.includes(match[2])) continue;
     const date = `${sheetYear}-${String(MONTHS.indexOf(match[2]) + 1).padStart(2, '0')}-${match[1].padStart(2, '0')}`;
-    plan.set(date, { text: String(cells[2] ?? '').replace(/\s+/g, ' ').trim(), km: number(cells[3]) });
+    const text = String(cells[2] ?? '').replace(/\s+/g, ' ').trim();
+    // Un día sin rellenar en la hoja no es un día de descanso
+    if (text || String(cells[3] ?? '').trim()) plan.set(date, { text, km: number(cells[3]) });
   }
 }
 
@@ -126,6 +128,7 @@ const round = (value) => Math.round(value * 100) / 100;
 const withoutPlace = (text) =>
   text.replace(/\s*-->.*$/, '').replace(/(\d\s*kgs?\))\s*.*$/i, '$1').replace(/\s+(en|por)\s+[A-ZÁÉÍÓÚÑ]{4,}.*$/, '').trim();
 
+const NO_PLAN = 'Sin plan anotado';
 const week = (start) => {
   // Los días que aún no tienen plan en la hoja no se muestran
   const days = Array.from({ length: 7 }, (_, i) => addDays(start, i)).filter((fecha) => plan.has(fecha) || fecha <= today);
@@ -136,8 +139,7 @@ const week = (start) => {
       .map(([deporte, sport]) => ({ deporte, km: km(done, sport) }))
       .filter((item) => item.km > 0);
     if (done.some((row) => sportOf(row[3]) === 'gym')) hecho.push({ deporte: 'Fuerza' });
-    const texto = planned?.text ?? '';
-    return { fecha, texto: withoutPlace(texto), plan: planned?.km ?? 0, hecho };
+    return { fecha, texto: planned ? withoutPlace(planned.text) : NO_PLAN, plan: planned?.km ?? 0, hecho };
   });
   return {
     inicio: start,
@@ -148,7 +150,7 @@ const week = (start) => {
 };
 
 const current = mondayOf(today);
-const hasPlan = (item) => item.dias.some((day) => day.texto || day.plan);
+const hasPlan = (item) => item.dias.some((day) => day.texto !== NO_PLAN);
 const semanas = [week(current), ...[7, 14].map((days) => week(addDays(current, days))).filter(hasPlan)];
 const historial = Array.from({ length: 8 }, (_, i) => week(addDays(current, (i - 7) * 7)))
   .filter(hasPlan)
