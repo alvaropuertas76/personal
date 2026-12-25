@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { CALENDAR_CATEGORIES } from '../utils/constants';
 import schedule from '../data/schedule.json';
 import { RACES, formatNumber, isFinished, localEvent, localRace } from '../utils/races';
@@ -29,7 +29,9 @@ const raceEvents = (language) => [
       date: race.start,
       category: 'race',
       location: race.place,
-      description: `${race.distance}. ${race[language] ?? race.en}`,
+      description: `${race[language].startsWith(race.distance) ? '' : `${race.distance}. `}${race[language]}${
+        race.tentative ? (language === 'es' ? ' La fecha puede cambiar.' : ' The date is subject to change.') : ''
+      }`,
       link: './next-challenges',
     };
   }),
@@ -39,10 +41,6 @@ const FIRST_RACE_YEAR = Math.min(...RACES.map((race) => Number(race.date.slice(0
 function Calendar() {
   // State for the selected year (default to current year)
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [otherEvents, setOtherEvents] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
   // Estados para el modal
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedDateEvents, setSelectedDateEvents] = useState([]);
@@ -55,52 +53,14 @@ function Calendar() {
   // Obtener las traducciones
   const { t, language } = useLanguage();
   
-  // Cargar eventos desde los archivos JSON
-  useEffect(() => {
-    const fetchEvents = async () => {
-      try {
-        setLoading(true);
-          // Cargar datos de los cuatro archivos
-        const fetchFileData = async (fileName) => {
-          try {
-            const response = await fetch(`/personal/data/${fileName}-events.json`);
-            if (!response.ok) {
-              throw new Error(`HTTP error! status: ${response.status} for ${fileName}`);
-            }
-            return await response.json();
-          } catch (error) {
-            console.error(`Error loading ${fileName} events:`, error);
-            throw error; // Re-throw to be caught by the main try-catch
-          }
-        };
-        
-        // Obtener datos de cada categoría en paralelo
-        const [trainingData, restData, travelData] = await Promise.all([
-          fetchFileData('training'),
-          fetchFileData('rest'),
-          fetchFileData('travel')
-        ]);
-          // Combinar todos los datos
-        const allData = [...trainingData, ...restData, ...travelData];
-        
-        setOtherEvents(allData);
-      } catch (error) {
-        console.error("Error cargando eventos:", error);
-        setError("No se pudieron cargar los eventos. Por favor, inténtalo de nuevo más tarde.");
-      } finally {
-        setLoading(false);
-      }
-    };
-    
-    fetchEvents();  }, []);
   // Eventos en el idioma elegido, con la fecha como objeto Date
   const events = useMemo(
     () =>
-      [...raceEvents(language), ...otherEvents.map((event) => ({ ...event, ...event[language] }))].map((event) => {
+      raceEvents(language).map((event) => {
         const [year, month, day] = event.date.split('-').map(Number);
         return { ...event, date: new Date(year, month - 1, day) };
       }),
-    [language, otherEvents],
+    [language],
   );
 
   // Generate array of months
@@ -121,13 +81,7 @@ function Calendar() {
     return day === 0 ? 6 : day - 1;
   };
   
-  // Filter events by year and category
-  const filteredEvents = events.filter(event => {
-    return (
-      event.date.getFullYear() === selectedYear &&
-      (selectedCategory === 'all' || event.category === selectedCategory)
-    );
-  });
+  const filteredEvents = events.filter((event) => event.date.getFullYear() === selectedYear);
   
   // Find events for a specific day
   const getEventsForDate = (date) => {
@@ -213,20 +167,7 @@ function Calendar() {
   };
     return (
     <div className="bg-page min-h-screen">      <div className="container mx-auto py-12 px-4">
-        <h1 className="text-3xl font-bold text-center mb-8">{t?.calendar?.title || "Calendario de Carreras y Entrenamientos"}</h1>
-          {loading ? (
-          <div className="text-center py-12">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-accent mb-4"></div>
-            <p>{t?.calendar?.loading || "Cargando eventos..."}</p>
-          </div>
-        ) : error ? (
-          <div className="text-center py-12">
-            <div className="bg-red-500/15 border border-red-400 text-red-300 px-4 py-3 rounded relative" role="alert">
-              <strong className="font-bold">Error: </strong>
-              <span className="block sm:inline">{t?.calendar?.error || error}</span>
-            </div>
-          </div>
-        ) : (
+        <h1 className="text-3xl font-bold text-center mb-8">{t?.calendar?.title || "Calendario de Carreras"}</h1>
           <>            {/* Filters */}
             <div className="flex flex-col md:flex-row justify-center items-center gap-4 mb-8">
           <div className="flex items-center">
@@ -242,40 +183,8 @@ function Calendar() {
               ))}
             </select>
           </div>
-          
-          <div className="flex items-center">            <label htmlFor="category-select" className="mr-2 font-medium">{t?.calendar?.category || "Categoría:"}</label>
-            <select 
-              id="category-select"
-              value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
-              className="border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent"
-            >
-              <option value="all">{t?.calendar?.allEvents || "Todos los eventos"}</option>
-              {Object.entries(CALENDAR_CATEGORIES).map(([key, category]) => (
-                <option key={key} value={key}>{t.calendar.categories[key] ?? category.name}</option>
-              ))}
-            </select>
-          </div>
-        </div>        {/* Category Legend */}
-        <div className="flex flex-wrap justify-center gap-4 mb-8">
-          <div className="flex items-center">
-            <span className="inline-block w-4 h-4 rounded-full bg-accent-strong mr-2"></span>
-            <span>{t?.calendar?.categories?.race || "Carrera"}</span>
-          </div>
-          <div className="flex items-center">
-            <span className="inline-block w-4 h-4 rounded-full bg-green-500 mr-2"></span>
-            <span>{t?.calendar?.categories?.training || "Entrenamiento"}</span>
-          </div>
-          <div className="flex items-center">
-            <span className="inline-block w-4 h-4 rounded-full bg-yellow-400 mr-2"></span>
-            <span>{t?.calendar?.categories?.rest || "Descanso"}</span>
-          </div>
-          <div className="flex items-center">
-            <span className="inline-block w-4 h-4 rounded-full bg-purple-500 mr-2"></span>
-            <span>{t?.calendar?.categories?.travel || "Viaje"}</span>
-          </div>
         </div>
-        
+
         {/* Calendar Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {months.map((month, monthIndex) => {            // Get number of days in this month
@@ -475,7 +384,6 @@ function Calendar() {
               </div>
             </div>          </div>        )}
           </>
-        )}
       </div>
     </div>
   );

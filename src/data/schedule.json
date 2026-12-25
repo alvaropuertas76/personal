@@ -1,5 +1,4 @@
 {
-  "season": 2027,
   "races": [
     {
       "title": "Maratón de Tokio",
@@ -32,6 +31,27 @@
       "website": "https://www.racingtheplanet.com/entry-details",
       "es": "Otros 250 km por etapas, esta vez por Mongolia, para cerrar la primera mitad del año.",
       "en": "Another 250 km in stages, this time across Mongolia, to close the first half of the year."
+    },
+    {
+      "title": "Namib Race",
+      "start": "2028-05-21",
+      "end": "2028-05-27",
+      "place": "Swakopmund, Namibia",
+      "distance": "250 km",
+      "website": "https://www.racingtheplanet.com/namibia",
+      "es": "250 km por etapas y en autosuficiencia por el desierto del Namib, hasta la costa del Atlántico. El tercero de los cuatro desiertos.",
+      "en": "250 km in stages, self-supported, across the Namib Desert to the Atlantic coast. The third of the four deserts."
+    },
+    {
+      "title": "The Last Desert",
+      "start": "2028-11-13",
+      "tentative": true,
+      "place": "Antártida (salida desde Ushuaia, Argentina)",
+      "distance": "250 km",
+      "website": "https://www.racingtheplanet.com/antarctica",
+      "es": "250 km por etapas en la Antártida. Con esta carrera quiero cerrar los cuatro desiertos: Atacama, Gobi, Namib y la Antártida.",
+      "en": "250 km in stages in Antarctica. With this race I want to complete the four deserts: Atacama, Gobi, Namib and Antarctica.",
+      "placeEn": "Antarctica (departing from Ushuaia, Argentina)"
     }
   ]
 }

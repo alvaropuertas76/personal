@@ -45,7 +45,7 @@ export default {
   },
     // Calendar
   calendar: {
-    title: 'Race & Training Calendar',
+    title: 'Race Calendar',
     loading: 'Loading events...',
     error: 'Could not load events. Please try again later.',
     year: 'Year:',

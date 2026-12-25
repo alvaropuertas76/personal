@@ -57,7 +57,7 @@ export default {
   },
     // Calendario
   calendar: {
-    title: 'Calendario de Carreras y Entrenamientos',
+    title: 'Calendario de Carreras',
     loading: 'Cargando eventos...',
     error: 'No se pudieron cargar los eventos. Por favor, inténtalo de nuevo más tarde.',
     year: 'Año:',

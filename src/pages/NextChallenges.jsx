@@ -11,6 +11,9 @@ const WISHLIST = [
   { title: 'Spartathlon', place: 'Atenas – Esparta, Grecia', placeEn: 'Athens – Sparta, Greece', distance: '246 km' },
 ];
 
+const YEARS = [...new Set(schedule.races.map((race) => race.start.slice(0, 4)))];
+const SEASONS = YEARS.length > 1 ? `${YEARS[0]}–${YEARS.at(-1)}` : YEARS[0];
+
 const daysTo = (iso) => {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -23,7 +26,7 @@ function NextChallenges() {
   const es = language === 'es';
 
   const tabs = [
-    ['schedule', es ? `Calendario ${schedule.season}` : `${schedule.season} race schedule`],
+    ['schedule', es ? `Calendario ${SEASONS}` : `${SEASONS} race schedule`],
     ['training', es ? 'Entrenamiento' : 'Training targets'],
     ['wishlist', es ? 'Carreras soñadas' : 'Race wishlist'],
   ];
@@ -65,15 +68,19 @@ function NextChallenges() {
       </div>
 
       {tab === 'schedule' && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-fade-in">
-          {schedule.races.map((race) => localEvent(race, language)).map((race) => (
+        <div className="space-y-12 animate-fade-in">
+          {YEARS.map((year) => (
+          <section key={year}>
+          <h2 className="text-2xl font-bold mb-5">{year}</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {schedule.races.filter((race) => race.start.startsWith(year)).map((race) => localEvent(race, language)).map((race) => (
             <article key={race.title} className={`rounded-lg p-6 flex flex-col ${race.goal ? 'bg-accent-strong text-white' : 'bg-surface'}`}>
               <p className={`text-sm font-semibold ${race.goal ? 'text-white' : 'text-accent-soft'}`}>
                 {countdown(race)}{race.goal && (es ? ' · Objetivo del año' : ' · Goal of the year')}
               </p>
-              <h2 className="text-2xl font-bold mt-2">{race.title}</h2>
+              <h3 className="text-2xl font-bold mt-2">{race.title}</h3>
               <p className={`mt-2 ${race.goal ? 'text-white' : 'text-muted'}`}>
-                {dates(race)}<br />{race.place}
+                {dates(race)}{race.tentative && (es ? ' (puede cambiar)' : ' (subject to change)')}<br />{race.place}
               </p>
               <p className="text-4xl font-extrabold text-ink my-5">{race.distance}</p>
               <p className="mb-6">{race[es ? 'es' : 'en']}</p>
@@ -81,6 +88,9 @@ function NextChallenges() {
                 {es ? 'Web de la carrera' : 'Race website'}
               </a>
             </article>
+          ))}
+          </div>
+          </section>
           ))}
         </div>
       )}
