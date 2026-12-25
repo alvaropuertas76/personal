@@ -6,5 +6,15 @@
     "tituloEn": "Boston, Lake Baikal and Rovaniemi",
     "nota": "Mis reportajes sobre el maratón de Boston, el del lago Baikal y el ultramaratón de Rovaniemi.",
     "notaEn": "My reports on the Boston marathon, the Lake Baikal marathon and the Rovaniemi ultramarathon."
+  },
+  {
+    "tipo": "articulo",
+    "medio": "42195.es",
+    "titulo": "Mi maratón de Ámsterdam de 2012",
+    "tituloEn": "My 2012 Amsterdam marathon",
+    "nota": "Cómo viví la carrera, hasta la llegada al estadio.",
+    "notaEn": "How the race went for me, right up to the finish in the stadium. In Spanish.",
+    "enlace": "http://www.42195.es/amsterdam_marathon-1_3_1439_0_m3.html",
+    "carrera": "maraton-de-amsterdam-2012"
   }
 ]
