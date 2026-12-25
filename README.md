@@ -68,6 +68,10 @@ Si esos datos no se pueden leer, la web usa los que había en `public/mi-vida-de
   `"image": "./assets/images/archivo.jpg"` (y `"photos": [{"url": "...", "caption": "..."}]` para la galería).
 - Próximas carreras: `src/data/schedule.json`.
 
+## Proyectos propios
+
+Los textos de `/projects`, en español e inglés, están en `src/data/projects.js`.
+
 ## Material
 
 `/gear` muestra el material de Garmin y en qué carreras se usó. Los datos son `material.json`, en la rama

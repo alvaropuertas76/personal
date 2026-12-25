@@ -20,6 +20,8 @@ export default {
     triathlons: 'Triathlons',
     raceMap: 'World Map',
     gear: 'Gear',
+    career: 'Career',
+    projects: 'My Projects',
     futureProjects: 'Future Projects',
     statistics: 'Statistics',
   },

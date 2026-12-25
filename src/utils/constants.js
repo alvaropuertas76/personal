@@ -20,7 +20,14 @@ export const NAV_LINKS = [
   },
   { name: "Statistics", path: "/statistics", key: "statistics" },
   { name: "Next Challenges", path: "/next-challenges", key: "nextChallenges" },
-  { name: "Professional Life", path: "/professional", key: "professionalLife" },
+  {
+    name: "Professional Life",
+    key: "professionalLife",
+    children: [
+      { name: "Career", path: "/professional", key: "career" },
+      { name: "My Projects", path: "/projects", key: "projects" }
+    ]
+  },
   { name: "Social Media", path: "/social-media", key: "socialMedia" },
   { name: "Supporter Zone", path: "/supporter-zone", key: "supporterZone" }
 ];

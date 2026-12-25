@@ -3,6 +3,7 @@ import Layout from './components/Layout';
 import Home from './pages/Home';
 import Calendar from './pages/Calendar';
 import ProfessionalLife from './pages/ProfessionalLife';
+import Projects from './pages/Projects';
 import RaceDetail from './pages/RaceDetail';
 import NextChallenges from './pages/NextChallenges';
 import SupporterZone from './pages/SupporterZone';
@@ -36,6 +37,7 @@ function App() {
             <Route path="staged-ultramarathons" element={<StagedUltramarathons />} />
             <Route path="triathlons" element={<Triathlons />} />
             <Route path="gear" element={<Gear />} />
+            <Route path="projects" element={<Projects />} />
             <Route path="race-map" element={<RaceMap />} />
             <Route path="future-projects" element={<Navigate to="/next-challenges" replace />} />            
             <Route path="statistics" element={<Statistics />} />

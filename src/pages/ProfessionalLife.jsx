@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 import { SOCIAL_LINKS } from '../utils/constants';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { CERTIFICATIONS, EARLIER_JOBS, EDUCATION, JOBS, LANGUAGES, SKILLS, WRITING } from '../data/career';
@@ -10,7 +11,7 @@ const TEXT = {
       'Llevo más de 25 años en informática y, desde 2012, la mayor parte en puestos de arquitectura. He trabajado en turismo, seguros, banca, telecomunicaciones, energía y sector público.',
       'Mi trabajo siempre ha sido muy técnico, pero también he dirigido equipos de más de 20 personas. Me gusta tratar con todas las partes de un proyecto y entender cada punto de vista.',
     ],
-    download: 'Descargar CV', experience: 'Experiencia', earlier: 'Hasta 2014', skills: 'Conocimientos',
+    download: 'Descargar CV', projects: 'Proyectos propios', experience: 'Experiencia', earlier: 'Hasta 2014', skills: 'Conocimientos',
     certifications: 'Certificaciones y cursos', education: 'Formación', languages: 'Idiomas', writing: 'Publicaciones', now: 'actualidad',
   },
   en: {
@@ -19,7 +20,7 @@ const TEXT = {
       'I have spent more than 25 years in IT and, since 2012, most of them in architecture roles. I have worked in travel, insurance, banking, telecoms, energy and the public sector.',
       'My work has always been very technical, but I have also managed teams of more than 20 people. I enjoy dealing with everyone involved in a project and understanding each point of view.',
     ],
-    download: 'Download CV', experience: 'Experience', earlier: 'Up to 2014', skills: 'Skills',
+    download: 'Download CV', projects: 'My projects', experience: 'Experience', earlier: 'Up to 2014', skills: 'Skills',
     certifications: 'Certifications and courses', education: 'Education', languages: 'Languages', writing: 'Published work', now: 'present',
   },
 };
@@ -117,6 +118,7 @@ function ProfessionalLife() {
               <a href="./assets/docs/Alvaro Puertas Resume.pdf" download className={button}>
                 <i className="fas fa-file-pdf mr-2" aria-hidden="true"></i>{text.download}
               </a>
+              <Link to="/projects" className={button}>{text.projects}</Link>
             </div>
           </div>
         </section>

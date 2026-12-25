@@ -43,7 +43,7 @@ function Navigation() {
             <span className="ml-2 text-lg font-semibold text-ink whitespace-nowrap hidden sm:block">Álvaro Puertas Puñal</span>
           </Link>
         </div>        {/* Desktop Navigation */}
-        <div className="hidden xl:flex items-center space-x-4 whitespace-nowrap">
+        <div className="hidden xl:flex items-center pl-6 space-x-3 2xl:space-x-4 text-[15px] 2xl:text-base whitespace-nowrap">
           {NAV_LINKS.map((link, index) => (
             link.children ? (
               <div key={index} className="dropdown relative group">

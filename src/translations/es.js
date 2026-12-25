@@ -32,6 +32,8 @@ export default {
     triathlons: 'Triatlones',
     raceMap: 'Mapa del mundo',
     gear: 'Material',
+    career: 'Trayectoria',
+    projects: 'Proyectos propios',
     futureProjects: 'Proyectos Futuros',
     statistics: 'Estadísticas',
   },
