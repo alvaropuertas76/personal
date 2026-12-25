@@ -21,6 +21,7 @@ const PAGES = {
   '/gear': { es: ['Material', 'Las zapatillas, relojes y bicis con los que corro.'], en: ['Gear', 'The shoes, watches and bikes I race with.'] },
   '/records': { es: ['Récords y curiosidades', 'Mis mejores marcas, la carrera más fría, la más calurosa y mi evolución en maratón.'], en: ['Records and trivia', 'My best times, my coldest and hottest races and how my marathon times have changed.'] },
   '/majors-and-deserts': { es: ['Los seis Majors y los cuatro desiertos', 'Lo que llevo y lo que me falta de los dos grandes retos.'], en: ['The six Majors and the four deserts', 'What I have done and what is left of my two big quests.'] },
+  '/backpack': { es: ['Mi mochila de Atacama', 'Todo lo que hay que cargar durante siete días en el desierto, pieza a pieza.'], en: ['My Atacama backpack', 'Everything you have to carry for seven days in the desert, piece by piece.'] },
   '/race-map': { es: ['Mapa de carreras', 'Todos los lugares del mundo donde he corrido.'], en: ['Race map', 'Everywhere in the world I have raced.'] },
   '/statistics': { es: ['Mi vida deportiva en datos', 'Todos mis entrenamientos, año a año.'], en: ['My life in sport, in data', 'All my training, year by year.'] },
   '/next-challenges': { es: ['Próximos retos', 'Hacia dónde voy y cómo me estoy preparando.'], en: ['Next challenges', 'Where I am heading and how I am preparing for it.'] },

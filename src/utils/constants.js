@@ -17,7 +17,8 @@ export const NAV_LINKS = [
       { name: "Majors and deserts", path: "/majors-and-deserts", key: "quests" },
       { name: "Records", path: "/records", key: "records" },
       { name: "World Map", path: "/race-map", key: "raceMap" },
-      { name: "Gear", path: "/gear", key: "gear" }
+      { name: "Gear", path: "/gear", key: "gear" },
+      { name: "Atacama backpack", path: "/backpack", key: "backpack" }
     ]
   },
   { name: "Statistics", path: "/statistics", key: "statistics" },

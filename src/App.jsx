@@ -7,6 +7,7 @@ import Projects from './pages/Projects';
 import RaceDetail from './pages/RaceDetail';
 import NextChallenges from './pages/NextChallenges';
 import DreamRace from './pages/DreamRace';
+import Backpack from './pages/Backpack';
 import Live from './pages/Live';
 import NextGoal from './pages/NextGoal';
 import SupporterZone from './pages/SupporterZone';
@@ -51,6 +52,7 @@ function App() {
             <Route path="race/:id" element={<RaceDetail />} />
             <Route path="next-challenges" element={<NextChallenges />} />
             <Route path="next-goal" element={<NextGoal />} />
+            <Route path="backpack" element={<Backpack />} />
             <Route path="live" element={<Live />} />
             <Route path="dream-race/:id" element={<DreamRace />} />
             <Route path="supporter-zone" element={<SupporterZone />} />            <Route path="social-media" element={<SocialMedia />} />

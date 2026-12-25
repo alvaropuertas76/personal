@@ -19,6 +19,7 @@ export default {
     ultramarathons: 'Ultramaratones',
     stagedUltramarathons: 'Ultramaratones por Etapas',
     triathlons: 'Triatlones',
+    backpack: 'Mochila de Atacama',
     quests: 'Majors y desiertos',
     records: 'Récords y curiosidades',
     raceMap: 'Mapa del mundo',
