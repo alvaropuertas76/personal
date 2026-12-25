@@ -12,6 +12,12 @@ export const storeLink = (path, language) => {
   return `${STORE}${region}/discount/${CODE}?redirect=${encodeURIComponent(region + path)}`;
 };
 
+// Opinión de Álvaro sobre las C1 (25 de diciembre de 2026). La nota de cuando las estrenó está en Material.
+export const REVIEW = {
+  es: 'Las C1 son espectaculares, extremadamente cómodas para meterles kilómetros sin preocuparte por la comodidad o los dolores en los pies. Sin duda, un gran descubrimiento, y me parece a mí que gastaré muchos más pares de este y otros modelos.',
+  en: 'The C1s are spectacular: extremely comfortable for piling on the kilometres without worrying about comfort or sore feet. Without a doubt a great discovery, and I have a feeling I will wear out many more pairs of these and other models.',
+};
+
 export const MODELS = [
   {
     id: 'c1',

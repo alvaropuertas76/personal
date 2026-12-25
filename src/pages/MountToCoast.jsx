@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CODE, DISCOUNT, MODELS, PRICES_DATE, storeLink } from '../data/mountToCoast';
+import { CODE, DISCOUNT, MODELS, PRICES_DATE, REVIEW, storeLink } from '../data/mountToCoast';
 import { useLanguage } from '../translations/LanguageContext.jsx';
-import { gearText, useGear } from '../utils/gear';
+import { useGear } from '../utils/gear';
 import { formatDate, formatNumber } from '../utils/races';
 
 const IMAGES = './assets/images/mount-to-coast';
@@ -35,8 +35,6 @@ function MountToCoast() {
 
   const pairs = (gear?.items ?? []).filter((item) => item.marca === 'Mount to Coast' && item.nombre === 'C1');
   const km = pairs.reduce((sum, item) => sum + item.km, 0);
-  const reviewed = pairs.find((item) => item.nota);
-  const review = reviewed && gearText(reviewed, language);
 
   const euros = (amount) => new Intl.NumberFormat(language === 'es' ? 'es-ES' : 'en-GB', {
     style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
@@ -113,12 +111,10 @@ function MountToCoast() {
             {km > 0 && (
               <p className="mt-4"><strong className="text-3xl text-ink">{formatNumber(km, language)}</strong> {text.km}</p>
             )}
-            {review?.nota && (
-              <div className="mt-4 border-l-2 border-accent pl-3">
-                <h3 className="text-sm font-semibold text-ink">{text.opinion}</h3>
-                <p className="text-soft" lang={review.notaLang}>{review.nota}</p>
-              </div>
-            )}
+            <div className="mt-4 border-l-2 border-accent pl-3">
+              <h3 className="text-sm font-semibold text-ink">{text.opinion}</h3>
+              <p className="text-soft">{REVIEW[language]}</p>
+            </div>
             {price(c1)}
             <div className="flex flex-wrap items-baseline gap-x-6">
               {buy(c1)}
