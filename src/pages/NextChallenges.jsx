@@ -1,15 +1,9 @@
-import { useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import TrainingPlan from '../components/TrainingPlan';
+import { DREAM_RACES } from '../data/dreamRaces';
 import schedule from '../data/schedule.json';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { formatDate, localEvent } from '../utils/races';
-
-const WISHLIST = [
-  { title: 'UTMB', place: 'Chamonix, Francia', placeEn: 'Chamonix, France', distance: '170 km' },
-  { title: 'Badwater 135', place: 'Death Valley, Estados Unidos', placeEn: 'Death Valley, United States', distance: '217 km' },
-  { title: 'Western States 100', place: 'California, Estados Unidos', placeEn: 'California, United States', distance: '161 km' },
-  { title: 'Spartathlon', place: 'Atenas – Esparta, Grecia', placeEn: 'Athens – Sparta, Greece', distance: '246 km' },
-];
 
 const YEARS = [...new Set(schedule.races.map((race) => race.start.slice(0, 4)))];
 const SEASONS = YEARS.length > 1 ? `${YEARS[0]}–${YEARS.at(-1)}` : YEARS[0];
@@ -21,7 +15,8 @@ const daysTo = (iso) => {
 };
 
 function NextChallenges() {
-  const [tab, setTab] = useState('schedule');
+  const [params, setParams] = useSearchParams();
+  const tab = ['training', 'wishlist'].includes(params.get('tab')) ? params.get('tab') : 'schedule';
   const { language } = useLanguage();
   const es = language === 'es';
 
@@ -60,7 +55,7 @@ function NextChallenges() {
             className={`py-4 border-b-2 font-medium whitespace-nowrap ${
               tab === key ? 'border-accent text-accent-soft' : 'border-transparent text-muted hover:text-ink'
             }`}
-            onClick={() => setTab(key)}
+            onClick={() => setParams(key === 'schedule' ? {} : { tab: key }, { replace: true })}
           >
             {label}
           </button>
@@ -98,13 +93,27 @@ function NextChallenges() {
       {tab === 'training' && <TrainingPlan />}
 
       {tab === 'wishlist' && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 animate-fade-in">
-          {WISHLIST.map((race) => localEvent(race, language)).map((race) => (
-            <article key={race.title} className="bg-surface rounded-lg p-6">
-              <h2 className="text-xl font-bold">{race.title}</h2>
-              <p className="text-muted">{race.place}</p>
-              <p className="text-3xl font-extrabold text-ink mt-4">{race.distance}</p>
-            </article>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in">
+          {DREAM_RACES.map((race, index) => (
+            <Link
+              key={race.id}
+              to={`/dream-race/${race.id}`}
+              className={`group relative h-80 rounded-lg overflow-hidden flex items-end ${index === 0 ? 'md:col-span-2' : ''}`}
+            >
+              <img
+                src={race.photos[0].url}
+                alt=""
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
+              <span className="relative block p-6 text-white">
+                <span className="block text-3xl font-extrabold">{race.distance[language]}</span>
+                <span className="block text-2xl font-bold mt-1">{race.title}</span>
+                <span className="block">{race.place[language]}</span>
+                <span className="block mt-2 max-w-xl">{race.summary[language]}</span>
+                <span className="block mt-3 font-medium underline underline-offset-4">{es ? 'Ver la ficha' : 'See more'}</span>
+              </span>
+            </Link>
           ))}
         </div>
       )}

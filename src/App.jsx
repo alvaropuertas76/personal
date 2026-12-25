@@ -6,6 +6,7 @@ import ProfessionalLife from './pages/ProfessionalLife';
 import Projects from './pages/Projects';
 import RaceDetail from './pages/RaceDetail';
 import NextChallenges from './pages/NextChallenges';
+import DreamRace from './pages/DreamRace';
 import SupporterZone from './pages/SupporterZone';
 import SocialMedia from './pages/SocialMedia';
 import NotFound from './pages/NotFound';
@@ -42,6 +43,7 @@ function App() {
             <Route path="future-projects" element={<Navigate to="/next-challenges" replace />} />            
             <Route path="statistics" element={<Statistics />} />
             <Route path="race/:id" element={<RaceDetail />} /><Route path="next-challenges" element={<NextChallenges />} />
+            <Route path="dream-race/:id" element={<DreamRace />} />
             <Route path="supporter-zone" element={<SupporterZone />} />            <Route path="social-media" element={<SocialMedia />} />
             <Route path="private" element={<PrivateLogin />} />
             <Route path="private/calendar" element={<PrivateCalendar />} />
