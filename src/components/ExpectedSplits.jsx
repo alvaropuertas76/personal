@@ -6,7 +6,7 @@ const MARATHON = 42.195;
 const HOME_ZONE = 'Europe/Madrid';
 const STEP = 5 * 60;
 
-// De partida, el tiempo de mi último maratón terminado
+// De partida, el objetivo de la carrera (live.target) o, si no hay, el tiempo de mi último maratón
 const LAST = RACES.filter((race) => race.number && isFinished(race)).reduce((last, race) => (race.date > last.date ? race : last));
 
 const clock = (seconds) => `${Math.floor(seconds / 3600)}:${String(Math.round((seconds % 3600) / 60)).padStart(2, '0')}`;
@@ -15,7 +15,7 @@ const clock = (seconds) => `${Math.floor(seconds / 3600)}:${String(Math.round((s
 function ExpectedSplits({ race, start, now }) {
   const { language } = useLanguage();
   const es = language === 'es';
-  const [finish, setFinish] = useState(() => Math.round(toSeconds(LAST.time) / STEP) * STEP);
+  const [finish, setFinish] = useState(() => Math.round(toSeconds(race.live.target ?? LAST.time) / STEP) * STEP);
   const city = es ? race.live.city : race.live.cityEn;
   const time = (value, timeZone, options) => new Date(value).toLocaleString(es ? 'es-ES' : 'en-GB', { hour: '2-digit', minute: '2-digit', timeZone, ...options });
   const at = (km) => start + ((finish * km) / MARATHON) * 1000;
@@ -24,6 +24,16 @@ function ExpectedSplits({ race, start, now }) {
     if (km === MARATHON / 2) return es ? 'Media maratón' : 'Halfway';
     return `km ${km}`;
   };
+  const target = race.live.target && toSeconds(race.live.target);
+  const perKm = Math.round(target / MARATHON / 5) * 5;
+  const targetPace = `${Math.floor(perKm / 60)}:${String(perKm % 60).padStart(2, '0')}`;
+  const last = `${localRace(LAST, language).title}, ${LAST.time}`;
+  let origin = es ? `De partida, lo que tardé en mi último maratón: ${last}.` : `It starts from my latest marathon time: ${last}.`;
+  if (target) {
+    origin = es
+      ? `De partida, mi plan: ${clock(target)} h, a unos ${targetPace} min por kilómetro.`
+      : `It starts from my plan: ${clock(target)} h, at about ${targetPace} min per km.`;
+  }
   const rows = [0, ...race.live.splits];
   const next = rows.find((km) => at(km) > now);
   const running = now >= start && next !== undefined;
@@ -55,9 +65,7 @@ function ExpectedSplits({ race, start, now }) {
         />
       </label>
       <p className="text-sm text-muted mt-1">
-        {es
-          ? `De partida, lo que tardé en mi último maratón: ${localRace(LAST, 'es').title}, ${LAST.time}. Muévelo para probar otros tiempos.`
-          : `It starts from my latest marathon time: ${localRace(LAST, 'en').title}, ${LAST.time}. Move it to try other times.`}
+        {origin} {es ? 'Muévelo para probar otros tiempos.' : 'Move it to try other times.'}
       </p>
       <table className="w-full mt-5 text-left">
         <thead className="text-sm text-muted">
