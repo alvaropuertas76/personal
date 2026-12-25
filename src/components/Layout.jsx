@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navigation from './Navigation';
 import GoogleAnalytics from './GoogleAnalytics';
+import InstallApp from './InstallApp';
 import { SOCIAL_LINKS } from '../utils/constants';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { pageTitle } from '../utils/pageMeta';
@@ -105,7 +106,9 @@ function Layout() {
               <p className="text-soft">
                 <i className="fas fa-envelope mr-2"></i>
                 alvaropuertas76@gmail.com
-              </p>            </div>
+              </p>
+              <InstallApp />
+            </div>
           </div>          <div className="border-t border-line mt-8 pt-8 text-center text-muted">
             <div className="flex flex-col md:flex-row justify-between items-center">
               <p>&copy; {new Date().getFullYear()} Álvaro Puertas Puñal. {footer.rights}</p>

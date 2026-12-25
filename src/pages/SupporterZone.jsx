@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import SupportForm from '../components/SupportForm';
 import { SUPPORT_DAYS, SUPPORT_RACE } from '../data/supportMessages';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { formatDate } from '../utils/races';
@@ -21,8 +22,8 @@ function SupporterZone() {
           </h1>
           <p className="max-w-2xl mx-auto text-lg text-white">
             {es
-              ? 'En el Marathon des Sables 2022, al acabar cada etapa nos daban en papel los mensajes de ánimo que nos habían escrito desde casa. Estos son los míos.'
-              : 'At the 2022 Marathon des Sables, after each stage we were handed a printout of the messages of encouragement people had written to us from home. These are mine.'}
+              ? 'Escríbeme para la próxima, o lee lo que me escribieron en el Marathon des Sables 2022: al acabar cada etapa nos daban en papel los mensajes de casa, y estos son los míos.'
+              : 'Write to me for the next one, or read what people sent me at the 2022 Marathon des Sables: after each stage we were handed a printout of the messages from home, and these are mine.'}
           </p>
           <Link
             to={`/race/${SUPPORT_RACE.raceId}`}
@@ -34,6 +35,7 @@ function SupporterZone() {
       </header>
 
       <div className="container mx-auto px-4 py-12 max-w-6xl">
+        <SupportForm />
         {SUPPORT_DAYS.map((day) => (
           <section key={day.date} className="mb-14">
             <h2 className="text-2xl font-semibold text-ink">{day[language]}</h2>
