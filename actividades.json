@@ -1,4 +1,4 @@
-{"at":"2026-12-25T20:53:26.387Z","rows":[
+{"at":"2026-12-26T20:53:50.516Z","rows":[
 [0,"2008-11-01","","running",4145,2597,0,0],
 [1,"2008-11-01","","running",5965,3568,0,0],
 [2,"2008-11-04","","running",11226,3539,0,0],
@@ -5471,5 +5471,6 @@
 [5469,"2026-12-21","Entrenamiento en La Cueva","strength_training",0,2016,0,0],
 [5470,"2026-12-21","Entrenamiento en La Cueva","virtual_ride",34290,3617,108,0],
 [5471,"2026-12-23","Entrenamiento en La Albericia","running",10001,3041,9,0],
-[5472,"2026-12-24","Entrenamiento en Raos","running",15409,5521,42,0]
+[5472,"2026-12-24","Entrenamiento en Raos","running",15409,5521,42,0],
+[5473,"2026-12-26","Entrenamiento en Caballar","trail_running",17028,6675,751,0]
 ]}

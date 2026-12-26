@@ -1,16 +1,16 @@
 {
- "at": "2026-12-25T20:53:26.387Z",
- "hoy": "2026-12-25",
+ "at": "2026-12-26T20:53:50.516Z",
+ "hoy": "2026-12-26",
  "anio": 2026,
  "anual": {
-  "plan": 3527.9,
-  "hechos": 2664.62
+  "plan": 3544.9,
+  "hechos": 2681.65
  },
  "semanas": [
   {
    "inicio": "2026-12-21",
-   "plan": 97,
-   "hechos": 25.41,
+   "plan": 89,
+   "hechos": 42.44,
    "dias": [
     {
      "fecha": "2026-12-21",
@@ -67,10 +67,15 @@
     },
     {
      "fecha": "2026-12-26",
-     "texto": "1h de FUERZA + 2h 30' de cc (CHALECO 6 KG)",
-     "plan": 25,
-     "hecho": [],
-     "textoEn": "1h of STRENGTH + 2h 30' run (6 KG VEST)"
+     "texto": "1h de FUERZA + 2h de cc (CHALECO 5,5 KG)",
+     "plan": 17,
+     "hecho": [
+      {
+       "deporte": "Carrera",
+       "km": 17.03
+      }
+     ],
+     "textoEn": "1h of STRENGTH + 2h run (5.5 KG VEST)"
     },
     {
      "fecha": "2026-12-27",
@@ -155,8 +160,8 @@
   },
   {
    "inicio": "2026-12-21",
-   "plan": 97,
-   "hechos": 25.41
+   "plan": 89,
+   "hechos": 42.44
   }
  ]
 }

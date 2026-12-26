@@ -1,4 +1,4 @@
-{"at":"2026-12-25T20:53:26.492Z","items":[
+{"at":"2026-12-26T20:53:50.608Z","items":[
 {"id":"e1c8ef49","tipo":"zapatillas","marca":"Adidas","nombre":"Adios Pro 4 Amarillas","desde":"2026-09-18","usos":9,"km":138.2,"limite":650,"nota":"Zapas de calidad con placa para la maraton de Toronto y probablemente para Tokio.","notaEn":"Quality shoes with a plate, for the Toronto marathon and probably for Tokyo."},
 {"id":"b99c482c","tipo":"zapatillas","marca":"Nike","nombre":"Pegasus 38 Negras","desde":"2026-05-21","usos":17,"km":82.6,"limite":800},
 {"id":"b4e35b14","tipo":"zapatillas","marca":"Mount to Coast","nombre":"C1","desde":"2026-05-15","usos":44,"km":656.9,"limite":800,"nota":"Primeras Mount to Coast que me compro, a ver que tal van. Primer entreno con ellas el domingo 17 de Mayo de 2026 con una sensacion de estabilidad brutal, muy cómodas para meter kms a ritmos suaves y muy buenas para ultras asfalteras por lo que parece, si que es verdad que el agarre en terreno mojado no es nada bueno.","notaEn":"My first pair of Mount to Coast, let's see how they go. First run in them on Sunday 17 May 2026, with an amazing feeling of stability. Very comfortable for building up kilometres at an easy pace and, it seems, very good for road ultras, although the grip on wet ground is not good at all."},
@@ -7,7 +7,7 @@
 {"id":"176182a8","tipo":"zapatillas","marca":"Nike","nombre":"Alphafly 3","desde":"2025-11-08","usos":14,"km":174.7,"limite":500},
 {"id":"93574eae","tipo":"zapatillas","marca":"Nike","nombre":"Pegasus 41 Moradas","desde":"2025-11-08","usos":64,"km":799.8,"limite":799},
 {"id":"104cc092","tipo":"zapatillas","marca":"Nike","nombre":"Invincible Run 3","desde":"2025-02-01","usos":72,"km":799,"limite":798},
-{"id":"23ffa712","tipo":"zapatillas","marca":"Asics","nombre":"Trabuco Max 3","desde":"2025-01-10","usos":14,"km":229.2,"limite":800},
+{"id":"23ffa712","tipo":"zapatillas","marca":"Asics","nombre":"Trabuco Max 3","desde":"2025-01-10","usos":15,"km":246.2,"limite":800,"ultimo":"2026-12-26"},
 {"id":"5adc7e26","tipo":"zapatillas","marca":"Adidas","nombre":"Boston 12 Phoenix","desde":"2024-11-02","usos":67,"km":807.4,"limite":800},
 {"id":"c565fa05","tipo":"zapatillas","marca":"Nike","nombre":"Pegasus Next Nature Negras","desde":"2024-08-11","usos":61,"km":802.9,"limite":800},
 {"id":"20c9fb62","tipo":"zapatillas","marca":"Nike","nombre":"Pegasus 38 Ekiden","desde":"2024-08-05","usos":99,"km":720,"limite":800},
@@ -44,7 +44,7 @@
 {"id":"f0074df1","tipo":"bici","marca":"Trek","nombre":"Madone SLR 7","desde":"2019-05-23","usos":127,"km":8425.3},
 {"id":"0b203abd","tipo":"zapatillas","marca":"Nike","nombre":"Pegasus 35 Grises","desde":"2019-01-06","usos":83,"km":830.7,"hasta":"2019-12-27","limite":800},
 {"id":"a1867ed2","tipo":"zapatillas","marca":"Nike","nombre":"Pegasus 32 Azules","desde":"2018-09-09","usos":86,"km":800.9,"hasta":"2019-12-27","limite":800},
-{"id":"09ec86f6","tipo":"otros","marca":"","nombre":"Chaleco lastrado","desde":"2018-07-23","usos":115,"km":1702.4},
+{"id":"09ec86f6","tipo":"otros","marca":"","nombre":"Chaleco lastrado","desde":"2018-07-23","usos":116,"km":1719.5,"ultimo":"2026-12-26"},
 {"id":"3f3a4cd0","tipo":"zapatillas","marca":"Nike","nombre":"Pegasus 34 Rojas","desde":"2018-04-04","usos":12,"km":438.7,"limite":438},
 {"id":"2cb89ec9","tipo":"zapatillas","marca":"Nike","nombre":"Pegasus 32 Shield","desde":"2018-01-23","usos":72,"km":791.4,"hasta":"2019-12-27","limite":800},
 {"id":"5e9a84b6","tipo":"zapatillas","marca":"New Balance","nombre":"Zante V3","desde":"2017-12-16","usos":17,"km":177.7,"limite":500},
