@@ -1,16 +1,16 @@
 {
- "at": "2026-12-26T20:53:50.516Z",
- "hoy": "2026-12-26",
+ "at": "2026-12-27T20:53:29.259Z",
+ "hoy": "2026-12-27",
  "anio": 2026,
  "anual": {
-  "plan": 3544.9,
-  "hechos": 2681.65
+  "plan": 3564.9,
+  "hechos": 2702.25
  },
  "semanas": [
   {
    "inicio": "2026-12-21",
-   "plan": 89,
-   "hechos": 42.44,
+   "plan": 84,
+   "hechos": 63.04,
    "dias": [
     {
      "fecha": "2026-12-21",
@@ -80,15 +80,24 @@
     {
      "fecha": "2026-12-27",
      "texto": "2h 30' de cc (CHALECO 6 KG)",
-     "plan": 25,
-     "hecho": [],
+     "plan": 20,
+     "hecho": [
+      {
+       "deporte": "Carrera",
+       "km": 20.6
+      },
+      {
+       "deporte": "Bici",
+       "km": 32.25
+      }
+     ],
      "textoEn": "2h 30' run (6 KG VEST)"
     }
    ]
   },
   {
    "inicio": "2026-12-28",
-   "plan": 46,
+   "plan": 41,
    "hechos": 0,
    "dias": [
     {
@@ -107,10 +116,10 @@
     },
     {
      "fecha": "2026-12-30",
-     "texto": "1h de FUERZA + 20' de cc 2 x 6 kms controlados + 10' enfriamiento",
-     "plan": 16,
+     "texto": "1h de FUERZA + 20' de cc Farlek 8 (3-1) + 10' enfriamiento",
+     "plan": 11,
      "hecho": [],
-     "textoEn": "1h of STRENGTH + 20' run, 2 x 6 km at a controlled pace + 10' cool-down"
+     "textoEn": "1h of STRENGTH + 20' run, fartlek 8 (3-1) + 10' cool-down"
     },
     {
      "fecha": "2026-12-31",
@@ -160,8 +169,8 @@
   },
   {
    "inicio": "2026-12-21",
-   "plan": 89,
-   "hechos": 42.44
+   "plan": 84,
+   "hechos": 63.04
   }
  ]
 }
