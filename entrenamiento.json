@@ -1,16 +1,16 @@
 {
- "at": "2026-12-28T20:53:37.923Z",
- "hoy": "2026-12-28",
+ "at": "2026-12-29T20:53:34.485Z",
+ "hoy": "2026-12-29",
  "anio": 2026,
  "anual": {
-  "plan": 3564.9,
-  "hechos": 2702.25
+  "plan": 3579.9,
+  "hechos": 2717.8
  },
  "semanas": [
   {
    "inicio": "2026-12-28",
    "plan": 41,
-   "hechos": 0,
+   "hechos": 15.55,
    "dias": [
     {
      "fecha": "2026-12-28",
@@ -23,7 +23,12 @@
      "fecha": "2026-12-29",
      "texto": "1h de rodillo + 90' de cc muy suave (CHALECO 6 KG)",
      "plan": 15,
-     "hecho": [],
+     "hecho": [
+      {
+       "deporte": "Carrera",
+       "km": 15.55
+      }
+     ],
      "textoEn": "1h on the indoor trainer + 90' very easy run (6 KG VEST)"
     },
     {
@@ -82,7 +87,7 @@
   {
    "inicio": "2026-12-28",
    "plan": 41,
-   "hechos": 0
+   "hechos": 15.55
   }
  ]
 }
