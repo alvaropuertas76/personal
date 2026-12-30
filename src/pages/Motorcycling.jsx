@@ -32,7 +32,9 @@ function Motorcycling() {
 
   const pick = (item, field) => localField(item, field, language);
   const story = (pick(data ?? {}, 'texto') ?? '').split(/\n\s*\n/).filter(Boolean);
-  const races = [...(data?.carreras ?? [])].sort((a, b) => a.fecha.localeCompare(b.fecha));
+  // Si solo se sabe el año, la carrera va al final de ese año
+  const order = (race) => race.fecha.padEnd(10, '9');
+  const races = [...(data?.carreras ?? [])].sort((a, b) => order(a).localeCompare(order(b)));
   const bikes = data?.motos ?? [];
   const photos = (data?.fotos ?? []).map((item) => ({ url: liveUrl(`motos/${item.foto}`), caption: pick(item, 'pie') ?? text.title, position: item.encuadre }));
   const empty = !story.length && !races.length && !bikes.length && !photos.length;
