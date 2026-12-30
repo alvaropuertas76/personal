@@ -8,8 +8,8 @@ import { localField, looseDate } from '../utils/travel';
  * Los años de competición en moto. Se leen de motos.json, en la rama "datos". Las fotos están en la carpeta motos/:
  * { "texto": "párrafos separados por una línea en blanco", "textoEn": "...",
  *   "carreras": [{ "fecha": "2004-05-16" (o "2004"), "nombre": "...", "nombreEn": "...", "circuito": "...", "categoria": "...", "moto": "...", "resultado": "3.º", "resultadoEn": "3rd", "nota": "...", "notaEn": "..." }],
- *   "motos": [{ "nombre": "...", "anos": "2003-2005", "foto": "...", "nota": "...", "notaEn": "..." }],
- *   "fotos": [{ "foto": "...", "pie": "...", "pieEn": "..." }] }     La primera foto es la portada.
+ *   "motos": [{ "nombre": "...", "anos": "2003-2005", "anosEn": "...", "nota": "...", "notaEn": "...", "actual": true, "fotos": [{ "foto": "...", "pie": "...", "pieEn": "..." }] }],   En orden, de la primera a la actual.
+ *   "fotos": [{ "foto": "...", "pie": "...", "pieEn": "...", "encuadre": "top" (qué parte se ve en la miniatura) }] }     La primera foto es la portada.
  */
 const TEXT = {
   es: {
@@ -34,12 +34,12 @@ function Motorcycling() {
   const story = (pick(data ?? {}, 'texto') ?? '').split(/\n\s*\n/).filter(Boolean);
   const races = [...(data?.carreras ?? [])].sort((a, b) => a.fecha.localeCompare(b.fecha));
   const bikes = data?.motos ?? [];
-  const photos = (data?.fotos ?? []).map((item) => ({ url: liveUrl(`motos/${item.foto}`), caption: pick(item, 'pie') ?? text.title }));
+  const photos = (data?.fotos ?? []).map((item) => ({ url: liveUrl(`motos/${item.foto}`), caption: pick(item, 'pie') ?? text.title, position: item.encuadre }));
   const empty = !story.length && !races.length && !bikes.length && !photos.length;
 
   const zoom = (index, className) => (
     <button type="button" onClick={() => setOpened(index)} aria-label={`${text.enlarge}: ${photos[index].caption}`} className="block w-full rounded-lg overflow-hidden bg-deep cursor-zoom-in">
-      <img src={photos[index].url} alt={photos[index].caption} loading={index ? 'lazy' : undefined} className={`w-full object-cover ${className}`} />
+      <img src={photos[index].url} alt={photos[index].caption} loading={index ? 'lazy' : undefined} className={`w-full object-cover ${className}`} style={{ objectPosition: photos[index].position }} />
     </button>
   );
 
@@ -78,18 +78,26 @@ function Motorcycling() {
       {bikes.length > 0 && (
         <section className="mt-14">
           <h2 className="text-2xl font-bold mb-4">{text.bikes}</h2>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <ol className="ml-2 border-l-2 border-line">
             {bikes.map((bike) => (
-              <li key={bike.nombre} className="rounded-lg overflow-hidden bg-surface">
-                {bike.foto && <img src={liveUrl(`motos/${bike.foto}`)} alt={bike.nombre} loading="lazy" className="w-full aspect-[4/3] object-cover bg-deep" />}
-                <div className="p-5">
-                  <h3 className="text-xl font-bold">{bike.nombre}</h3>
-                  {bike.anos && <p className="text-muted">{bike.anos}</p>}
-                  {bike.nota && <p className="mt-2">{pick(bike, 'nota')}</p>}
-                </div>
+              <li key={bike.nombre} className="relative pl-7 md:pl-10 pb-10 last:pb-0">
+                <span aria-hidden="true" className={`absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-2 border-accent ${bike.actual ? 'bg-accent' : 'bg-page'}`} />
+                <p className="text-accent-soft">{pick(bike, 'anos')}</p>
+                <h3 className="text-xl font-bold">{bike.nombre}</h3>
+                {bike.nota && <p className="mt-1 max-w-2xl">{pick(bike, 'nota')}</p>}
+                {bike.fotos?.length > 0 && (
+                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-3xl">
+                    {bike.fotos.map((photo) => (
+                      <figure key={photo.foto}>
+                        <img src={liveUrl(`motos/${photo.foto}`)} alt={pick(photo, 'pie') ?? bike.nombre} loading="lazy" className="w-full aspect-[4/3] object-cover rounded-lg bg-deep" />
+                        {photo.pie && <figcaption className="mt-1 text-sm text-muted">{pick(photo, 'pie')}</figcaption>}
+                      </figure>
+                    ))}
+                  </div>
+                )}
               </li>
             ))}
-          </ul>
+          </ol>
         </section>
       )}
 
