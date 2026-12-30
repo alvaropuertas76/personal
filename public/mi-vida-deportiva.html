@@ -20,7 +20,7 @@ button{cursor:pointer}button.go{background:#c9400d;border-color:#c9400d;color:#f
 .big{font-weight:800;letter-spacing:-.03em;line-height:1.1}.u{font-size:.5em;color:var(--acct);margin-left:.2em;letter-spacing:0}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.wide{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}@media(min-width:641px){#months{height:370px!important}}
 @media(max-width:640px){.two,.wide{grid-template-columns:minmax(0,1fr)}}
-#tip{position:fixed;z-index:20;pointer-events:none;background:#f3f5f9;color:#10141c;font-size:14px;line-height:1.35;padding:7px 10px;border-radius:8px;max-width:240px;display:none}
+#tip{position:fixed;z-index:20;pointer-events:none;background:#f3f5f9;color:#10141c;font-size:14px;line-height:1.35;padding:7px 10px;border-radius:8px;max-width:240px;white-space:pre-line;display:none}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><main>
@@ -125,11 +125,13 @@ function yearly(){const s=$('sport').value,k=$('ymetric').value,Y={};for(const r
 function donut(){const E=Object.keys(SP).filter(k=>st.by[k]).map(k=>[k,st.by[k]]),T=E.reduce((a,e)=>a+e[1].t,0)||1,R=78,C=2*Math.PI*R;let a=0;
  $('don').innerHTML=`<svg viewBox="0 0 210 210" role="img" aria-label="${tx('Horas por deporte','Hours by sport')}">${E.map(([k,b])=>{const q=b.t/T*C,s=`<circle cx="105" cy="105" r="${R}" fill="none" stroke="${SP[k][1]}" stroke-width="44" stroke-dasharray="${Math.max(q-(E.length>1?2:0),1)} ${C}" stroke-dashoffset="${-a}" transform="rotate(-90 105 105)" data-tip="${SP[k][0]}: ${hm(b.t)}, ${b.n} ${tx('sesiones','sessions')}, ${nf(b.d/1e3,1)} km"/>`;a+=q;return s}).join('')}<text x="105" y="103" text-anchor="middle" font-size="26" font-weight="800" fill="#f3f5f9">${nf(st.t/3600)}</text><text x="105" y="123" text-anchor="middle" font-size="14" fill="#a3adbf">${tx('horas','hours')}</text></svg><div class="leg">${E.map(([k,b])=>`<div><i style="background:${SP[k][1]}"></i><span>${SP[k][0]}</span><span class="mut">${nf(b.t/3600,1)} h</span><b>${nf(b.t/T*100)}${tx(' %','%')}</b></div>`).join('')}</div>`}
 const HC=['#222a39','#5c2a19','#97401d','#d04e1c','#ff8a57'];
+// una línea por actividad del día, con sus km (o su duración si no tiene distancia); el triatlón, por tramos
+const acts=L=>L.flatMap(o=>o.g).map(p=>(p.d>=100?nf(p.d/1e3,1)+' km':p.t<3600?Math.round(p.t/60)+' min':hm(p.t))+tx(' de ',' of ')+(p.k==='other'?tx('otras actividades','other activities'):SP[p.k][0].toLowerCase())).join('\n');
 function heat(){const D={};st.A.forEach(o=>{const k=o.r[1].slice(0,10),x=D[k]??=[0,[]];x[0]+=o.t;x[1].push(o)});
  const y=+st.y,d0=Date.UTC(y,0,1),off=(new Date(d0).getUTCDay()+6)%7,N=(Date.UTC(y+1,0,1)-d0)/864e5;let h='',seen=-1;
  for(let w=0;w*7<N+off;w++){const first=new Date(d0+Math.max(0,w*7-off)*864e5).getUTCMonth();h+=`<span>${first!==seen?M[first]:''}</span>`;seen=first;
   for(let j=0;j<7;j++){const i=w*7+j-off;if(i<0||i>=N){h+='<i style="background:none"></i>';continue}const k=new Date(d0+i*864e5).toISOString().slice(0,10);if(k>stamp.slice(0,10)){h+='<i style="background:none;box-shadow:inset 0 0 0 1px #222a39"></i>';continue}const x=D[k],m=x?x[0]/60:0,l=!x?0:m<45?1:m<75?2:m<120?3:4;
-   h+=`<i style="background:${HC[l]}" data-tip="${day(k)}: ${x?hm(x[0])+', '+x[1].map(o=>SP[o.g[0].k][0].toLowerCase()).join(' + '):tx('sin actividad','no activity')}"></i>`}}
+   h+=`<i style="background:${HC[l]}" data-tip="${day(k)}: ${x?hm(x[0])+'\n'+acts(x[1]):tx('sin actividad','no activity')}"></i>`}}
  $('heat').innerHTML=h;$('days').textContent=st.days+tx(' días con actividad',' days with activity');$('key').innerHTML=tx('Descanso ','Rest ')+HC.map(c=>`<i style="background:${c}"></i>`).join('')+tx(' más de 2 h',' over 2 h')}
 // presentación
 function open(){const c=dest(),p=pace(),R=[...st.A].sort((a,b)=>b.t-a.t)[0],B=Object.entries(st.by).sort((a,b)=>b[1].t-a[1].t)[0],mm=Array(12).fill(0);st.A.forEach(o=>mm[+o.r[1].slice(5,7)-1]+=o.t);const bm=mm.indexOf(Math.max(...mm));
