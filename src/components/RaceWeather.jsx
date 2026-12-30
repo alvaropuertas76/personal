@@ -9,13 +9,13 @@ const TEXT = {
     actual: 'El tiempo que hizo', forecast: 'Previsión para ese día', typical: 'El tiempo normal en esas fechas',
     note: 'Media de los últimos cinco años. La previsión sale dos semanas antes.',
     loading: 'Consultando el tiempo…', error: 'Ahora mismo no se puede consultar el tiempo.',
-    max: 'Máxima', min: 'Mínima', wind: 'Viento máximo', rain: 'Lluvia', chance: 'Prob. de lluvia', typicalChance: 'Días con lluvia', source: 'Datos',
+    max: 'Máxima', min: 'Mínima', wind: 'Viento máximo', rain: 'Precipitación', chance: 'Prob. de lluvia', typicalChance: 'Días con lluvia', source: 'Datos',
   },
   en: {
     actual: 'What the weather was like', forecast: 'Forecast for that day', typical: 'Typical weather at that time of year',
     note: 'Average of the last five years. The forecast comes out two weeks before.',
     loading: 'Checking the weather…', error: 'The weather cannot be checked right now.',
-    max: 'High', min: 'Low', wind: 'Max wind', rain: 'Rain', chance: 'Chance of rain', typicalChance: 'Rainy days', source: 'Data',
+    max: 'High', min: 'Low', wind: 'Max wind', rain: 'Precipitation', chance: 'Chance of rain', typicalChance: 'Rainy days', source: 'Data',
   },
 };
 
