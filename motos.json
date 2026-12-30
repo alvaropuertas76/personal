@@ -1,1 +1,157 @@
-{}
+{
+ "texto": "En 2008 corrí el Campeonato Castellano-Manchego, en la Copa Extreme, con una Honda CBR 1000 RR y el dorsal 76.\n\nEra un fin de semana de furgoneta y carpa. La moto se cargaba en casa el viernes, se ajustaba en el paddock y el domingo tocaba salir a la parrilla. Antes ya había rodado en circuitos como Nogaro, en Francia, y el Jarama.",
+ "textoEn": "In 2008 I raced the Castilla-La Mancha Championship, in the Extreme Cup, with a Honda CBR 1000 RR and number 76.\n\nIt was a weekend of vans and tents. We loaded the bike at home on Friday, set it up in the paddock and lined up on the grid on Sunday. Before that I had already ridden at circuits such as Nogaro, in France, and Jarama.",
+ "carreras": [
+  {
+   "fecha": "2008-03-02",
+   "nombre": "Campeonato Castellano-Manchego, primera carrera",
+   "nombreEn": "Castilla-La Mancha Championship, first race",
+   "circuito": "Circuito de Albacete",
+   "categoria": "Copa Extreme",
+   "moto": "Honda CBR 1000 RR",
+   "resultado": "Caída",
+   "resultadoEn": "Crashed",
+   "nota": "Me caí a dos vueltas del final. Peleaba por el puesto 15, el último que daba un punto, y se me fue de delante en plena curva, con la moto muy tumbada.",
+   "notaEn": "I crashed with two laps to go. I was fighting for 15th place, the last one to score a point, when I lost the front mid-corner, leaned right over."
+  }
+ ],
+ "motos": [
+  {
+   "nombre": "Yamaha Virago 535",
+   "anos": "A los 18 años",
+   "anosEn": "At 18",
+   "nota": "Mi primera moto.",
+   "notaEn": "My first motorcycle."
+  },
+  {
+   "nombre": "Yamaha FZR 1000 EXUP",
+   "anos": "Hasta 2006, más o menos",
+   "anosEn": "Until 2006 or so",
+   "nota": "El salto a las deportivas.",
+   "notaEn": "The jump to sports bikes.",
+   "fotos": [
+    {
+     "foto": "yamaha-fzr.webp",
+     "pie": "En 2005",
+     "pieEn": "In 2005"
+    }
+   ]
+  },
+  {
+   "nombre": "Honda CBR 1000 RR",
+   "anos": "2006-2011",
+   "nota": "La moto con la que competí. Después volvió a la calle, vestida de blanco.",
+   "notaEn": "The bike I raced. Afterwards it went back to the road, dressed in white.",
+   "fotos": [
+    {
+     "foto": "honda-cbr.webp",
+     "pie": "Preparada para circuito",
+     "pieEn": "Set up for the track"
+    },
+    {
+     "foto": "honda-cbr-2011.webp",
+     "pie": "En 2011, el día de la despedida",
+     "pieEn": "In 2011, the day I said goodbye to it"
+    }
+   ]
+  },
+  {
+   "nombre": "Kawasaki Z1000",
+   "anos": "Desde 2011, unos años",
+   "anosEn": "From 2011, for a few years",
+   "nota": "De la deportiva a una naked.",
+   "notaEn": "From a sports bike to a naked one."
+  },
+  {
+   "nombre": "Harley-Davidson V-Rod VRSCF",
+   "anos": "Hoy",
+   "anosEn": "Today",
+   "actual": true,
+   "nota": "Es de 2016 y sigo con ella.",
+   "notaEn": "A 2016 model, and I still ride it."
+  }
+ ],
+ "fotos": [
+  {
+   "foto": "jarama-rodilla.webp",
+   "pie": "Con la rodilla en el suelo, en el Jarama, en 2007",
+   "pieEn": "Knee down at Jarama, in 2007"
+  },
+  {
+   "foto": "albacete-carrera.webp",
+   "pie": "En plena carrera, en Albacete, en 2008. Soy el 76",
+   "pieEn": "Mid-race at Albacete, in 2008. I am number 76"
+  },
+  {
+   "foto": "parrilla.webp",
+   "pie": "En la parrilla de salida",
+   "pieEn": "On the starting grid"
+  },
+  {
+   "foto": "parrilla-frente.webp",
+   "pie": "Esperando la salida",
+   "pieEn": "Waiting for the start"
+  },
+  {
+   "foto": "parrilla-detras.webp",
+   "pie": "La parrilla, con la torre del circuito de Albacete",
+   "pieEn": "The grid, with the Albacete circuit tower"
+  },
+  {
+   "foto": "concentrado.webp",
+   "pie": "Los últimos segundos antes de salir",
+   "pieEn": "The last seconds before the start"
+  },
+  {
+   "foto": "consejos.webp",
+   "pie": "Los últimos consejos",
+   "pieEn": "The last bits of advice"
+  },
+  {
+   "foto": "box.webp",
+   "pie": "En la puerta del box, listo para entrar en pista",
+   "pieEn": "At the garage door, ready to go on track"
+  },
+  {
+   "foto": "carpa.webp",
+   "pie": "Preparando la moto en nuestra carpa",
+   "pieEn": "Getting the bike ready in our tent"
+  },
+  {
+   "foto": "paddock.webp",
+   "pie": "La mañana del sábado, en el paddock",
+   "pieEn": "Saturday morning in the paddock",
+   "encuadre": "top"
+  },
+  {
+   "foto": "dorsal.webp",
+   "pie": "El 76, mi dorsal",
+   "pieEn": "76, my race number"
+  },
+  {
+   "foto": "furgonetas.webp",
+   "pie": "El paddock, lleno de furgonetas y carpas",
+   "pieEn": "The paddock, full of vans and tents"
+  },
+  {
+   "foto": "despues.webp",
+   "pie": "Así quedó la moto después de la caída",
+   "pieEn": "The bike after the crash"
+  },
+  {
+   "foto": "jarama-derecha.webp",
+   "pie": "Otra curva del Jarama",
+   "pieEn": "Another corner at Jarama"
+  },
+  {
+   "foto": "jarama-grupo.webp",
+   "pie": "En el Jarama, con otra moto pegada detrás",
+   "pieEn": "At Jarama, with another bike right behind me"
+  },
+  {
+   "foto": "nogaro.webp",
+   "pie": "Camino del circuito de Nogaro, en Francia, en 2006",
+   "pieEn": "On the way to the Nogaro circuit, in France, in 2006"
+  }
+ ]
+}
