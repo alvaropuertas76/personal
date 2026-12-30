@@ -2,6 +2,7 @@
   "races": [
     {
       "title": "Maratón de Tokio",
+      "weather": {"lat": 35.69, "lng": 139.69, "es": "Tokio", "en": "Tokyo"},
       "start": "2027-03-07",
       "place": "Tokio, Japón",
       "distance": "42,195 km",
@@ -23,6 +24,7 @@
     },
     {
       "title": "Atacama Crossing",
+      "weather": {"lat": -22.91, "lng": -68.2, "es": "San Pedro de Atacama", "en": "San Pedro de Atacama"},
       "start": "2027-04-04",
       "end": "2027-04-10",
       "stages": [1, 2, 3, 4, 5, 5, 6],
@@ -43,6 +45,7 @@
     },
     {
       "title": "Gobi March",
+      "weather": {"lat": 47.2, "lng": 102.82, "es": "Karakórum, Mongolia", "en": "Karakorum, Mongolia"},
       "start": "2027-06-20",
       "end": "2027-06-26",
       "stages": [1, 2, 3, 4, 4, 5, 6],
@@ -55,6 +58,7 @@
     },
     {
       "title": "Triatlón Ciudad de Santander",
+      "weather": {"lat": 43.47, "lng": -3.78, "es": "Santander", "en": "Santander"},
       "start": "2027-09-12",
       "place": "Santander, España",
       "distance": "52 km",
@@ -66,6 +70,7 @@
     },
     {
       "title": "Namib Race",
+      "weather": {"lat": -22.68, "lng": 14.53, "es": "Swakopmund", "en": "Swakopmund"},
       "start": "2028-05-21",
       "end": "2028-05-27",
       "stages": [1, 2, 3, 4, 5, 5, 6],
@@ -77,10 +82,11 @@
     },
     {
       "title": "The Last Desert",
+      "weather": {"lat": -64.8, "lng": -62.9, "es": "Península Antártica", "en": "Antarctic Peninsula"},
       "start": "2028-11-13",
       "end": "2028-11-23",
       "program": [
-        {"date": "2028-11-13", "label": "Barco", "labelEn": "Ship", "title": "embarque en Ushuaia", "titleEn": "boarding in Ushuaia", "es": "El barco sale de Ushuaia y tarda unos tres días en llegar a la Antártida.", "en": "The ship leaves Ushuaia and takes about three days to reach Antarctica."},
+        {"date": "2028-11-13", "weather": {"lat": -54.8, "lng": -68.3, "es": "Ushuaia", "en": "Ushuaia"}, "label": "Barco", "labelEn": "Ship", "title": "embarque en Ushuaia", "titleEn": "boarding in Ushuaia", "es": "El barco sale de Ushuaia y tarda unos tres días en llegar a la Antártida.", "en": "The ship leaves Ushuaia and takes about three days to reach Antarctica."},
         {"date": "2028-11-16", "label": "Etapas", "labelEn": "Stages", "title": "etapas, día 1 de 5", "titleEn": "stages, day 1 of 5", "es": "Hasta seis etapas en cinco días. Cuáles se corren cada día depende del tiempo y de dónde pueda desembarcar el barco.", "en": "Up to six stages in five days. Which ones are run each day depends on the weather and on where the ship can land."},
         {"date": "2028-11-17", "label": "Etapas", "labelEn": "Stages", "title": "etapas, día 2 de 5", "titleEn": "stages, day 2 of 5", "es": "Hasta seis etapas en cinco días. Cuáles se corren cada día depende del tiempo y de dónde pueda desembarcar el barco.", "en": "Up to six stages in five days. Which ones are run each day depends on the weather and on where the ship can land."},
         {"date": "2028-11-18", "label": "Etapas", "labelEn": "Stages", "title": "etapas, día 3 de 5", "titleEn": "stages, day 3 of 5", "es": "Hasta seis etapas en cinco días. Cuáles se corren cada día depende del tiempo y de dónde pueda desembarcar el barco.", "en": "Up to six stages in five days. Which ones are run each day depends on the weather and on where the ship can land."},

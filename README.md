@@ -44,14 +44,13 @@ Ninguna clave se guarda en el repositorio. Se leen al compilar:
 
 - **En tu ordenador:** copia `.env.example` como `.env.local` y rellénalo.
 - **En GitHub:** Settings > Secrets and variables > Actions, con estos nombres:
-  `PRIVATE_PASSWORD`, `GOOGLE_CALENDAR_API_KEY`, `GOOGLE_CALENDAR_ID`
-  y `OPENWEATHERMAP_API_KEY`.
+  `PRIVATE_PASSWORD`, `GOOGLE_CALENDAR_API_KEY` y `GOOGLE_CALENDAR_ID`.
 
 Los datos de la zona privada se cifran con `PRIVATE_PASSWORD` (`scripts/vite-plugins.js`)
 y se descifran en el navegador al escribir la contraseña (`src/utils/privateArea.js`).
 Para cambiar la contraseña, cambia la variable y vuelve a publicar.
 
-Los mapas usan OpenStreetMap y no necesitan clave.
+Los mapas usan OpenStreetMap y el tiempo, Open-Meteo. Ninguno necesita clave.
 
 ## Datos deportivos diarios
 

@@ -3,7 +3,7 @@ import { CALENDAR_CATEGORIES } from '../utils/constants';
 import schedule from '../data/schedule.json';
 import { RACES, formatNumber, isFinished, localEvent, localRace, raceDays } from '../utils/races';
 import { useLanguage } from '../translations/LanguageContext.jsx';
-import { getWeatherForecast, getLocationFromEvent } from '../utils/weatherService';
+import RaceWeather from '../components/RaceWeather';
 
 // Las carreras del calendario salen de los mismos datos que las fichas
 const raceEvents = (language) => [
@@ -14,7 +14,7 @@ const raceEvents = (language) => [
       title: race.title,
       date: race.date,
       category: 'race',
-      location: `${race.place}, ${race.country}`,
+      place: race.coordinates && { ...race.coordinates, name: race.place },
       description: [race.distance && `${formatNumber(race.distance, language, 3)} km`, isFinished(race) ? race.time : null, race.note]
         .filter(Boolean)
         .join(' · '),
@@ -28,6 +28,7 @@ const raceEvents = (language) => [
       race.tentative ? (es ? ' La fecha puede cambiar.' : ' The date is subject to change.') : ''
     }`;
     return raceDays(item).map(({ date, stage, part, parts, km, entry }) => {
+      const where = entry?.weather ?? item.weather;
       const own = entry && { ...localEvent(entry, language), label: es ? entry.label : entry.labelEn };
       const title = own ? `${race.title}: ${own.title}` : stage && [
         `${race.title}: ${es ? 'etapa' : 'stage'} ${stage}`,
@@ -44,7 +45,7 @@ const raceEvents = (language) => [
         label: own?.label ?? (stage && `${es ? 'E' : 'S'}${stage}`),
         date,
         category: 'race',
-        location: race.place,
+        place: where && { lat: where.lat, lng: where.lng, name: where[language] },
         description: about + text,
         link: './next-challenges',
       };
@@ -60,11 +61,6 @@ function Calendar() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedDateEvents, setSelectedDateEvents] = useState([]);
   const [selectedDate, setSelectedDate] = useState(null);
-  // Estado para el pronóstico del tiempo
-  const [weatherData, setWeatherData] = useState(null);
-  const [loadingWeather, setLoadingWeather] = useState(false);
-  const [weatherError, setWeatherError] = useState(null);
-  
   // Obtener las traducciones
   const { t, language } = useLanguage();
   
@@ -73,7 +69,7 @@ function Calendar() {
     () =>
       raceEvents(language).map((event) => {
         const [year, month, day] = event.date.split('-').map(Number);
-        return { ...event, date: new Date(year, month - 1, day) };
+        return { ...event, day: event.date, date: new Date(year, month - 1, day) };
       }),
     [language],
   );
@@ -116,67 +112,9 @@ function Calendar() {
       setSelectedDate(date);
       setSelectedDateEvents(events);
       setIsModalOpen(true);
-      
-      // Resetear el estado del pronóstico al abrir un nuevo modal
-      setWeatherData(null);
-      setWeatherError(null);
-      setLoadingWeather(false);
-      
-      // Buscar si hay eventos de carrera (tipo 'race') para esta fecha
-      const raceEvents = events.filter(event => event.category === 'race');
-      
-      // Si hay eventos de carrera, obtener el pronóstico del tiempo para la primera carrera
-      if (raceEvents.length > 0) {
-        fetchWeatherForEvent(raceEvents[0]);
-      }
-    }
-  };  // Función para obtener el pronóstico del tiempo para un evento
-  const fetchWeatherForEvent = async (event) => {
-    setLoadingWeather(true);
-    setWeatherError(null);
-    
-    try {
-      
-      // Obtener la ubicación a partir del evento
-      const location = getLocationFromEvent(event);
-      
-      if (!location) {
-        console.error('No se pudo determinar la ubicación del evento');
-        setWeatherError(t?.calendar?.weather?.noLocation || "Ubicación no disponible");
-        setLoadingWeather(false);
-        return;
-      }
-      
-      console.log('Ubicación determinada:', location);
-      
-      // Llamar a la API de pronóstico del tiempo
-      const forecast = await getWeatherForecast(location, language || 'es');
-      
-      if (forecast) {
-        console.log('Datos de pronóstico recibidos:', forecast);
-        setWeatherData(forecast);
-      } else {
-        // Hacer un segundo intento con una ubicación alternativa
-        const alternativeLocation = event.title.split(' ')[0]; // Usar la primera palabra del título
-        console.log('Intentando con ubicación alternativa:', alternativeLocation);
-        
-        const alternativeForecast = await getWeatherForecast(alternativeLocation, language || 'es');
-        
-        if (alternativeForecast) {
-          console.log('Datos de pronóstico alternativos recibidos:', alternativeForecast);
-          setWeatherData(alternativeForecast);
-        } else {
-          console.error('No se recibieron datos de pronóstico después de intentos alternativos');
-          setWeatherError(t?.calendar?.weather?.error || "No se pudo cargar el pronóstico");
-        }
-      }
-    } catch (error) {
-      console.error("Error al obtener el pronóstico:", error);
-      setWeatherError(`${t?.calendar?.weather?.error || "No se pudo cargar el pronóstico"}: ${error.message}`);
-    } finally {
-      setLoadingWeather(false);
     }
   };
+
     return (
     <div className="bg-page min-h-screen">      <div className="container mx-auto py-12 px-4">
         <h1 className="text-3xl font-bold text-center mb-8">{t?.calendar?.title || "Calendario de Carreras"}</h1>
@@ -322,54 +260,7 @@ function Calendar() {
                         </div>
                       )}
 
-                      {/* Mostrar pronóstico del tiempo solo para eventos de tipo "race" */}
-                      {event.category === 'race' && (
-                        <div className="mt-4 border-t pt-3 weather-forecast">
-                          <h5 className="font-medium text-sm mb-2">{t?.calendar?.weather?.title || "Pronóstico del tiempo"}</h5>
-                          
-                          {loadingWeather && (
-                            <div className="flex items-center text-muted text-sm">
-                              <div className="inline-block animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-accent mr-2"></div>
-                              <span>{t?.calendar?.weather?.loading || "Cargando pronóstico..."}</span>
-                            </div>
-                          )}
-                          
-                          {weatherError && !loadingWeather && (
-                            <p className="text-sm text-red-500">{weatherError}</p>
-                          )}
-                          
-                          {weatherData && !loadingWeather && !weatherError && (
-                            <div className="bg-accent-tint p-3 rounded-md weather-forecast-content">
-                              <div className="flex items-center mb-2">
-                                <img 
-                                  src={weatherData.iconUrl} 
-                                  alt={weatherData.description} 
-                                  className="w-10 h-10 weather-icon"
-                                />
-                                <div className="ml-2">
-                                  <p className="font-medium">{weatherData.cityName}</p>
-                                  <p className="text-sm text-muted capitalize">{weatherData.description}</p>
-                                </div>
-                              </div>
-                              
-                              <div className="grid grid-cols-3 gap-2 text-sm">
-                                <div>
-                                  <p className="text-muted">{t?.calendar?.weather?.temperature || "Temperatura"}</p>
-                                  <p className="font-medium">{weatherData.temperature} {t?.calendar?.weather?.degrees || "°C"}</p>
-                                </div>
-                                <div>
-                                  <p className="text-muted">{t?.calendar?.weather?.humidity || "Humedad"}</p>
-                                  <p className="font-medium">{weatherData.humidity} {t?.calendar?.weather?.percent || "%"}</p>
-                                </div>
-                                <div>
-                                  <p className="text-muted">{t?.calendar?.weather?.wind || "Viento"}</p>
-                                  <p className="font-medium">{weatherData.windSpeed} {t?.calendar?.weather?.kmh || "km/h"}</p>
-                                </div>
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      )}
+                      {event.place && <RaceWeather place={event.place} date={event.day} />}
                       
                       {event.link && (
                         <div className="mt-3">

@@ -85,19 +85,6 @@ export default {
       rest: 'Rest Day',
       travel: 'Travel',
     },
-    weather: {
-      title: 'Weather Forecast',
-      loading: 'Loading forecast...',
-      error: 'Could not load forecast',
-      temperature: 'Temperature',
-      humidity: 'Humidity',
-      wind: 'Wind',
-      forecast: 'Forecast',
-      noLocation: 'Location not available',
-      degrees: '°C',
-      kmh: 'km/h',
-      percent: '%'
-    },
     weekDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     months: [
       'January', 'February', 'March', 'April', 

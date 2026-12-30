@@ -86,19 +86,6 @@ export default {
       rest: 'Descanso',
       travel: 'Viaje',
     },
-    weather: {
-      title: 'Pronóstico del tiempo',
-      loading: 'Cargando pronóstico...',
-      error: 'No se pudo cargar el pronóstico',
-      temperature: 'Temperatura',
-      humidity: 'Humedad',
-      wind: 'Viento',
-      forecast: 'Previsión',
-      noLocation: 'Ubicación no disponible',
-      degrees: '°C',
-      kmh: 'km/h',
-      percent: '%'
-    },
     weekDays: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
     months: [
       'Enero', 'Febrero', 'Marzo', 'Abril', 
