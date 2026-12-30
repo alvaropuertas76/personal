@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
+import { Link } from './Transitions';
 import Navigation from './Navigation';
 import GoogleAnalytics from './GoogleAnalytics';
 import InstallApp from './InstallApp';
@@ -39,13 +40,14 @@ function Layout() {
       <GoogleAnalytics measurementId={analyticsId} />
 
       {/* Header */}
-      <header className={`sticky top-0 z-50 bg-surface border-b border-line shadow-md transition-all duration-300`}>
+      <header className="site-header sticky top-0 z-50 bg-surface border-b border-line shadow-md">
         <div className="container mx-auto px-4">
           <Navigation />
         </div>
       </header>
 
       {/* Main Content */}
+      <ScrollRestoration />
       <main className="flex-grow">
         <Outlet />
       </main>
@@ -59,7 +61,7 @@ function Layout() {
               <p className="text-soft mb-4">
                 {footer.about}
               </p>
-              <div className="flex space-x-4">
+              <div className="icon-dock flex space-x-4">
                 <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-soft hover:text-white transition">
                   <i className="fab fa-linkedin text-xl"></i>
                 </a>
@@ -78,21 +80,21 @@ function Layout() {
             {/* Column 2: Quick Links */}
             <div>
               <h3 className="text-xl font-bold mb-4">{footer.links}</h3>
-              <ul className="space-y-2">
+              <ul className="focus-list space-y-2">
                 <li>
-                  <a href="/personal/" className="text-soft hover:text-white transition">{t.navigation.home}</a>
+                  <Link to="/" className="text-soft hover:text-white transition">{t.navigation.home}</Link>
                 </li>
                 <li>
-                  <a href="/personal/calendar" className="text-soft hover:text-white transition">{t.navigation.calendar}</a>
+                  <Link to="/calendar" className="text-soft hover:text-white transition">{t.navigation.calendar}</Link>
                 </li>
                 <li>
-                  <a href="/personal/professional" className="text-soft hover:text-white transition">{t.navigation.professionalLife}</a>
+                  <Link to="/professional" className="text-soft hover:text-white transition">{t.navigation.professionalLife}</Link>
                 </li>
                 <li>
-                  <a href="/personal/statistics" className="text-soft hover:text-ink transition">{t.navigation.statistics}</a>
+                  <Link to="/statistics" className="text-soft hover:text-ink transition">{t.navigation.statistics}</Link>
                 </li>
                 <li>
-                  <a href="/personal/next-challenges" className="text-soft hover:text-white transition">{t.navigation.nextChallenges}</a>
+                  <Link to="/next-challenges" className="text-soft hover:text-white transition">{t.navigation.nextChallenges}</Link>
                 </li>
               </ul>
             </div>

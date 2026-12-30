@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link, SHARED } from '../components/Transitions';
 import Lightbox from '../components/Lightbox';
 import MapSection from '../components/MapSection';
 import RaceCover from '../components/RaceCover';
@@ -62,7 +63,7 @@ function RaceDetail() {
 
   return (
     <article>
-      <div className="relative h-72 md:h-96 overflow-hidden">
+      <div style={SHARED} className="relative h-72 md:h-96 overflow-hidden">
         <RaceCover race={race} hero className={race.image ? '' : '[&>*]:hidden'} />
         <div className="absolute inset-0 bg-gradient-to-t from-page via-page/60 to-transparent"></div>
         <div className="absolute inset-x-0 bottom-0 container mx-auto px-4 pb-8">
@@ -143,7 +144,7 @@ function RaceDetail() {
                     ))}
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="focus-list">
                   {race.stages.map((stage) => (
                     <tr key={stage.date} className="border-t border-line whitespace-nowrap">
                       <td className="px-4 py-3">{formatDate(stage.date, language, { day: 'numeric', month: 'short' })}</td>
@@ -161,7 +162,7 @@ function RaceDetail() {
         {gear.length > 0 && (
           <section>
             <h2 className="text-2xl font-bold mb-4">{es ? 'Material' : 'Gear'}</h2>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="focus-list grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {gear.map((item) => (
                 <li key={item.id}>
                   <Link to="/gear" className="block h-full bg-surface rounded-lg p-5 border border-line hover:border-accent transition-colors">
@@ -177,7 +178,7 @@ function RaceDetail() {
         {race.photos && (
           <section>
             <h2 className="text-2xl font-bold mb-4">{es ? 'Fotos' : 'Photos'}</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="focus-list grid grid-cols-1 sm:grid-cols-2 gap-4">
               {race.photos.map((photo) => (
                 <figure key={photo.url} className="bg-surface rounded-lg overflow-hidden">
                   <button type="button" onClick={() => openPhoto(photo.url)} aria-label={`${es ? 'Ampliar' : 'Enlarge'}: ${photo.caption}`} className="block w-full cursor-zoom-in">

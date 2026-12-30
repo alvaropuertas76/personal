@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/Transitions';
 import { SOCIAL_LINKS } from '../utils/constants';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { CERTIFICATIONS, EARLIER_JOBS, EDUCATION, JOBS, LANGUAGES, SKILLS, WRITING } from '../data/career';
@@ -132,7 +132,7 @@ function ProfessionalLife() {
 
         <section>
           <h2 className="text-2xl font-bold mb-6">{text.earlier}</h2>
-          <ol className={`${card} divide-y divide-line`}>
+          <ol className={`focus-list ${card} divide-y divide-line`}>
             {EARLIER_JOBS.map((job) => (
               <li key={job.company} className="py-4 first:pt-0 last:pb-0 md:flex md:justify-between md:gap-6">
                 <div>
@@ -148,7 +148,7 @@ function ProfessionalLife() {
 
         <section>
           <h2 className="text-2xl font-bold mb-6">{text.skills}</h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="focus-list grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {SKILLS.map((group) => (
               <div key={group.name.en} className={card}>
                 <h3 className="font-bold mb-3">{group.name[language]}</h3>

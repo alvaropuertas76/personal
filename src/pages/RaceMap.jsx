@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/Transitions';
 import WorldMap from '../components/WorldMap';
 import RaceTypeIcon from '../components/RaceTypeIcon';
 import { useLanguage } from '../translations/LanguageContext.jsx';
@@ -133,7 +133,7 @@ function RaceMap() {
       <section className="mt-10" aria-live="polite">
         <h2 className="text-2xl font-bold mb-4">{heading} <span className="text-muted text-lg font-normal">({list.length})</span></h2>
         {list.length === 0 && <p className="text-muted">{text.none}</p>}
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="focus-list grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((race) => (
             <li key={race.id}>
               <Link to={`/race/${race.id}`} className="flex items-center gap-3 h-full rounded-lg border border-line bg-surface p-3 hover:border-accent transition-colors">

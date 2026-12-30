@@ -26,7 +26,7 @@ const GLYPHS = {
 function RaceTypeIcon({ type, size = 20 }) {
   return (
     <span
-      className="inline-flex shrink-0 items-center justify-center rounded-full text-black"
+      className="race-icon inline-flex shrink-0 items-center justify-center rounded-full text-black"
       style={{ width: size, height: size, backgroundColor: TYPE_COLORS[type] }}
     >
       <svg viewBox="0 0 24 24" width={size * 0.74} height={size * 0.74} aria-hidden="true">{GLYPHS[type]}</svg>

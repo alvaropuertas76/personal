@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, SharedLink } from '../components/Transitions';
 import MarathonChart from '../components/MarathonChart';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { RACES, formatDate, formatNumber, isFinished, localRace, toSeconds } from '../utils/races';
@@ -72,7 +72,7 @@ function Records() {
   const marks = (title, items) => (
     <div className="bg-surface rounded-lg p-5 md:p-6">
       <h3 className="text-lg font-semibold mb-2">{title}</h3>
-      <ul>
+      <ul className="focus-list">
         {items.map(({ label, value, detail, race }) => (
           <li key={label} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 items-center border-t border-line py-3 first:border-t-0">
             <span>
@@ -135,10 +135,10 @@ function Records() {
 
       <section>
         <h2 className="text-2xl font-bold mb-5">{es ? 'Curiosidades' : 'Trivia'}</h2>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <ul className="focus-list grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {facts.map(([race, label, value, detail]) => (
             <li key={label}>
-              <Link to={`/race/${race.id}`} className="group relative flex flex-col justify-end h-64 rounded-lg overflow-hidden p-5">
+              <SharedLink to={`/race/${race.id}`} className="group relative flex flex-col justify-end h-64 rounded-lg overflow-hidden p-5">
                 {race.image && (
                   <img
                     src={race.image}
@@ -153,7 +153,7 @@ function Records() {
                 <span className="relative text-3xl font-extrabold text-white mt-1">{value}</span>
                 <span className="relative text-sm text-white">{detail}</span>
                 <span className="relative text-sm text-white font-medium mt-2 underline underline-offset-4">{name(race)}, {year(race)}</span>
-              </Link>
+              </SharedLink>
             </li>
           ))}
         </ul>

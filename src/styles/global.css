@@ -151,11 +151,6 @@ textarea {
   box-shadow: 0 0 15px rgba(255, 122, 69, 0.6);
 }
 
-/* Smooth scrolling for the entire page */
-html {
-  scroll-behavior: smooth;
-}
-
 /* Better focus styles for accessibility */
 a:focus, button:focus {
   outline: 2px solid rgba(255, 122, 69, 0.6);

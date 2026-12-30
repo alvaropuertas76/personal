@@ -75,7 +75,7 @@ function ExpectedSplits({ race, start, now }) {
             <th className="py-2 pl-4 font-medium text-right align-bottom">{es ? `Hora en ${city}` : `Time in ${city}`}</th>
           </tr>
         </thead>
-        <tbody className="tabular-nums">
+        <tbody className="focus-list tabular-nums">
           {rows.map((point) => (
             <tr key={point} className={`border-t border-line ${point === next && running ? 'bg-accent-tint' : ''}`}>
               <td className="py-3 text-ink">{point ? name(point) : es ? 'Salida' : 'Start'}</td>

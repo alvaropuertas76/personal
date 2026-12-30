@@ -6,6 +6,12 @@ import { useLanguage } from '../../translations/LanguageContext.jsx';
 // Para actualizarlo basta con sustituir public/mi-vida-deportiva.html
 const DASHBOARD_URL = `${import.meta.env.BASE_URL}mi-vida-deportiva.html`;
 
+// Los mismos efectos que el resto de la web (styles/effects.css). Se añaden al cargar para no perderlos al sustituir el archivo
+const EFFECTS = `@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+main button{transition:scale .2s ease-out}main button:hover{scale:1.08}
+#kpi>*,#races>*,#places>*,#rec>*,#ytab tbody>tr>*{transition:filter .25s ease .1s,opacity .25s ease .1s}
+:is(#kpi,#races,#places,#rec):has(>:hover)>:not(:hover),#ytab tbody:has(>tr:hover)>tr:not(:hover)>*{filter:blur(2.5px);opacity:.55}}`;
+
 function Statistics() {
   const { t, language } = useLanguage();
   const { hash } = useLocation();
@@ -27,6 +33,10 @@ function Statistics() {
     const content = doc?.querySelector('main');
     const slides = doc?.getElementById('show');
     if (!content || !slides) return;
+
+    const style = doc.createElement('style');
+    style.textContent = EFFECTS;
+    doc.head.append(style);
 
     // La página crece con su contenido, sin doble barra de scroll
     const resize = new ResizeObserver(() => setHeight(content.offsetHeight));

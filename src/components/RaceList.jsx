@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router-dom';
+import { Link, SharedBox } from './Transitions';
 import RaceCover from './RaceCover';
+import { crossfade } from '../utils/crossfade';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { RACES, TYPE_LABELS, formatDate, formatNumber, isFinished, localRace, toSeconds } from '../utils/races';
 
@@ -70,7 +71,7 @@ function RaceList({ category, title, intro }) {
         </label>
         <label className="text-sm text-soft">
           {text.year}
-          <select id="race-year" className={`${field} mt-1 text-base`} value={year} onChange={(e) => setYear(e.target.value)}>
+          <select id="race-year" className={`${field} mt-1 text-base`} value={year} onChange={(e) => { const { value } = e.target; crossfade(() => setYear(value)); }}>
             <option value="">{text.allYears}</option>
             {years.map((value) => <option key={value}>{value}</option>)}
           </select>
@@ -78,7 +79,7 @@ function RaceList({ category, title, intro }) {
         {types.length > 1 && (
           <label className="text-sm text-soft">
             {text.type}
-            <select id="race-type" className={`${field} mt-1 text-base`} value={type} onChange={(e) => setType(e.target.value)}>
+            <select id="race-type" className={`${field} mt-1 text-base`} value={type} onChange={(e) => { const { value } = e.target; crossfade(() => setType(value)); }}>
               <option value="">{text.allTypes}</option>
               {types.map((value) => <option key={value} value={value}>{typeLabel(value)}</option>)}
             </select>
@@ -86,7 +87,7 @@ function RaceList({ category, title, intro }) {
         )}
         <label className="text-sm text-soft">
           {text.sort}
-          <select id="race-sort" className={`${field} mt-1 text-base`} value={sort} onChange={(e) => setSort(e.target.value)}>
+          <select id="race-sort" className={`${field} mt-1 text-base`} value={sort} onChange={(e) => { const { value } = e.target; crossfade(() => setSort(value)); }}>
             {Object.keys(SORTS).map((key) => <option key={key} value={key}>{text[key]}</option>)}
           </select>
         </label>
@@ -97,14 +98,14 @@ function RaceList({ category, title, intro }) {
         {shown.some((race) => !isFinished(race)) && ` · ${shown.filter((race) => !isFinished(race)).length} DNF`}
       </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="focus-list grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {shown.map((race) => {
           const distance = race.distance ? `${formatNumber(race.distance, language, 1)} km` : typeLabel(race.type);
           return (
             <Link key={race.id} to={`/race/${race.id}`} className="bg-surface rounded-lg overflow-hidden race-card flex flex-col">
-              <div className="h-52">
+              <SharedBox to={`/race/${race.id}`} className="h-52 overflow-hidden">
                 <RaceCover race={race} distance={distance} />
-              </div>
+              </SharedBox>
               <div className="p-5 flex flex-col flex-grow">
                 <h2 className="text-xl font-bold">
                   {race.title}
@@ -126,7 +127,7 @@ function RaceList({ category, title, intro }) {
       {shown.length === 0 && (
         <div className="text-center py-12">
           <p className="text-muted text-lg mb-4">{text.none}</p>
-          <button className="px-4 py-2 bg-accent-strong text-white rounded-md hover:bg-accent transition-colors" onClick={reset}>
+          <button className="px-4 py-2 bg-accent-strong text-white rounded-md hover:bg-accent transition-colors" onClick={() => crossfade(reset)}>
             {text.reset}
           </button>
         </div>

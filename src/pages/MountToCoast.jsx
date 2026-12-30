@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/Transitions';
 import { CODE, DISCOUNT, MODELS, PRICES_DATE, REVIEW, storeLink } from '../data/mountToCoast';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { useGear } from '../utils/gear';
@@ -126,7 +126,7 @@ function MountToCoast() {
 
       <section className="mt-12">
         <h2 className="text-2xl font-bold mb-4">{text.trail}</h2>
-        <ul className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <ul className="focus-list grid grid-cols-1 md:grid-cols-3 gap-5">
           {trail.map((model) => (
             <li key={model.id} className="flex flex-col rounded-lg bg-surface overflow-hidden">
               {photo(model, '')}

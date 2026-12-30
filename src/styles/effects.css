@@ -1,0 +1,100 @@
+/* Efectos de presentación: fundido, elemento compartido, aumento y desenfoque */
+
+/* 1. Fundido al cambiar de página o de pestaña */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+  animation-timing-function: ease-in-out;
+}
+
+/* La cabecera no parpadea y queda por encima de la foto que viaja */
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  z-index: 10;
+}
+
+/* 2. La tarjeta de una carrera se transforma en la cabecera de su ficha */
+::view-transition-group(race-cover) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  overflow: clip;
+  border-radius: 0.5rem;
+}
+
+::view-transition-old(race-cover),
+::view-transition-new(race-cover) {
+  animation-duration: 0.45s;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 3 y 4. Solo con ratón: en el móvil no hay puntero que se ponga encima */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* 3. Aumento de botones e iconos. En el menú y las redes, los vecinos crecen un poco */
+  #root .nav-dock > *,
+  #root .nav-dock > .dropdown > button,
+  #root .icon-dock > *,
+  #root main button:not(.w-full),
+  #root main a[class*='px-'][class*='py-'],
+  #root main a > i,
+  #root main .focus-list i,
+  #root main .race-icon {
+    transition: scale 0.2s ease-out, color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s;
+  }
+
+  #root .nav-dock > a:hover,
+  #root .nav-dock > .dropdown:hover > button {
+    scale: 1.14;
+  }
+
+  #root .nav-dock > :hover + a,
+  #root .nav-dock > a:has(+ :hover),
+  #root .nav-dock > :hover + .dropdown > button,
+  #root .nav-dock > .dropdown:has(+ :hover) > button {
+    scale: 1.05;
+  }
+
+  #root .icon-dock > :hover {
+    scale: 1.6;
+  }
+
+  #root .icon-dock > :hover + *,
+  #root .icon-dock > :has(+ :hover) {
+    scale: 1.25;
+  }
+
+  #root main button:not(.w-full):not(:disabled):hover,
+  #root main a[class*='px-'][class*='py-']:hover {
+    scale: 1.08;
+  }
+
+  #root main a:hover > i,
+  #root main .focus-list > :hover i[class*='fa'],
+  #root main a:hover > .race-icon {
+    scale: 1.25;
+  }
+
+  /* 4. Al señalar un elemento de una lista, el resto se desenfoca */
+  #root .focus-list > *,
+  #root tbody.focus-list > tr > td {
+    transition: filter 0.25s ease 0.1s, opacity 0.25s ease 0.1s, transform 0.3s, box-shadow 0.3s, border-color 0.15s, color 0.15s, background-color 0.15s;
+  }
+
+  .focus-list:not(tbody):has(> :hover) > :not(:hover),
+  tbody.focus-list:has(> tr:hover) > tr:not(:hover) > td {
+    filter: blur(2.5px);
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

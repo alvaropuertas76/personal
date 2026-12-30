@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { SharedLink } from './Transitions';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { RACES, formatDate, formatNumber, isFinished, localRace } from '../utils/races';
 
@@ -30,10 +30,10 @@ function OnThisDay() {
         <h2 className="text-3xl font-bold text-center mb-8">
           {exact.length ? (es ? 'Un día como hoy' : 'On this day') : es ? 'Por estas fechas, otros años' : 'Around this time in other years'}
         </h2>
-        <ul className={`grid grid-cols-1 gap-5 mx-auto ${['max-w-md', 'sm:grid-cols-2 max-w-3xl', 'sm:grid-cols-2 lg:grid-cols-3'][shown.length - 1]}`}>
+        <ul className={`focus-list grid grid-cols-1 gap-5 mx-auto ${['max-w-md', 'sm:grid-cols-2 max-w-3xl', 'sm:grid-cols-2 lg:grid-cols-3'][shown.length - 1]}`}>
           {shown.map(({ race }) => (
             <li key={race.id}>
-              <Link to={`/race/${race.id}`} className="group relative flex flex-col justify-end h-72 rounded-lg overflow-hidden p-5 bg-surface">
+              <SharedLink to={`/race/${race.id}`} className="group relative flex flex-col justify-end h-72 rounded-lg overflow-hidden p-5 bg-surface">
                 {race.image && (
                   <img src={race.image} alt="" loading="lazy" style={{ objectPosition: `50% ${race.imagePosition ?? 50}%` }} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 )}
@@ -45,7 +45,7 @@ function OnThisDay() {
                     {[race.distance && `${formatNumber(race.distance, language, 3)} km`, isFinished(race) ? race.time : es ? 'No terminada' : 'Did not finish'].filter(Boolean).join(' · ')}
                   </span>
                 </span>
-              </Link>
+              </SharedLink>
             </li>
           ))}
         </ul>

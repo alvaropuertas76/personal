@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link, SHARED } from '../components/Transitions';
 import Lightbox from '../components/Lightbox';
 import MapSection from '../components/MapSection';
 import { DREAM_RACES } from '../data/dreamRaces';
@@ -28,7 +29,7 @@ function DreamRace() {
 
   return (
     <article>
-      <div className="relative h-80 md:h-[28rem] overflow-hidden">
+      <div style={SHARED} className="relative h-80 md:h-[28rem] overflow-hidden">
         <img src={cover.url} alt="" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-page via-page/60 to-transparent"></div>
         <div className="absolute inset-x-0 bottom-0 container mx-auto px-4 pb-8">
@@ -84,7 +85,7 @@ function DreamRace() {
 
         <section>
           <h2 className="text-2xl font-bold mb-4">{es ? 'El escenario' : 'The setting'}</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="focus-list grid grid-cols-1 md:grid-cols-3 gap-4">
             {race.photos.map((photo, index) => (
               <figure key={photo.url} className="bg-surface rounded-lg overflow-hidden">
                 <button type="button" onClick={() => setOpened(index)} aria-label={`${es ? 'Ampliar' : 'Enlarge'}: ${photo[language]}`} className="block w-full cursor-zoom-in">

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../components/Transitions';
 import SupportForm from '../components/SupportForm';
 import { SUPPORT_DAYS, SUPPORT_RACE } from '../data/supportMessages';
 import { useLanguage } from '../translations/LanguageContext.jsx';

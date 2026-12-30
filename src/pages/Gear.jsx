@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/Transitions';
 import PropTypes from 'prop-types';
+import { crossfade } from '../utils/crossfade';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { formatDate, formatNumber, localRace } from '../utils/races';
 import { gearText, inUse, racesWith, reachedLimit, useGear } from '../utils/gear';
@@ -147,7 +148,7 @@ function Gear() {
                 key={name}
                 type="button"
                 aria-pressed={filter === name}
-                onClick={() => setFilter(name)}
+                onClick={() => crossfade(() => setFilter(name))}
                 className={`px-3 py-1.5 rounded-full border text-sm transition-colors ${filter === name ? 'border-accent bg-accent-tint text-ink' : 'border-line text-muted hover:text-ink'}`}
               >
                 {text.filters[name]} ({lists[name].length})
@@ -155,12 +156,12 @@ function Gear() {
             ))}
           </div>
         </div>
-        <ul className={grid}>{lists[filter].map(card)}</ul>
+        <ul className={`focus-list ${grid}`}>{lists[filter].map(card)}</ul>
       </section>
 
       <section>
         <h2 className="text-2xl font-bold mb-6">{text.brands}</h2>
-        <ul className="bg-surface rounded-lg p-5 space-y-3">
+        <ul className="focus-list bg-surface rounded-lg p-5 space-y-3">
           {brands.map(([brand, km]) => (
             <li key={brand} className="grid grid-cols-[7.5rem_minmax(0,1fr)_4rem] items-center gap-3 text-sm">
               <span className="text-soft">{brand}</span>
@@ -174,7 +175,7 @@ function Gear() {
       {others.map(([type, list]) => (
         <section key={type}>
           <h2 className="text-2xl font-bold mb-6">{text.others[type]}</h2>
-          <ul className={grid}>{list.map(card)}</ul>
+          <ul className={`focus-list ${grid}`}>{list.map(card)}</ul>
         </section>
       ))}
 

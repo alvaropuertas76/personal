@@ -57,7 +57,7 @@ function TrainingPlan() {
   );
 
   return (
-    <div className="space-y-8 animate-fade-in">
+    <div className="space-y-8">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {targets.map(([label, done, plan]) => (
           <div key={label} className="bg-surface rounded-lg p-6">

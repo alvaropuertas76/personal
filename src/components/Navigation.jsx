@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link, NavLink } from './Transitions';
 import { NAV_LINKS } from '../utils/constants';
 import LanguageSelector from './LanguageSelector';
 import { useLanguage } from '../translations/LanguageContext.jsx';
@@ -35,7 +36,7 @@ function Navigation() {
     <nav className={`py-4 transition-all duration-300 ${isScrolled ? 'py-2' : 'py-4'}`}>
       <div className="flex items-center justify-between">        {/* Logo */}
         <div className="flex items-center space-x-4">
-          <Link to="//" className="flex items-center">            <img 
+          <Link to="/" className="flex items-center">            <img 
               src="./assets/images/firma-clara.png" 
               alt="Álvaro Puertas Puñal" 
               className="w-10 h-10 rounded-full object-cover border-2 border-accent"
@@ -43,7 +44,7 @@ function Navigation() {
             <span className="ml-2 text-lg font-semibold text-ink whitespace-nowrap hidden sm:block xl:hidden 2xl:block">Álvaro Puertas Puñal</span>
           </Link>
         </div>        {/* Desktop Navigation */}
-        <div className="hidden xl:flex items-center pl-6 space-x-3 2xl:space-x-4 text-[15px] 2xl:text-base whitespace-nowrap">
+        <div className="nav-dock hidden xl:flex items-center pl-6 space-x-3 2xl:space-x-4 text-[15px] 2xl:text-base whitespace-nowrap">
           {NAV_LINKS.map((link, index) => (
             link.children ? (
               <div key={index} className="dropdown relative group">
@@ -54,7 +55,7 @@ function Navigation() {
                   </svg>
                 </button>
                 <div className="dropdown-menu absolute left-0 mt-2 w-56 rounded-lg shadow-lg bg-surface ring-1 ring-black ring-opacity-5 focus:outline-none z-10">
-                  <div className="py-1">
+                  <div className="focus-list py-1">
                     {link.children.map((child, childIndex) => (
                       <NavLink
                         key={childIndex}

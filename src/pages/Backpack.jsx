@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/Transitions';
 import Lightbox from '../components/Lightbox';
 import { EQUIPMENT_SOURCE, GROUPS, MAX_KG, MIN_KCAL, OPTIONAL, REQUIRED } from '../data/equipment';
+import { crossfade } from '../utils/crossfade';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { liveUrl, useLiveData } from '../utils/liveData';
 import { formatNumber } from '../utils/races';
@@ -125,7 +126,7 @@ function Backpack() {
               key={key}
               type="button"
               aria-pressed={filter === key}
-              onClick={() => setFilter(key)}
+              onClick={() => crossfade(() => setFilter(key))}
               className={`px-4 py-2 rounded-full border whitespace-nowrap ${filter === key ? 'bg-accent-strong border-accent-strong text-white' : 'border-line text-soft hover:border-accent'}`}
             >
               {label}
@@ -143,7 +144,7 @@ function Backpack() {
               {group[language]}
               {grams > 0 && <span className="text-lg font-semibold text-muted tabular-nums">{weight(grams)}</span>}
             </h2>
-            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start">{items.map(card)}</ul>
+            <ul className="focus-list grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start">{items.map(card)}</ul>
           </section>
         );
       })}
@@ -151,8 +152,8 @@ function Backpack() {
       <section className="mt-12">
         <h2 className="text-2xl font-bold mb-2">{es ? 'Material opcional' : 'Optional items'}</h2>
         <p className="text-muted mb-4">{es ? 'No hace falta llevarlo, y aconsejan coger lo mínimo.' : 'Not required, and the advice is to keep it to a minimum.'}</p>
-        {chosenExtras.length > 0 && <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start mb-5">{chosenExtras.map(card)}</ul>}
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-2">
+        {chosenExtras.length > 0 && <ul className="focus-list grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start mb-5">{chosenExtras.map(card)}</ul>}
+        <ul className="focus-list grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-2">
           {OPTIONAL.filter((item) => !mine(item).length).map((item) => (
             <li key={item.number}><span className="inline-block w-8 text-muted tabular-nums">{item.number}</span>{item[language]}</li>
           ))}

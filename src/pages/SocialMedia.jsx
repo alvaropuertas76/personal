@@ -108,7 +108,7 @@ function SocialMedia() {
           </span>
         </a>
 
-        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+        <ul className="focus-list grid grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
           {others.slice(0, 8).map((post) => (
             <li key={post.id}>
               <a
@@ -133,7 +133,7 @@ function SocialMedia() {
 
       <section className="mt-16">
         <h2 className="text-2xl font-bold mb-6">{es ? 'También estoy en' : 'You can also find me on'}</h2>
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <ul className="focus-list grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {NETWORKS.map((network) => (
             <li key={network.name}>
               <a

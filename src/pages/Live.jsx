@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/Transitions';
 import AddToCalendar from '../components/AddToCalendar';
 import ExpectedSplits from '../components/ExpectedSplits';
 import { useLanguage } from '../translations/LanguageContext.jsx';

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../components/Transitions';
 import CarouselHero from '../components/CarouselHero';
 import LiveBanner from '../components/LiveBanner';
 import OnThisDay from '../components/OnThisDay';
@@ -82,7 +82,7 @@ function Home() {
       <section className="py-16 bg-page">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">{text.professionalTitle}</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="focus-list grid grid-cols-1 md:grid-cols-3 gap-8">
             {PROFESSIONAL_HIGHLIGHTS.map((highlight, index) => (
               <div 
                 key={index} 
@@ -114,7 +114,7 @@ function Home() {
       <section className="py-16 bg-surface">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">{text.racesTitle}</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="focus-list grid grid-cols-1 md:grid-cols-3 gap-8">
             {RACE_HIGHLIGHTS.map((highlight, index) => (
               <div 
                 key={index} 

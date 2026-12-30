@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './Transitions';
 import { HERO_IMAGES } from '../utils/constants';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 

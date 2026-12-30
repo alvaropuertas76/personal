@@ -1,4 +1,5 @@
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import { Link, SharedLink } from '../components/Transitions';
 import AddToCalendar from '../components/AddToCalendar';
 import TrainingPlan from '../components/TrainingPlan';
 import { DREAM_RACES } from '../data/dreamRaces';
@@ -51,7 +52,7 @@ function NextChallenges() {
             className={`py-4 border-b-2 font-medium whitespace-nowrap ${
               tab === key ? 'border-accent text-accent-soft' : 'border-transparent text-muted hover:text-ink'
             }`}
-            onClick={() => setParams(key === 'schedule' ? {} : { tab: key }, { replace: true })}
+            onClick={() => setParams(key === 'schedule' ? {} : { tab: key }, { replace: true, viewTransition: true })}
           >
             {label}
           </button>
@@ -59,7 +60,7 @@ function NextChallenges() {
       </div>
 
       {tab === 'schedule' && (
-        <div className="space-y-12 animate-fade-in">
+        <div className="space-y-12">
           <div className="-mb-4 flex flex-wrap items-start gap-x-10 gap-y-4">
             <AddToCalendar />
             <Link to="/majors-and-deserts" className="font-medium text-accent-soft underline underline-offset-4">
@@ -69,7 +70,7 @@ function NextChallenges() {
           {YEARS.map((year) => (
           <section key={year}>
           <h2 className="text-2xl font-bold mb-5">{year}</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="focus-list grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {schedule.races.filter((race) => race.start.startsWith(year)).map((race) => localEvent(race, language)).map((race) => (
             <article key={race.title} className={`rounded-lg p-6 flex flex-col ${race.goal ? 'bg-accent-strong text-white' : 'bg-surface'}`}>
               <p className={`text-sm font-semibold ${race.goal ? 'text-white' : 'text-accent-soft'}`}>
@@ -106,9 +107,9 @@ function NextChallenges() {
       {tab === 'training' && <TrainingPlan />}
 
       {tab === 'wishlist' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in">
+        <div className="focus-list grid grid-cols-1 md:grid-cols-2 gap-6">
           {DREAM_RACES.map((race, index) => (
-            <Link
+            <SharedLink
               key={race.id}
               to={`/dream-race/${race.id}`}
               className={`group relative h-80 rounded-lg overflow-hidden flex items-end ${index === 0 ? 'md:col-span-2' : ''}`}
@@ -126,7 +127,7 @@ function NextChallenges() {
                 <span className="block mt-2 max-w-xl">{race.summary[language]}</span>
                 <span className="block mt-3 font-medium underline underline-offset-4">{es ? 'Ver la ficha' : 'See more'}</span>
               </span>
-            </Link>
+            </SharedLink>
           ))}
         </div>
       )}

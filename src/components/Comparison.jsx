@@ -139,7 +139,7 @@ function Comparison({ rows, goal, previous, updated }) {
               <th className="py-2 pl-3 text-right font-medium">{years.now}</th>
             </tr>
           </thead>
-          <tbody className="tabular-nums">
+          <tbody className="focus-list tabular-nums">
             {table.map(([name, a, b]) => (
               <tr key={name} className="border-t border-line">
                 <th scope="row" className="py-3 text-left font-normal">{name}</th>

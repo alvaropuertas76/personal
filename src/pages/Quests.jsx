@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../components/Transitions';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { formatDate, toSeconds } from '../utils/races';
 import { DESERTS, MAJORS } from '../utils/quests';
@@ -69,7 +69,7 @@ function Quests() {
         <div className="flex gap-1.5 mt-5 mb-6" aria-hidden="true">
           {items.map((item) => <span key={item.key} className={`h-2 flex-1 rounded-full ${item.done.length ? 'bg-accent' : 'bg-raised'}`} />)}
         </div>
-        <ul className={`grid grid-cols-1 sm:grid-cols-2 gap-4 ${columns}`}>{items.map(card)}</ul>
+        <ul className={`focus-list grid grid-cols-1 sm:grid-cols-2 gap-4 ${columns}`}>{items.map(card)}</ul>
       </section>
     );
   };

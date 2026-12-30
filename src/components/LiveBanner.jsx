@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from './Transitions';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { currentTime, liveRaces } from '../utils/live';
 import { localEvent } from '../utils/races';

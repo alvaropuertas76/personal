@@ -1,5 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './Transitions';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { formatDate, localRace, toSeconds } from '../utils/races';
 

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../components/Transitions';
 import Comparison from '../components/Comparison';
 import WeeklyKm from '../components/WeeklyKm';
 import { metresOf, sportOf } from '../../scripts/datos-lib.js';
@@ -160,7 +160,7 @@ function NextGoal() {
               <h2 className="text-2xl font-bold mb-1">{es ? 'Tiradas largas' : 'Long runs'}</h2>
               <p className="text-muted mb-5">{es ? 'De 20 km en adelante.' : '20 km or more.'}</p>
               {longRuns.length ? (
-                <ul className="bg-surface rounded-lg divide-y divide-line">
+                <ul className="focus-list bg-surface rounded-lg divide-y divide-line">
                   {longRuns.map((row) => (
                     <li key={row[0]} className="px-5 py-3 grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[12rem_minmax(0,1fr)_auto] gap-x-4 items-center">
                       <span className="text-soft">{formatDate(row[1], language, { day: 'numeric', month: 'long' })}{raceOn(row[1])}</span>
@@ -180,7 +180,7 @@ function NextGoal() {
             {ON_THE_WAY.length > 0 && (
               <section>
                 <h2 className="text-2xl font-bold mb-5">{es ? 'Paradas en el camino' : 'Stops along the way'}</h2>
-                <ul className="space-y-4">
+                <ul className="focus-list space-y-4">
                   {ON_THE_WAY.map((item) => localEvent(item, language)).map((item) => (
                     <li key={item.start} className="bg-surface rounded-lg p-5">
                       <strong className="block text-xl text-ink">{item.title}</strong>
