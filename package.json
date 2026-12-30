@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "homepage": "https://alvaropuertas76.github.io/personal",
+  "homepage": "https://alvaropuertas76.com",
   "scripts": {
     "dev": "vite",
     "build": "vite build && node build-utils.js",

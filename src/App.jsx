@@ -64,7 +64,7 @@ const router = createBrowserRouter(createRoutesFromElements(
     <Route path="private/calendar" element={<PrivateCalendar />} />
     <Route path="*" element={<NotFound />} />
   </Route>
-), { basename: '/personal/' });
+));
 
 function App() {
   return (

@@ -1,7 +1,7 @@
 // Permite abrir la web sin conexión con lo último que se haya visto.
 // Con conexión, las páginas y los datos se piden siempre a la red, así que
 // un despliegue nuevo se ve al momento.
-const BASE = '/personal/';
+const BASE = '/';
 const DATA = 'https://raw.githubusercontent.com/alvaropuertas76/personal/datos/';
 const LIMITS = { pages: 60, code: 40, images: 150, data: 40 }; // máximo de elementos guardados
 

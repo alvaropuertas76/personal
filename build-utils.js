@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import process from 'node:process';
 import { build } from 'esbuild';
 
-const SITE_URL = 'https://alvaropuertas76.github.io/personal';
+const SITE_URL = 'https://alvaropuertas76.com';
 const dist = join(process.cwd(), 'dist');
 
 copyFileSync(join(dist, 'index.html'), join(dist, '200.html'));

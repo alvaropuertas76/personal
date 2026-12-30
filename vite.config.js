@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => {
       privateConfig(env),
       sportSummary(resolve(__dirname, 'public/mi-vida-deportiva.html')),
     ],
-    base: '/personal/',
+    base: '/',
     build: {
       rollupOptions: {
         input: {

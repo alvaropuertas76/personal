@@ -2,7 +2,7 @@ import schedule from '../data/schedule.json';
 import { localEvent } from './races';
 
 // Citas de calendario de las próximas carreras. build-utils.js escribe los ficheros .ics.
-export const SITE_URL = 'https://alvaropuertas76.github.io/personal';
+export const SITE_URL = 'https://alvaropuertas76.com';
 
 const day = (iso, extra = 0) => {
   const date = new Date(`${iso}T12:00:00Z`);
@@ -66,6 +66,7 @@ const icsFile = (races, language) => {
     const type = allDay ? ';VALUE=DATE' : '';
     return [
       'BEGIN:VEVENT',
+      // El identificador conserva el dominio antiguo para no duplicar las carreras ya añadidas
       `UID:${raceSlug(race)}@alvaropuertas76.github.io`,
       `DTSTAMP:${new Date().toISOString().slice(0, 10).replace(/-/g, '')}T000000Z`,
       `DTSTART${type}:${start}`,

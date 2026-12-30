@@ -42,10 +42,10 @@ try {
   const indexPath = join(process.cwd(), 'dist', 'index.html');
   const indexContent = readFileSync(indexPath, 'utf8');
   
-  if (indexContent.includes('="/personal/')) {
-    console.log(`${colors.green}✓ Las rutas en index.html tienen la base "/personal/" correcta${colors.reset}`);
+  if (indexContent.includes('<base href="/"')) {
+    console.log(`${colors.green}✓ Las rutas en index.html tienen la base "/" correcta${colors.reset}`);
   } else {
-    console.log(`${colors.red}✗ Las rutas en index.html NO tienen la base "/personal/" correcta${colors.reset}`);
+    console.log(`${colors.red}✗ Las rutas en index.html NO tienen la base "/" correcta${colors.reset}`);
     throw new Error('Configuración de base incorrecta en index.html');
   }
   
