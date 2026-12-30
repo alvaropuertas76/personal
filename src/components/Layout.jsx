@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
-import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { Link } from './Transitions';
 import Navigation from './Navigation';
 import GoogleAnalytics from './GoogleAnalytics';
 import InstallApp from './InstallApp';
+import ScrollToTop from './ScrollToTop';
 import { SOCIAL_LINKS } from '../utils/constants';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { pageTitle } from '../utils/pageMeta';
@@ -47,7 +48,7 @@ function Layout() {
       </header>
 
       {/* Main Content */}
-      <ScrollRestoration />
+      <ScrollToTop />
       <main className="flex-grow">
         <Outlet />
       </main>
