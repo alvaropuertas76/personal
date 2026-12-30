@@ -43,7 +43,9 @@ export const NAV_LINKS = [
     name: "Other hobbies",
     key: "hobbies",
     children: [
-      { name: "Astronomy", path: "/astronomy", key: "astronomy" }
+      { name: "Astronomy", path: "/astronomy", key: "astronomy", icon: true },
+      { name: "Motorcycling", path: "/motorcycling", key: "motorcycling", icon: true },
+      { name: "Travel", path: "/travel", key: "travel", icon: true }
     ]
   },
   { name: "Mount to Coast", path: "/mount-to-coast", key: "mountToCoast" },

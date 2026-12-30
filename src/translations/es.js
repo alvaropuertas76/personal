@@ -31,6 +31,8 @@ export default {
   // Redes Sociales
   // Categorías
   categories: {
+    motorcycling: 'Motociclismo',
+    travel: 'Viajes',
     astronomy: 'Astronomía',
     marathons: 'Maratones',
     ultramarathons: 'Ultramaratones',

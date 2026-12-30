@@ -30,6 +30,8 @@ const PAGES = {
   '/supporter-zone': { es: ['Zona de Soporte', 'Los mensajes de ánimo que me han ayudado a llegar a la meta.'], en: ['Supporter Zone', 'The messages of encouragement that helped me reach the finish line.'] },
   '/press': { es: ['Prensa y radio', 'Entrevistas, reportajes y artículos sobre mis carreras.'], en: ['Press and radio', 'Interviews, features and articles about my races.'] },
   '/astronomy': { es: ['Astronomía', 'Nebulosas, galaxias y cúmulos fotografiados con un telescopio Seestar S50.'], en: ['Astronomy', 'Nebulae, galaxies and clusters photographed with a Seestar S50 telescope.'] },
+  '/motorcycling': { es: ['Motociclismo', 'Mis años compitiendo en moto.'], en: ['Motorcycling', 'My years racing motorcycles.'] },
+  '/travel': { es: ['Viajes', 'Los países que he visitado y lo que he visto en ellos.'], en: ['Travel', 'The countries I have visited and what I have seen there.'] },
   '/mount-to-coast': { es: ['Embajador de Mount to Coast', 'Un 10 % de descuento en sus zapatillas con mi código ALVARO10.'], en: ['Mount to Coast ambassador', '10% off their running shoes with my code ALVARO10.'] },
   '/social-media': { es: ['Redes sociales', 'Mis últimas publicaciones y dónde seguirme.'], en: ['Social media', 'My latest posts and where to follow me.'] },
 };
@@ -60,7 +62,7 @@ const dreamMeta = (id, language) => {
 export function pageMeta(path, language) {
   const [, section, id] = path.match(/^\/(race|dream-race)\/([^/]+)\/?$/) ?? [];
   if (section) return (section === 'race' ? raceMeta : dreamMeta)(id, language);
-  const page = PAGES[path.startsWith('/astronomy/') ? '/astronomy' : path.replace(/(.)\/$/, '$1')]?.[language];
+  const page = PAGES[path.match(/^\/(astronomy|travel)(?=\/.)/)?.[0] ?? path.replace(/(.)\/$/, '$1')]?.[language];
   return page ? { title: page[0], description: page[1], image: COVER } : null;
 }
 

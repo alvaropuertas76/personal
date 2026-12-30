@@ -30,6 +30,8 @@ export default {
   
   // Categories
   categories: {
+    motorcycling: 'Motorcycling',
+    travel: 'Travel',
     astronomy: 'Astronomy',
     marathons: 'Marathons',
     ultramarathons: 'Ultramarathons',

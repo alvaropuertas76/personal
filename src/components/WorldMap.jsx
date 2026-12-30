@@ -7,24 +7,25 @@ import { MAP_COLORS, MAP_SIZE, RACED, VISITED, countryName, groupPlaces } from '
 const MAX_ZOOM = 60;
 const HOME = { k: 1, x: 0, y: 0 };
 
-const Countries = memo(function Countries({ countries, language, onSelect }) {
+const Countries = memo(function Countries({ countries, language, onSelect, visited, selected }) {
   return countries.map((country) => {
-    const raced = RACED.has(country.code);
+    const raced = !visited && RACED.has(country.code);
+    const active = raced || Boolean(visited?.has(country.code));
     let colors = MAP_COLORS.pending;
     if (raced) colors = MAP_COLORS.raced;
-    else if (VISITED.has(country.code)) colors = MAP_COLORS.visited;
+    else if ((visited ?? VISITED).has(country.code)) colors = MAP_COLORS.visited;
     const name = country.code ? countryName(country.code, language) : country.name;
     return (
       <path
         key={country.code ?? country.name}
         d={country.d}
         data-code={country.code}
-        fill={colors.fill}
+        fill={selected === country.code ? MAP_COLORS.raced.fill : colors.fill}
         stroke={colors.stroke}
         strokeWidth="0.6"
         vectorEffect="non-scaling-stroke"
-        className={raced ? 'cursor-pointer hover:brightness-125' : undefined}
-        onClick={raced ? () => onSelect(country.code) : undefined}
+        className={active ? 'cursor-pointer hover:brightness-125' : undefined}
+        onClick={active ? () => onSelect(country.code) : undefined}
       >
         <title>{name}</title>
       </path>
@@ -32,11 +33,12 @@ const Countries = memo(function Countries({ countries, language, onSelect }) {
   });
 });
 
-Countries.propTypes = { countries: PropTypes.array.isRequired, language: PropTypes.string.isRequired, onSelect: PropTypes.func.isRequired };
+Countries.propTypes = { countries: PropTypes.array.isRequired, language: PropTypes.string.isRequired, onSelect: PropTypes.func.isRequired, visited: PropTypes.instanceOf(Set), selected: PropTypes.string };
 
 const controlClass = 'w-10 h-10 rounded-md bg-surface border border-line text-ink text-xl leading-none hover:border-accent disabled:opacity-40 disabled:hover:border-line';
 
-function WorldMap({ countries, places, focus, language, text, typeNames, onGroup, onCountry }) {
+/** Con `visited` pinta solo esos países, todos del mismo color, y resalta `selected`. Sin él, distingue dónde he competido. */
+function WorldMap({ countries, places, focus, language, text, typeNames, onGroup, onCountry, visited, selected }) {
   const box = useRef(null);
   const view = useRef(HOME);
   const frame = useRef(0);
@@ -180,7 +182,7 @@ function WorldMap({ countries, places, focus, language, text, typeNames, onGroup
     >
       <svg className="absolute inset-0 w-full h-full" viewBox={`0 0 ${width || 1} ${height || 1}`} role="img" aria-label={text.mapLabel}>
         <g transform={`translate(${x} ${y}) scale(${k * base || 1})`}>
-          <Countries countries={countries} language={language} onSelect={onCountry} />
+          <Countries countries={countries} language={language} onSelect={onCountry} visited={visited} selected={selected} />
         </g>
       </svg>
       {groups.map((group) => {
@@ -221,9 +223,11 @@ WorldMap.propTypes = {
   focus: PropTypes.shape({ places: PropTypes.array.isRequired }),
   language: PropTypes.string.isRequired,
   text: PropTypes.object.isRequired,
-  typeNames: PropTypes.object.isRequired,
-  onGroup: PropTypes.func.isRequired,
+  typeNames: PropTypes.object,
+  onGroup: PropTypes.func,
   onCountry: PropTypes.func.isRequired,
+  visited: PropTypes.instanceOf(Set),
+  selected: PropTypes.string,
 };
 
 export default WorldMap;

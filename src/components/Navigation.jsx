@@ -81,8 +81,9 @@ function Navigation() {
                         <NavLink
                           key={one.key}
                           to={one.path}
-                          className={({ isActive }) => `block px-4 py-2 text-sm ${isActive ? 'text-accent-soft font-medium bg-accent-tint' : 'text-soft hover:bg-raised'}`}
+                          className={({ isActive }) => `flex items-center gap-3 px-4 py-2 text-sm ${isActive ? 'text-accent-soft font-medium bg-accent-tint' : 'text-soft hover:bg-raised'}`}
                         >
+                          {one.icon && <NavIcon name={one.key} className="w-5 h-5" />}
                           {child(one)}
                         </NavLink>
                       ))}
@@ -137,8 +138,9 @@ function Navigation() {
                           <NavLink
                             key={one.key}
                             to={one.path}
-                            className={({ isActive }) => `flex items-center min-h-[2.75rem] px-3 rounded-lg ${isActive ? 'bg-accent-tint text-accent-soft font-medium' : 'text-soft'}`}
+                            className={({ isActive }) => `flex items-center gap-3 min-h-[2.75rem] px-3 rounded-lg ${isActive ? 'bg-accent-tint text-accent-soft font-medium' : 'text-soft'}`}
                           >
+                            {one.icon && <NavIcon name={one.key} className="w-5 h-5" />}
                             {child(one)}
                           </NavLink>
                         ))}
