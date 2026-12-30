@@ -1,1 +1,241 @@
-[]
+[
+ {
+  "id": "arizona-nuevo-mexico-2024",
+  "titulo": "Arizona y Nuevo México",
+  "tituloEn": "Arizona and New Mexico",
+  "paises": [
+   "US"
+  ],
+  "fecha": "2024-10",
+  "dias": 8,
+  "resumen": "Cien millas corriendo por el desierto y, después, carretera: radiotelescopios, extraterrestres y arena blanca.",
+  "resumenEn": "A hundred miles of running through the desert and then a road trip: radio telescopes, aliens and white sand.",
+  "texto": "Fuimos a Arizona por la Javelina Jundred, cien millas por el desierto de Sonora. La acabé en 24 horas y 37 minutos.\n\nCon la carrera hecha, cogimos el coche hacia Nuevo México. Paramos en el Very Large Array, el conjunto de radiotelescopios que escucha el cielo en medio de una llanura; en Roswell, la ciudad que vive de los ovnis desde 1947; y en White Sands, un desierto de arena blanca. Volvimos por Las Cruces y Tucson.",
+  "textoEn": "We went to Arizona for the Javelina Jundred, a hundred miles through the Sonoran Desert. I finished in 24 hours and 37 minutes.\n\nWith the race done, we drove to New Mexico. We stopped at the Very Large Array, the radio telescopes that listen to the sky from the middle of a plain; at Roswell, the town that has lived off UFOs since 1947; and at White Sands, a desert of white sand. We came back through Las Cruces and Tucson.",
+  "visto": [
+   {
+    "nombre": "Scottsdale",
+    "nota": "La tienda de Harley-Davidson, nada más aterrizar.",
+    "notaEn": "The Harley-Davidson store, straight off the plane."
+   },
+   {
+    "nombre": "Desierto de Sonora",
+    "nombreEn": "Sonoran Desert",
+    "nota": "Cactus saguaro y la Javelina Jundred.",
+    "notaEn": "Saguaro cacti and the Javelina Jundred."
+   },
+   {
+    "nombre": "Very Large Array",
+    "nota": "27 antenas de 25 metros que trabajan como un solo telescopio.",
+    "notaEn": "27 antennas, 25 metres across, working as a single telescope."
+   },
+   {
+    "nombre": "Roswell",
+    "nota": "El museo OVNI y un pueblo entero lleno de extraterrestres.",
+    "notaEn": "The UFO museum and a whole town full of aliens."
+   },
+   {
+    "nombre": "White Sands",
+    "nota": "Dunas de yeso, blancas como la nieve.",
+    "notaEn": "Gypsum dunes, as white as snow."
+   }
+  ],
+  "carreras": [
+   "javelina-jundred-100-miles-2024"
+  ],
+  "fotos": [
+   {
+    "foto": "arizona-vla.webp",
+    "pie": "Una de las antenas del Very Large Array",
+    "pieEn": "One of the Very Large Array antennas"
+   },
+   {
+    "foto": "arizona-nosotros.webp",
+    "pie": "Nosotros, la tarde antes de la carrera",
+    "pieEn": "The two of us, the evening before the race"
+   },
+   {
+    "foto": "arizona-roswell.webp",
+    "pie": "En Roswell, muy bien acompañados",
+    "pieEn": "In Roswell, in very good company"
+   },
+   {
+    "foto": "arizona-avion.webp",
+    "pie": "Montañas nevadas desde el avión",
+    "pieEn": "Snowy mountains from the plane"
+   },
+   {
+    "foto": "arizona-harley.webp",
+    "pie": "La tienda de Harley-Davidson de Scottsdale",
+    "pieEn": "The Harley-Davidson store in Scottsdale"
+   },
+   {
+    "foto": "arizona-saguaros.webp",
+    "pie": "Cactus saguaro al atardecer",
+    "pieEn": "Saguaro cacti at sunset"
+   },
+   {
+    "foto": "arizona-amanecer.webp",
+    "pie": "El sol sobre el campamento de la Javelina",
+    "pieEn": "The sun over the Javelina camp"
+   },
+   {
+    "foto": "arizona-antena.webp",
+    "pie": "Cada antena mide 25 metros de diámetro",
+    "pieEn": "Each antenna is 25 metres across"
+   },
+   {
+    "foto": "arizona-motel.webp",
+    "pie": "Un motel que acepta reservas de terrícolas",
+    "pieEn": "A motel that takes bookings from earthlings"
+   },
+   {
+    "foto": "arizona-museo.webp",
+    "pie": "El accidente de 1947, según el museo OVNI de Roswell",
+    "pieEn": "The 1947 crash, as told by the Roswell UFO museum"
+   },
+   {
+    "foto": "arizona-platillo.webp",
+    "pie": "Un platillo volante a la salida de Roswell",
+    "pieEn": "A flying saucer just outside Roswell"
+   },
+   {
+    "foto": "arizona-dunas.webp",
+    "pie": "Las dunas blancas de White Sands",
+    "pieEn": "The white dunes of White Sands"
+   },
+   {
+    "foto": "arizona-carretera.webp",
+    "pie": "La carretera que cruza White Sands",
+    "pieEn": "The road through White Sands"
+   }
+  ]
+ },
+ {
+  "id": "egipto-2010",
+  "titulo": "Egipto",
+  "tituloEn": "Egypt",
+  "paises": [
+   "EG"
+  ],
+  "fecha": "2010-04",
+  "dias": 8,
+  "resumen": "El Nilo en barco, de Luxor a Asuán, y después El Cairo y las pirámides.",
+  "resumenEn": "Along the Nile by boat, from Luxor to Aswan, and then Cairo and the pyramids.",
+  "texto": "Empezamos en Luxor y seguimos el Nilo en barco hasta Asuán, parando en los templos de la orilla. Desde allí cruzamos el desierto para ver Abu Simbel.\n\nLos últimos días fueron para El Cairo: las pirámides y la Esfinge, la Ciudadela, las mezquitas y las calles del barrio antiguo. Terminamos en Saqqara, donde está la pirámide más antigua de Egipto.",
+  "textoEn": "We started in Luxor and followed the Nile by boat to Aswan, stopping at the temples along the banks. From there we crossed the desert to see Abu Simbel.\n\nThe last days were for Cairo: the pyramids and the Sphinx, the Citadel, the mosques and the streets of the old quarter. We finished in Saqqara, home to the oldest pyramid in Egypt.",
+  "visto": [
+   {
+    "nombre": "Luxor",
+    "nota": "El templo de noche, Karnak y el templo de Hatshepsut.",
+    "notaEn": "The temple at night, Karnak and the temple of Hatshepsut."
+   },
+   {
+    "nombre": "Edfu y Kom Ombo",
+    "nombreEn": "Edfu and Kom Ombo",
+    "nota": "Dos templos a la orilla del Nilo.",
+    "notaEn": "Two temples on the banks of the Nile."
+   },
+   {
+    "nombre": "Abu Simbel",
+    "nota": "Los cuatro colosos de Ramsés II.",
+    "notaEn": "The four colossi of Ramesses II."
+   },
+   {
+    "nombre": "Asuán",
+    "nombreEn": "Aswan",
+    "nota": "El templo de Filé, la presa y un pueblo nubio.",
+    "notaEn": "The temple of Philae, the dam and a Nubian village."
+   },
+   {
+    "nombre": "Guiza",
+    "nombreEn": "Giza",
+    "nota": "Las pirámides y la Esfinge.",
+    "notaEn": "The pyramids and the Sphinx."
+   },
+   {
+    "nombre": "El Cairo",
+    "nombreEn": "Cairo",
+    "nota": "La Ciudadela, las mezquitas y el barrio antiguo.",
+    "notaEn": "The Citadel, the mosques and the old quarter."
+   },
+   {
+    "nombre": "Saqqara",
+    "nota": "La pirámide escalonada.",
+    "notaEn": "The step pyramid."
+   }
+  ],
+  "fotos": [
+   {
+    "foto": "egipto-esfinge.webp",
+    "pie": "La Esfinge y la pirámide de Kefrén",
+    "pieEn": "The Sphinx and the Pyramid of Khafre"
+   },
+   {
+    "foto": "egipto-nosotros.webp",
+    "pie": "Nosotros en Guiza",
+    "pieEn": "The two of us in Giza"
+   },
+   {
+    "foto": "egipto-broma.webp",
+    "pie": "Las pirámides caben en una mano",
+    "pieEn": "The pyramids fit in one hand"
+   },
+   {
+    "foto": "egipto-luxor.webp",
+    "pie": "El templo de Luxor, de noche",
+    "pieEn": "Luxor Temple at night"
+   },
+   {
+    "foto": "egipto-hatshepsut.webp",
+    "pie": "El templo de Hatshepsut, al pie de la montaña",
+    "pieEn": "The temple of Hatshepsut, at the foot of the mountain"
+   },
+   {
+    "foto": "egipto-hathor.webp",
+    "pie": "La diosa Hathor, con orejas de vaca, en el templo de Hatshepsut",
+    "pieEn": "The goddess Hathor, with a cow's ears, at the temple of Hatshepsut"
+   },
+   {
+    "foto": "egipto-horus.webp",
+    "pie": "El halcón Horus, en el templo de Edfu",
+    "pieEn": "The falcon god Horus, at the temple of Edfu"
+   },
+   {
+    "foto": "egipto-nilo.webp",
+    "pie": "Un velero en el Nilo",
+    "pieEn": "A sailing boat on the Nile"
+   },
+   {
+    "foto": "egipto-kom-ombo.webp",
+    "pie": "El templo de Kom Ombo",
+    "pieEn": "The temple of Kom Ombo"
+   },
+   {
+    "foto": "egipto-abu-simbel.webp",
+    "pie": "Abu Simbel",
+    "pieEn": "Abu Simbel"
+   },
+   {
+    "foto": "egipto-filae.webp",
+    "pie": "El templo de Filé, en su isla",
+    "pieEn": "The temple of Philae, on its island"
+   },
+   {
+    "foto": "egipto-asuan.webp",
+    "pie": "Las dunas llegan hasta el Nilo, en Asuán",
+    "pieEn": "The dunes reach the Nile at Aswan"
+   },
+   {
+    "foto": "egipto-cairo.webp",
+    "pie": "El Cairo antiguo, de noche",
+    "pieEn": "Old Cairo at night"
+   },
+   {
+    "foto": "egipto-saqqara.webp",
+    "pie": "La pirámide escalonada de Saqqara, en obras",
+    "pieEn": "The step pyramid of Saqqara, under restoration"
+   }
+  ]
+ }
+]
