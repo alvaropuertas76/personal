@@ -419,6 +419,24 @@
     "url": "./assets/images/races/badwater-cape-fear-2023-2.webp",
     "caption": "Bald Head Island",
     "portrait": true
+   },
+   {
+    "url": "./assets/images/races/badwater-cape-fear-2023-3.webp",
+    "caption": "Todo listo la noche antes",
+    "portrait": true
+   },
+   {
+    "url": "./assets/images/races/badwater-cape-fear-2023-4.webp",
+    "caption": "Por las carreteras de la isla"
+   },
+   {
+    "url": "./assets/images/races/badwater-cape-fear-2023-5.webp",
+    "caption": "Solo en la playa",
+    "portrait": true
+   },
+   {
+    "url": "./assets/images/races/badwater-cape-fear-2023-6.webp",
+    "caption": "El premio por terminar"
    }
   ],
   "track": true,
