@@ -10,11 +10,27 @@ export default {
     statistics: 'Statistics',
     supporterZone: 'Supporter Zone',
     media: 'Press & Social',
-    mountToCoast: 'Mount to Coast'
+    mountToCoast: 'Mount to Coast',
+    hobbies: 'Other hobbies'
+  },
+
+  // Palabra corta que va debajo de cada icono del menú
+  navShort: {
+    home: 'Home',
+    calendar: 'Calendar',
+    races: 'Races',
+    statistics: 'Stats',
+    nextChallenges: 'Goals',
+    professionalLife: 'Work',
+    media: 'Press',
+    hobbies: 'Hobbies',
+    mountToCoast: 'Mount to Coast',
+    supporterZone: 'Support',
   },
   
   // Categories
   categories: {
+    astronomy: 'Astronomy',
     marathons: 'Marathons',
     ultramarathons: 'Ultramarathons',
     stagedUltramarathons: 'Staged Ultramarathons',
@@ -89,6 +105,8 @@ export default {
   },
     // Common components
   common: {
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
     languageSelector: 'Select language',
     spanish: 'Spanish',
     english: 'English',

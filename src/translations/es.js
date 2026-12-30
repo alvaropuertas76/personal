@@ -10,12 +10,28 @@ export default {
     statistics: 'Estadísticas',
     supporterZone: 'Zona de Soporte',
     media: 'Prensa y Redes',
-    mountToCoast: 'Mount to Coast'
+    mountToCoast: 'Mount to Coast',
+    hobbies: 'Otros hobbies'
+  },
+
+  // Palabra corta que va debajo de cada icono del menú
+  navShort: {
+    home: 'Inicio',
+    calendar: 'Calendario',
+    races: 'Carreras',
+    statistics: 'Datos',
+    nextChallenges: 'Retos',
+    professionalLife: 'Trabajo',
+    media: 'Prensa',
+    hobbies: 'Hobbies',
+    mountToCoast: 'Mount to Coast',
+    supporterZone: 'Soporte',
   },
   
   // Redes Sociales
   // Categorías
   categories: {
+    astronomy: 'Astronomía',
     marathons: 'Maratones',
     ultramarathons: 'Ultramaratones',
     stagedUltramarathons: 'Ultramaratones por Etapas',
@@ -90,6 +106,8 @@ export default {
   },
     // Componentes comunes
   common: {
+    openMenu: 'Abrir menú',
+    closeMenu: 'Cerrar menú',
     languageSelector: 'Seleccionar idioma',
     spanish: 'Español',
     english: 'Inglés',

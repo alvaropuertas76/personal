@@ -39,6 +39,13 @@ export const NAV_LINKS = [
       { name: "Social Media", path: "/social-media", key: "socialMedia" }
     ]
   },
+  {
+    name: "Other hobbies",
+    key: "hobbies",
+    children: [
+      { name: "Astronomy", path: "/astronomy", key: "astronomy" }
+    ]
+  },
   { name: "Mount to Coast", path: "/mount-to-coast", key: "mountToCoast" },
   { name: "Supporter Zone", path: "/supporter-zone", key: "supporterZone" }
 ];

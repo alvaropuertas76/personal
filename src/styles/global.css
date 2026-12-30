@@ -158,20 +158,23 @@ a:focus, button:focus {
 }
 
 /* Style for marking active navigation items */
-.nav-link-active {
-  font-weight: 600;
-  color: #ff7a45;
-  position: relative;
+/* Menú de iconos */
+.dock-item {
+  @apply relative flex flex-col items-center gap-1.5 px-1 pt-1 pb-2 whitespace-nowrap text-xs xl:text-[13px] transition-colors;
 }
 
-.nav-link-active::after {
+.dock-icon {
+  transform-origin: 50% 60%;
+  transition: scale 0.12s ease-out;
+}
+
+.dock-item-active {
+  @apply text-accent-soft;
+}
+
+.dock-item-active::after {
   content: '';
-  position: absolute;
-  bottom: -3px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background-color: #f2571d;
+  @apply absolute bottom-0 w-[5px] h-[5px] rounded-full bg-accent;
 }
 
 /* Custom styling for dropdowns */
@@ -182,7 +185,8 @@ a:focus, button:focus {
   transition: all 0.2s ease-out;
 }
 
-.dropdown:hover .dropdown-menu {
+.dropdown:hover .dropdown-menu,
+.dropdown:has(:focus-visible) .dropdown-menu {
   visibility: visible;
   opacity: 1;
   transform: translateY(0);

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from './Transitions';
 import Flag from './Flag';
+import NavIcon from './NavIcon';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 
 const LANGUAGES = [['es', 'Español'], ['en', 'English']];
@@ -30,7 +31,7 @@ function LanguageSelector() {
   }, [isOpen]);
 
   return (
-    <div className="flex items-center space-x-4">
+    <div className="flex shrink-0 items-center gap-3">
       <div className="relative" ref={menu}>
         <button
           type="button"
@@ -44,7 +45,7 @@ function LanguageSelector() {
         </button>
 
         {isOpen && (
-          <div className="absolute left-0 xl:left-auto xl:right-0 mt-2 w-40 rounded-md border border-line bg-surface py-1 shadow-lg z-50">
+          <div className="absolute bottom-full mb-2 left-0 lg:bottom-auto lg:mb-0 lg:left-auto lg:right-0 mt-2 w-40 rounded-md border border-line bg-surface py-1 shadow-lg z-50">
             {LANGUAGES.map(([code, name]) => (
               <button
                 key={code}
@@ -60,8 +61,9 @@ function LanguageSelector() {
           </div>
         )}
       </div>
-      <Link to="/private" className="text-soft hover:text-accent-soft transition text-sm font-medium">
-        {t?.common?.private || 'Privado'}
+      <Link to="/private" className="flex items-center gap-2 min-h-[2.75rem] px-1 text-soft hover:text-accent-soft transition font-medium" title={t?.common?.private}>
+        <NavIcon name="private" className="w-[22px] h-[22px]" />
+        <span className="lg:sr-only">{t?.common?.private || 'Privado'}</span>
       </Link>
     </div>
   );

@@ -10,6 +10,8 @@ import DreamRace from './pages/DreamRace';
 import Backpack from './pages/Backpack';
 import MountToCoast from './pages/MountToCoast';
 import Press from './pages/Press';
+import Astronomy from './pages/Astronomy';
+import AstroPhoto from './pages/AstroPhoto';
 import Live from './pages/Live';
 import NextGoal from './pages/NextGoal';
 import SupporterZone from './pages/SupporterZone';
@@ -56,6 +58,8 @@ const router = createBrowserRouter(createRoutesFromElements(
     <Route path="backpack" element={<Backpack />} />
     <Route path="mount-to-coast" element={<MountToCoast />} />
     <Route path="press" element={<Press />} />
+    <Route path="astronomy" element={<Astronomy />} />
+    <Route path="astronomy/:id" element={<AstroPhoto />} />
     <Route path="live" element={<Live />} />
     <Route path="dream-race/:id" element={<DreamRace />} />
     <Route path="supporter-zone" element={<SupporterZone />} />

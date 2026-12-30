@@ -34,9 +34,7 @@
 
 /* 3 y 4. Solo con ratón: en el móvil no hay puntero que se ponga encima */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  /* 3. Aumento de botones e iconos. En el menú y las redes, los vecinos crecen un poco */
-  #root .nav-dock > *,
-  #root .nav-dock > .dropdown > button,
+  /* 3. Aumento de botones e iconos. El del menú se calcula en Navigation.jsx */
   #root .icon-dock > *,
   #root main button:not(.w-full),
   #root main a[class*='px-'][class*='py-'],
@@ -44,18 +42,6 @@
   #root main .focus-list i,
   #root main .race-icon {
     transition: scale 0.2s ease-out, color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s;
-  }
-
-  #root .nav-dock > a:hover,
-  #root .nav-dock > .dropdown:hover > button {
-    scale: 1.14;
-  }
-
-  #root .nav-dock > :hover + a,
-  #root .nav-dock > a:has(+ :hover),
-  #root .nav-dock > :hover + .dropdown > button,
-  #root .nav-dock > .dropdown:has(+ :hover) > button {
-    scale: 1.05;
   }
 
   #root .icon-dock > :hover {
