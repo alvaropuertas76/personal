@@ -27,19 +27,21 @@ const raceEvents = (language) => [
     const text = `${race[language].startsWith(race.distance) ? '' : `${race.distance}. `}${race[language]}${
       race.tentative ? (es ? ' La fecha puede cambiar.' : ' The date is subject to change.') : ''
     }`;
-    return raceDays(item).map(({ date, stage, part, parts, km }) => {
-      const title = stage && [
+    return raceDays(item).map(({ date, stage, part, parts, km, entry }) => {
+      const own = entry && { ...localEvent(entry, language), label: es ? entry.label : entry.labelEn };
+      const title = own ? `${race.title}: ${own.title}` : stage && [
         `${race.title}: ${es ? 'etapa' : 'stage'} ${stage}`,
         parts > 1 && (es ? `día ${part} de ${parts}` : `day ${part} of ${parts}`),
       ].filter(Boolean).join(', ');
       const about = [
+        own?.[language].replace(/\.$/, ''),
         km && `${km} km`,
         parts > 1 && (es ? 'La Marcha Larga, la etapa más dura, ocupa dos días' : 'The Long March, the hardest stage, takes two days'),
       ].filter(Boolean).map((sentence) => `${sentence}. `).join('');
       return {
         id: `${item.title}-${date}`,
         title: title || race.title,
-        label: stage && `${es ? 'E' : 'S'}${stage}`,
+        label: own?.label ?? (stage && `${es ? 'E' : 'S'}${stage}`),
         date,
         category: 'race',
         location: race.place,

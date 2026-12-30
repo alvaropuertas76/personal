@@ -44,8 +44,10 @@ export const localEvent = (race, language) =>
 /**
  * Días de una carrera del calendario: [{ date, stage, part, parts, km }]. Las que van por etapas traen en
  * `stages` la etapa de cada día (la larga ocupa dos) y, si se saben, los kilómetros de cada una en `stageKm`.
+ * Si los días no siguen ese orden, `program` los detalla uno a uno: { date, label, title, es } y lo mismo en inglés.
  */
-export const raceDays = ({ start, stages, stageKm }) => {
+export const raceDays = ({ start, stages, stageKm, program }) => {
+  if (program) return program.map((entry) => ({ date: entry.date, entry }));
   if (!stages) return [{ date: start }];
   return stages.map((stage, index) => {
     const date = new Date(`${start}T12:00:00Z`);
