@@ -476,5 +476,147 @@
     "pieEn": "A street in Bergen"
    }
   ]
+ },
+ {
+  "id": "atlanta-cape-fear-2023",
+  "titulo": "Atlanta y Cape Fear",
+  "tituloEn": "Atlanta and Cape Fear",
+  "paises": [
+   "US"
+  ],
+  "fecha": "2023-03",
+  "dias": 9,
+  "resumen": "Cincuenta millas en una isla casi sin coches y después Atlanta, entre la Coca-Cola y la NBA.",
+  "resumenEn": "Fifty miles on an island with hardly any cars and then Atlanta, from Coca-Cola to the NBA.",
+  "texto": "El viaje empezó en Carolina del Norte por la Badwater Cape Fear. Pasamos primero por Wilmington, con sus mansiones y un acorazado de la Segunda Guerra Mundial junto al río, y de allí fuimos en ferry a Bald Head Island. En esa isla corrí las cincuenta millas, por la playa y por carretera, en 8 horas y 44 minutos.\n\nLos últimos días fueron para Atlanta: el museo de la Coca-Cola, el parque olímpico, el barrio de Martin Luther King, el acuario y un partido de la NBA.",
+  "textoEn": "The trip began in North Carolina, for the Badwater Cape Fear. First we stopped in Wilmington, with its mansions and a Second World War battleship by the river, and from there we took the ferry to Bald Head Island. That is where I ran the fifty miles, along the beach and on the road, in 8 hours and 44 minutes.\n\nThe last days were for Atlanta: the Coca-Cola museum, the Olympic park, Martin Luther King's neighbourhood, the aquarium and an NBA game.",
+  "visto": [
+   {
+    "nombre": "Wilmington",
+    "nota": "El paseo del río, las mansiones y el acorazado North Carolina.",
+    "notaEn": "The riverwalk, the mansions and the battleship North Carolina."
+   },
+   {
+    "nombre": "Bald Head Island",
+    "nota": "Playa, carritos de golf y la Badwater Cape Fear.",
+    "notaEn": "Beach, golf carts and the Badwater Cape Fear."
+   },
+   {
+    "nombre": "World of Coca-Cola",
+    "nota": "El museo de la bebida que nació en Atlanta.",
+    "notaEn": "The museum of the drink that was born in Atlanta."
+   },
+   {
+    "nombre": "Parque Olímpico del Centenario",
+    "nombreEn": "Centennial Olympic Park",
+    "nota": "Los anillos de los Juegos de 1996.",
+    "notaEn": "The rings from the 1996 Games."
+   },
+   {
+    "nombre": "Centro Martin Luther King",
+    "nombreEn": "Martin Luther King Center",
+    "nota": "Su barrio y el lugar donde está enterrado.",
+    "notaEn": "His neighbourhood and the place where he is buried."
+   },
+   {
+    "nombre": "Acuario de Georgia",
+    "nombreEn": "Georgia Aquarium",
+    "nota": "Uno de los más grandes del mundo.",
+    "notaEn": "One of the largest in the world."
+   },
+   {
+    "nombre": "Los Atlanta Hawks",
+    "nombreEn": "The Atlanta Hawks",
+    "nota": "Un partido de la NBA en directo.",
+    "notaEn": "A live NBA game."
+   }
+  ],
+  "carreras": [
+   "badwater-cape-fear-2023"
+  ],
+  "fotos": [
+   {
+    "foto": "atlanta-playa.webp",
+    "pie": "La playa de Bald Head Island, la mañana después de la carrera",
+    "pieEn": "The beach on Bald Head Island, the morning after the race"
+   },
+   {
+    "foto": "atlanta-nosotros.webp",
+    "pie": "Nosotros, en la isla",
+    "pieEn": "The two of us, on the island",
+    "encuadre": "bottom"
+   },
+   {
+    "foto": "atlanta-nosotros-atlanta.webp",
+    "pie": "En Atlanta, a punto de comer",
+    "pieEn": "In Atlanta, about to have lunch"
+   },
+   {
+    "foto": "atlanta-wilmington.webp",
+    "pie": "Una mansión del centro histórico de Wilmington",
+    "pieEn": "A mansion in the historic centre of Wilmington"
+   },
+   {
+    "foto": "atlanta-acorazado.webp",
+    "pie": "El acorazado North Carolina, en Wilmington",
+    "pieEn": "The battleship North Carolina, in Wilmington"
+   },
+   {
+    "foto": "atlanta-isla.webp",
+    "pie": "Un camino de Bald Head Island, donde se va en carrito de golf",
+    "pieEn": "A lane on Bald Head Island, where people get around by golf cart"
+   },
+   {
+    "foto": "atlanta-dorsal.webp",
+    "pie": "Todo listo la noche antes, con el dorsal 46",
+    "pieEn": "Everything ready the evening before, with bib 46"
+   },
+   {
+    "foto": "atlanta-carrera-playa.webp",
+    "pie": "La Badwater Cape Fear, por la playa",
+    "pieEn": "The Badwater Cape Fear, along the beach",
+    "encuadre": "50% 65%"
+   },
+   {
+    "foto": "atlanta-carrera-lluvia.webp",
+    "pie": "Y también por carretera, con lluvia",
+    "pieEn": "And on the road too, in the rain"
+   },
+   {
+    "foto": "atlanta-premio.webp",
+    "pie": "El premio por terminar",
+    "pieEn": "The prize for finishing"
+   },
+   {
+    "foto": "atlanta-anillos.webp",
+    "pie": "Los anillos olímpicos de Atlanta 96",
+    "pieEn": "The Olympic rings from Atlanta 96"
+   },
+   {
+    "foto": "atlanta-coca-cola.webp",
+    "pie": "El museo de la Coca-Cola",
+    "pieEn": "The World of Coca-Cola museum"
+   },
+   {
+    "foto": "atlanta-king.webp",
+    "pie": "El Centro Martin Luther King",
+    "pieEn": "The Martin Luther King Center"
+   },
+   {
+    "foto": "atlanta-vortex.webp",
+    "pie": "The Vortex, un bar con entrada de calavera",
+    "pieEn": "The Vortex, a bar you enter through a skull"
+   },
+   {
+    "foto": "atlanta-nba.webp",
+    "pie": "Un partido de la NBA, en el pabellón de los Hawks",
+    "pieEn": "An NBA game, at the Hawks arena"
+   },
+   {
+    "foto": "atlanta-medusa.webp",
+    "pie": "Una medusa, en el acuario de Georgia",
+    "pieEn": "A jellyfish at the Georgia Aquarium"
+   }
+  ]
  }
 ]
