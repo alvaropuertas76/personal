@@ -237,5 +237,244 @@
     "pieEn": "The step pyramid of Saqqara, under restoration"
    }
   ]
+ },
+ {
+  "id": "rusia-2018",
+  "titulo": "Moscú y San Petersburgo",
+  "tituloEn": "Moscow and Saint Petersburg",
+  "paises": [
+   "RU"
+  ],
+  "fecha": "2018-09",
+  "dias": 7,
+  "resumen": "El Kremlin, naves espaciales, canales y palacios, en una semana.",
+  "resumenEn": "The Kremlin, spacecraft, canals and palaces, all in one week.",
+  "texto": "Empezamos por Moscú: la Plaza Roja, el Kremlin y un metro que se visita como un museo. Un día entero fue para el espacio, entre cohetes, trajes de cosmonauta y un transbordador Buran.\n\nDespués fuimos a San Petersburgo. Paseamos junto a los canales, los recorrimos en barco y vimos el Hermitage por dentro. El último día salimos de la ciudad para visitar el palacio de Catalina.",
+  "textoEn": "We started in Moscow: Red Square, the Kremlin and a metro you visit like a museum. One whole day went to space, among rockets, cosmonaut suits and a Buran shuttle.\n\nThen we went to Saint Petersburg. We walked along the canals, took a boat through them and saw the inside of the Hermitage. On the last day we left the city to visit the Catherine Palace.",
+  "visto": [
+   {
+    "nombre": "La Plaza Roja y el Kremlin",
+    "nombreEn": "Red Square and the Kremlin",
+    "nota": "San Basilio, las catedrales y la gran campana.",
+    "notaEn": "St Basil’s, the cathedrals and the giant bell."
+   },
+   {
+    "nombre": "El metro de Moscú",
+    "nombreEn": "The Moscow metro",
+    "nota": "Lámparas, mosaicos y techos de palacio.",
+    "notaEn": "Chandeliers, mosaics and palace ceilings."
+   },
+   {
+    "nombre": "El parque VDNJ",
+    "nombreEn": "The VDNKh park",
+    "nota": "Cohetes, trajes espaciales y el Buran.",
+    "notaEn": "Rockets, space suits and the Buran."
+   },
+   {
+    "nombre": "El Hermitage",
+    "nombreEn": "The Hermitage",
+    "nota": "El museo del Palacio de Invierno, con dos cuadros de Leonardo.",
+    "notaEn": "The museum in the Winter Palace, with two paintings by Leonardo."
+   },
+   {
+    "nombre": "El Salvador sobre la Sangre Derramada",
+    "nombreEn": "The Savior on Spilled Blood",
+    "nota": "Una iglesia cubierta de mosaicos por dentro.",
+    "notaEn": "A church covered in mosaics inside."
+   },
+   {
+    "nombre": "El palacio de Catalina",
+    "nombreEn": "The Catherine Palace",
+    "nota": "El palacio de verano de los zares, azul y dorado.",
+    "notaEn": "The summer palace of the tsars, blue and gold."
+   }
+  ],
+  "fotos": [
+   {
+    "foto": "rusia-plaza-roja.webp",
+    "pie": "La Plaza Roja, al anochecer",
+    "pieEn": "Red Square at dusk"
+   },
+   {
+    "foto": "rusia-san-basilio-nosotros.webp",
+    "pie": "Nosotros delante de San Basilio",
+    "pieEn": "The two of us in front of St Basil’s"
+   },
+   {
+    "foto": "rusia-palacio-nosotros.webp",
+    "pie": "En San Petersburgo, delante del Palacio de Invierno",
+    "pieEn": "In Saint Petersburg, in front of the Winter Palace"
+   },
+   {
+    "foto": "rusia-san-basilio.webp",
+    "pie": "San Basilio, con la última luz",
+    "pieEn": "St Basil’s in the last of the light",
+    "encuadre": "50% 30%"
+   },
+   {
+    "foto": "rusia-kremlin.webp",
+    "pie": "La catedral de la Dormición, dentro del Kremlin",
+    "pieEn": "The Dormition Cathedral, inside the Kremlin"
+   },
+   {
+    "foto": "rusia-metro.webp",
+    "pie": "El metro de Moscú parece un palacio",
+    "pieEn": "The Moscow metro looks like a palace"
+   },
+   {
+    "foto": "rusia-cosmonautas.webp",
+    "pie": "El monumento a los conquistadores del espacio",
+    "pieEn": "The Monument to the Conquerors of Space",
+    "encuadre": "top"
+   },
+   {
+    "foto": "rusia-buran.webp",
+    "pie": "Un Buran, el transbordador espacial soviético",
+    "pieEn": "A Buran, the Soviet space shuttle"
+   },
+   {
+    "foto": "rusia-canal.webp",
+    "pie": "Los canales de San Petersburgo",
+    "pieEn": "The canals of Saint Petersburg"
+   },
+   {
+    "foto": "rusia-sangre-derramada.webp",
+    "pie": "La iglesia del Salvador sobre la Sangre Derramada, con una cúpula en obras",
+    "pieEn": "The Church of the Savior on Spilled Blood, with one dome under restoration"
+   },
+   {
+    "foto": "rusia-hermitage.webp",
+    "pie": "Una sala del trono, en el Hermitage",
+    "pieEn": "A throne room in the Hermitage"
+   },
+   {
+    "foto": "rusia-plaza-palacio.webp",
+    "pie": "La plaza del Palacio, al atardecer",
+    "pieEn": "Palace Square at sunset"
+   },
+   {
+    "foto": "rusia-palacio-catalina.webp",
+    "pie": "El palacio de Catalina, a las afueras de San Petersburgo",
+    "pieEn": "The Catherine Palace, just outside Saint Petersburg"
+   }
+  ]
+ },
+ {
+  "id": "noruega-2017",
+  "titulo": "Noruega",
+  "tituloEn": "Norway",
+  "paises": [
+   "NO"
+  ],
+  "fecha": "2017-07",
+  "dias": 8,
+  "resumen": "De Oslo a Bergen por los fiordos: en tren, en barco, en helicóptero y a pie.",
+  "resumenEn": "From Oslo to Bergen through the fjords: by train, by boat, by helicopter and on foot.",
+  "texto": "Empezamos en Oslo y seguimos hacia los fiordos. Subimos en el tren de Flåm, que trepa por la montaña entre cascadas, y navegamos hasta Gudvangen. En Hardanger los vimos desde arriba, en helicóptero.\n\nMás al sur, en Stavanger, subimos andando al Preikestolen, una roca plana que cae 604 metros en vertical sobre el agua. Terminamos en Bergen, entre las casas de madera del puerto.",
+  "textoEn": "We started in Oslo and headed for the fjords. We rode the Flåm railway, which climbs the mountain between waterfalls, and sailed to Gudvangen. In Hardanger we saw the fjords from above, by helicopter.\n\nFurther south, in Stavanger, we hiked up to Preikestolen, a flat rock with a sheer drop of 604 metres to the water. We finished in Bergen, among the wooden houses of the harbour.",
+  "visto": [
+   {
+    "nombre": "Oslo",
+    "nota": "El Palacio Real y la Ópera, con un tejado por el que se camina.",
+    "notaEn": "The Royal Palace and the Opera House, with a roof you can walk on."
+   },
+   {
+    "nombre": "El tren de Flåm",
+    "nombreEn": "The Flåm railway",
+    "nota": "Veinte kilómetros de subida entre montañas y cascadas.",
+    "notaEn": "Twenty kilometres of climbing between mountains and waterfalls."
+   },
+   {
+    "nombre": "Los fiordos",
+    "nombreEn": "The fjords",
+    "nota": "En barco de Flåm a Gudvangen, y Hardanger desde el aire.",
+    "notaEn": "By boat from Flåm to Gudvangen, and Hardanger from the air."
+   },
+   {
+    "nombre": "Las cascadas",
+    "nombreEn": "The waterfalls",
+    "nota": "Kjosfossen, Låtefossen y muchas más sin apuntar.",
+    "notaEn": "Kjosfossen, Låtefossen and many more we did not write down."
+   },
+   {
+    "nombre": "Preikestolen",
+    "nota": "El púlpito de roca sobre el fiordo de Lyse.",
+    "notaEn": "The rock pulpit above the Lysefjord."
+   },
+   {
+    "nombre": "Bergen",
+    "nota": "El puerto de Bryggen y la vista desde el monte Fløyen.",
+    "notaEn": "The Bryggen harbour and the view from Mount Fløyen."
+   }
+  ],
+  "fotos": [
+   {
+    "foto": "noruega-hardanger.webp",
+    "pie": "El fiordo de Hardanger, desde el helicóptero",
+    "pieEn": "The Hardangerfjord, from the helicopter"
+   },
+   {
+    "foto": "noruega-nosotros.webp",
+    "pie": "Nosotros, en el barco por los fiordos",
+    "pieEn": "The two of us, on the boat through the fjords",
+    "encuadre": "bottom"
+   },
+   {
+    "foto": "noruega-preikestolen-nosotros.webp",
+    "pie": "Arriba del Preikestolen, después de la subida",
+    "pieEn": "At the top of Preikestolen, after the climb",
+    "encuadre": "bottom"
+   },
+   {
+    "foto": "noruega-oslo.webp",
+    "pie": "La Ópera de Oslo, al anochecer",
+    "pieEn": "The Oslo Opera House at dusk"
+   },
+   {
+    "foto": "noruega-kjosfossen.webp",
+    "pie": "La cascada Kjosfossen, en una parada del tren de Flåm",
+    "pieEn": "The Kjosfossen waterfall, at a stop on the Flåm railway"
+   },
+   {
+    "foto": "noruega-casas.webp",
+    "pie": "Casas de colores junto a la vía del tren",
+    "pieEn": "Colourful houses beside the railway"
+   },
+   {
+    "foto": "noruega-cascada.webp",
+    "pie": "Una de las muchas cascadas que caen al fiordo",
+    "pieEn": "One of the many waterfalls that drop into the fjord"
+   },
+   {
+    "foto": "noruega-drakkar.webp",
+    "pie": "Una barca vikinga en Gudvangen",
+    "pieEn": "A Viking boat in Gudvangen"
+   },
+   {
+    "foto": "noruega-helicoptero.webp",
+    "pie": "El helicóptero, antes de despegar",
+    "pieEn": "The helicopter, before take-off"
+   },
+   {
+    "foto": "noruega-latefossen.webp",
+    "pie": "La cascada doble de Låtefossen",
+    "pieEn": "The twin waterfall of Låtefossen"
+   },
+   {
+    "foto": "noruega-lysefjord.webp",
+    "pie": "El fiordo de Lyse, desde el Preikestolen",
+    "pieEn": "The Lysefjord, from Preikestolen"
+   },
+   {
+    "foto": "noruega-bryggen.webp",
+    "pie": "Las casas de madera de Bryggen, en Bergen",
+    "pieEn": "The wooden houses of Bryggen, in Bergen"
+   },
+   {
+    "foto": "noruega-bergen.webp",
+    "pie": "Una calle de Bergen",
+    "pieEn": "A street in Bergen"
+   }
+  ]
  }
 ]
