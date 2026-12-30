@@ -8,7 +8,8 @@ import { countryName } from './worldMap';
  *    "resumen": "...", "resumenEn": "...", "texto": "párrafos separados por una línea en blanco", "textoEn": "...",
  *    "visto": [{ "nombre": "...", "nombreEn": "...", "nota": "...", "notaEn": "..." }],
  *    "carreras": ["id de la carrera"],
- *    "fotos": [{ "foto": "egipto-1.jpg", "pie": "...", "pieEn": "..." }] }]   La primera foto es la portada.
+ *    "fotos": [{ "foto": "egipto-1.jpg", "pie": "...", "pieEn": "...", "encuadre": "bottom" }] }]
+ * La primera foto es la portada. "encuadre" es la parte que se ve en la miniatura (object-position); si falta, el centro.
  */
 export const TRIPS_FILE = 'viajes.json';
 
@@ -33,6 +34,6 @@ export function readTrips(data, language) {
     paragraphs: (localField(trip, 'texto', language) ?? '').split(/\n\s*\n/).filter(Boolean),
     seen: (trip.visto ?? []).map((item) => ({ name: localField(item, 'nombre', language), note: localField(item, 'nota', language) })),
     races: trip.carreras ?? [],
-    photos: (trip.fotos ?? []).map((item) => ({ url: liveUrl(`viajes/${item.foto}`), caption: localField(item, 'pie', language) ?? localField(trip, 'titulo', language) })),
+    photos: (trip.fotos ?? []).map((item) => ({ url: liveUrl(`viajes/${item.foto}`), caption: localField(item, 'pie', language) ?? localField(trip, 'titulo', language), position: item.encuadre })),
   }));
 }

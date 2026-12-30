@@ -41,7 +41,7 @@ function Trip() {
   const [cover, ...rest] = trip.photos;
   const zoom = (photo, index, className, style) => (
     <button type="button" onClick={() => setOpened(index)} aria-label={`${text.enlarge}: ${photo.caption}`} style={style} className="block w-full rounded-lg overflow-hidden bg-deep cursor-zoom-in">
-      <img src={photo.url} alt={photo.caption} loading={index ? 'lazy' : undefined} className={`w-full object-cover ${className}`} />
+      <img src={photo.url} alt={photo.caption} loading={index ? 'lazy' : undefined} className={`w-full object-cover ${className}`} style={{ objectPosition: photo.position }} />
     </button>
   );
 
