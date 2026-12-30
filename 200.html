@@ -3,33 +3,21 @@
 
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com https://www.googleapis.com https://api.openweathermap.org https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self' https://en.follow.me.cz; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Las rutas ./assets funcionan igual en páginas interiores -->
   <base href="/" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Web personal de Álvaro Puertas Puñal: arquitectura de software, maratones, ultramaratones y triatlones." />
   <title>Álvaro Puertas Puñal | Arquitecto de software y deportista de resistencia</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" type="image/png" href="/icons/favicon-48.png" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Álvaro" />
   <meta name="theme-color" content="#0b0e14" />
   <style>html, body { background: #0b0e14; }</style>
-
-  <!-- Script para manejar redirecciones de URL en GitHub Pages con BrowserRouter -->
-  <script type="text/javascript">
-    // 404.html redirige aquí con la ruta pedida en ?p=/ruta. Se restaura antes de cargar la app.
-    (function (l) {
-      var match = l.search.match(/^\?p=(\/[^&]*)(?:&q=(.*))?$/);
-      if (!match) return;
-      var restore = function (s) { return s.replace(/~and~/g, '&'); };
-      window.history.replaceState(null, null,
-        l.pathname.replace(/\/$/, '') + restore(match[1]) + (match[2] ? '?' + restore(match[2]) : '') + l.hash
-      );
-    }(window.location))
-  </script>
-  <script type="module" crossorigin src="/assets/main-DbZ8fSYt.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-DQV9Bp_K.css">
+  <script type="module" crossorigin src="/assets/main-DnrdFpaW.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-C2r-V-FC.css">
 </head>
 
 <body>  <div id="root"></div>
