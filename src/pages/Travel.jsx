@@ -6,24 +6,24 @@ import { useLanguage } from '../translations/LanguageContext.jsx';
 import { useLiveData } from '../utils/liveData';
 import { RACES, formatDate, localRace } from '../utils/races';
 import { TRIPS_FILE, readTrips } from '../utils/travel';
-import { MAP_COLORS, RACED, VISITED, countryName, mapType } from '../utils/worldMap';
+import { FAMILY_VISITED, MAP_COLORS, RACED, VISITED, countryName, mapType } from '../utils/worldMap';
 
 const TEXT = {
   es: {
     section: 'Otros hobbies', title: 'Viajes',
-    intro: (n) => `He estado en ${n} países. Muchos los he conocido corriendo; a otros fui solo a verlos.`,
-    help: 'Pulsa un país en el mapa o en la lista.', all: 'Todos', trips: 'Los viajes', soon: 'Muy pronto contaré aquí cada viaje: dónde estuve y lo que vi.',
-    racesIn: 'Carreras que he hecho aquí', nothing: 'Todavía no he contado este viaje.',
+    intro: (n) => `Entre mi mujer y yo hemos visitado ${n} países. Muchos los conocí corriendo; a otros fuimos solo a verlos.`,
+    help: 'Pulsa un país en el mapa o en la lista.', all: 'Todos', trips: 'Los viajes', soon: 'Muy pronto contaré aquí cada viaje: dónde estuvimos y lo que vimos.',
+    racesIn: 'Carreras que he hecho aquí', nothing: 'Todavía no he contado nada de este país.',
     loading: 'Cargando el mapa…', error: 'No se ha podido cargar el mapa. Recarga la página.',
-    map: { mapLabel: 'Mapa del mundo con los países que he visitado en naranja', zoomIn: 'Acercar', zoomOut: 'Alejar' },
+    map: { mapLabel: 'Mapa del mundo con los países visitados en naranja', zoomIn: 'Acercar', zoomOut: 'Alejar' },
   },
   en: {
     section: 'Other hobbies', title: 'Travel',
-    intro: (n) => `I have been to ${n} countries. I discovered many of them running; others I went to just to see.`,
-    help: 'Select a country on the map or in the list.', all: 'All', trips: 'The trips', soon: 'I will soon write about each trip here: where I went and what I saw.',
-    racesIn: 'Races I have run here', nothing: 'I have not written about this trip yet.',
+    intro: (n) => `Between us, my wife and I have visited ${n} countries. I got to know many of them running; others we went to just to see.`,
+    help: 'Select a country on the map or in the list.', all: 'All', trips: 'The trips', soon: 'I will soon write about each trip here: where we went and what we saw.',
+    racesIn: 'Races I have run here', nothing: 'I have not written about this country yet.',
     loading: 'Loading the map…', error: 'The map could not be loaded. Please reload the page.',
-    map: { mapLabel: 'World map with the countries I have visited in orange', zoomIn: 'Zoom in', zoomOut: 'Zoom out' },
+    map: { mapLabel: 'World map with the visited countries in orange', zoomIn: 'Zoom in', zoomOut: 'Zoom out' },
   },
 };
 
@@ -46,7 +46,7 @@ function Travel() {
       .catch(() => setFailed(true));
   }, []);
 
-  const visited = useMemo(() => new Set([...RACED, ...VISITED, ...(data ?? []).flatMap((trip) => trip.paises ?? [])]), [data]);
+  const visited = useMemo(() => new Set([...RACED, ...VISITED, ...FAMILY_VISITED, ...(data ?? []).flatMap((trip) => trip.paises ?? [])]), [data]);
   const names = [...visited].map((code) => [code, countryName(code, language)]).sort((a, b) => a[1].localeCompare(b[1], language));
   const trips = readTrips(data, language);
   const shown = trips.filter((trip) => !country || trip.codes.includes(country));

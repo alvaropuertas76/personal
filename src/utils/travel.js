@@ -7,6 +7,7 @@ import { countryName } from './worldMap';
  * [{ "id": "egipto-2019", "titulo": "...", "tituloEn": "...", "paises": ["EG"], "fecha": "2019-08" (o "2019", o "2019-08-14"), "dias": 10,
  *    "resumen": "...", "resumenEn": "...", "texto": "párrafos separados por una línea en blanco", "textoEn": "...",
  *    "visto": [{ "nombre": "...", "nombreEn": "...", "nota": "...", "notaEn": "..." }],
+ *    "carreras": ["id de la carrera"],
  *    "fotos": [{ "foto": "egipto-1.jpg", "pie": "...", "pieEn": "..." }] }]   La primera foto es la portada.
  */
 export const TRIPS_FILE = 'viajes.json';
@@ -31,6 +32,7 @@ export function readTrips(data, language) {
     summary: localField(trip, 'resumen', language),
     paragraphs: (localField(trip, 'texto', language) ?? '').split(/\n\s*\n/).filter(Boolean),
     seen: (trip.visto ?? []).map((item) => ({ name: localField(item, 'nombre', language), note: localField(item, 'nota', language) })),
+    races: trip.carreras ?? [],
     photos: (trip.fotos ?? []).map((item) => ({ url: liveUrl(`viajes/${item.foto}`), caption: localField(item, 'pie', language) ?? localField(trip, 'titulo', language) })),
   }));
 }

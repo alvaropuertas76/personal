@@ -4,14 +4,15 @@ import Lightbox from '../components/Lightbox';
 import { Link, SHARED } from '../components/Transitions';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { useLiveData } from '../utils/liveData';
+import { RACES, localRace } from '../utils/races';
 import { TRIPS_FILE, readTrips } from '../utils/travel';
 
 const TEXT = {
-  es: { back: 'Volver a Viajes', missing: 'No encuentro este viaje', seen: 'Lo que vi', photos: 'Fotos', enlarge: 'Ampliar', days: (n) => `${n} días` },
-  en: { back: 'Back to Travel', missing: 'I cannot find this trip', seen: 'What I saw', photos: 'Photos', enlarge: 'Enlarge', days: (n) => `${n} days` },
+  es: { back: 'Volver a Viajes', missing: 'No encuentro este viaje', seen: 'Lo que vimos', race: 'La carrera de este viaje', photos: 'Fotos', enlarge: 'Ampliar', days: (n) => `${n} días` },
+  en: { back: 'Back to Travel', missing: 'I cannot find this trip', seen: 'What we saw', race: 'The race on this trip', photos: 'Photos', enlarge: 'Enlarge', days: (n) => `${n} days` },
 };
 
-/** Un viaje: la historia, lo que vi y las fotos. */
+/** Un viaje: la historia, lo que vimos y las fotos. */
 function Trip() {
   const { id } = useParams();
   const { language } = useLanguage();
@@ -36,6 +37,7 @@ function Trip() {
     );
   }
 
+  const races = RACES.filter((race) => trip.races.includes(race.id)).map((race) => localRace(race, language));
   const [cover, ...rest] = trip.photos;
   const zoom = (photo, index, className, style) => (
     <button type="button" onClick={() => setOpened(index)} aria-label={`${text.enlarge}: ${photo.caption}`} style={style} className="block w-full rounded-lg overflow-hidden bg-deep cursor-zoom-in">
@@ -51,6 +53,11 @@ function Trip() {
       <h1 className="mt-1 text-3xl md:text-5xl font-bold">{trip.title}</h1>
       {(trip.paragraphs.length ? trip.paragraphs : [trip.summary]).filter(Boolean).map((paragraph) => (
         <p key={paragraph} className="mt-5 text-lg max-w-3xl">{paragraph}</p>
+      ))}
+      {races.map((race) => (
+        <p key={race.id} className="mt-5 text-lg">
+          {text.race}: <Link to={`/race/${race.id}`} className="text-accent-soft underline underline-offset-4 hover:text-ink">{race.title}</Link>
+        </p>
       ))}
       {trip.seen.length > 0 && (
         <section className="mt-12">

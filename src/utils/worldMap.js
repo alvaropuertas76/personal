@@ -16,6 +16,9 @@ export const RACED = new Set(RACE_COUNTRIES.map(({ code }) => code));
 // Visitados sin competir
 export const VISITED = new Set(visited.extra.filter((code) => !RACED.has(code)));
 
+// Los que solo ha visitado mi mujer: cuentan en la página de Viajes
+export const FAMILY_VISITED = visited.familia;
+
 export const MAP_COLORS = {
   raced: { fill: '#d3221c', stroke: '#ff8a80' },
   visited: { fill: '#f28c28', stroke: '#ffc58a' },
