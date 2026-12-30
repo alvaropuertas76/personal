@@ -1,16 +1,16 @@
 {
- "at": "2026-12-29T20:53:34.485Z",
- "hoy": "2026-12-29",
+ "at": "2026-12-30T20:53:31.237Z",
+ "hoy": "2026-12-30",
  "anio": 2026,
  "anual": {
-  "plan": 3579.9,
-  "hechos": 2717.8
+  "plan": 3590.9,
+  "hechos": 2728.74
  },
  "semanas": [
   {
    "inicio": "2026-12-28",
    "plan": 41,
-   "hechos": 15.55,
+   "hechos": 26.49,
    "dias": [
     {
      "fecha": "2026-12-28",
@@ -33,10 +33,15 @@
     },
     {
      "fecha": "2026-12-30",
-     "texto": "1h de FUERZA + 20' de cc Farlek 8 (3-1) + 10' enfriamiento",
+     "texto": "1h de FUERZA + 20' de cc Farlek 7 (3-1) + 10' enfriamiento",
      "plan": 11,
-     "hecho": [],
-     "textoEn": "1h of STRENGTH + 20' run, fartlek 8 (3-1) + 10' cool-down"
+     "hecho": [
+      {
+       "deporte": "Carrera",
+       "km": 10.94
+      }
+     ],
+     "textoEn": "1h of STRENGTH + 20' run, fartlek 7 (3-1) + 10' cool-down"
     },
     {
      "fecha": "2026-12-31",
@@ -87,7 +92,7 @@
   {
    "inicio": "2026-12-28",
    "plan": 41,
-   "hechos": 15.55
+   "hechos": 26.49
   }
  ]
 }

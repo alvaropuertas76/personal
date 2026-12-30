@@ -1,4 +1,4 @@
-{"at":"2026-12-29T20:53:34.485Z","rows":[
+{"at":"2026-12-30T20:53:31.237Z","rows":[
 [0,"2008-11-01","","running",4145,2597,0,0],
 [1,"2008-11-01","","running",5965,3568,0,0],
 [2,"2008-11-04","","running",11226,3539,0,0],
@@ -5475,5 +5475,8 @@
 [5473,"2026-12-26","Entrenamiento en Caballar","trail_running",17028,6675,751,0],
 [5474,"2026-12-27","Entrenamiento en Raos","running",20596,7349,199,0],
 [5475,"2026-12-27","Entrenamiento en La Cueva","virtual_ride",32251,3610,32,0],
-[5476,"2026-12-29","Camargo Carrera","running",15554,5401,23,0]
+[5476,"2026-12-29","Entrenamiento en Raos","running",15554,5401,123,0],
+[5477,"2026-12-30","Santander Carrera","running",3404,1201,8,0],
+[5478,"2026-12-30","Santander - Farlek 7 (3-1)","running",5923,1682,10,0],
+[5479,"2026-12-30","Santander Carrera","running",1608,601,5,0]
 ]}
