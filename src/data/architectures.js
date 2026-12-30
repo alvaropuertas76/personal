@@ -1,0 +1,156 @@
+// Esquemas del carrusel profesional de la portada. Son genéricos: no describen el sistema real de ninguna empresa.
+//
+// nodes: [id, capa, posición (0–1), tamaño (0–1), texto, tipo]. Las capas van de izquierda a derecha, y de arriba abajo en el móvil.
+//   tipo: 'main' (destacado), 'data' (base de datos o caché), 'queue' (cola). El signo | parte el texto en dos líneas.
+// edges: [desde, hasta, 'dashed' si es una conexión secundaria]
+// groups: [texto, primera capa, última capa, posición inicial, posición final]
+const t = (es, en = es) => ({ es, en });
+
+export const ARCHITECTURES = [
+  {
+    id: 'cloud',
+    tab: t('Migración a la nube', 'Cloud migration'),
+    title: t('Un motor de integración turística, del centro de datos a la nube', 'A travel integration engine, from data centre to cloud'),
+    text: t(
+      'La migración se hace por partes: el gateway reparte el tráfico entre el sistema antiguo y el nuevo hasta que el antiguo se puede apagar.',
+      'The migration is done in stages: the gateway splits traffic between the old and new systems until the old one can be switched off.',
+    ),
+    tags: [t('AWS'), t('Azure'), t('Kubernetes'), t('Migración por fases', 'Phased migration'), t('Sin parar el servicio', 'No downtime')],
+    layers: 4,
+    groups: [[t('Nube', 'Cloud'), 2, 3, 0, 0.72], [t('On-premise'), 2, 3, 0.79, 1]],
+    nodes: [
+      ['web', 0, 0.2, 0.26, t('Webs', 'Websites')],
+      ['agencies', 0, 0.5, 0.26, t('Agencias', 'Agencies')],
+      ['partners', 0, 0.8, 0.26, t('Socios', 'Partners')],
+      ['gateway', 1, 0.5, 0.4, t('API Gateway'), 'main'],
+      ['search', 2, 0.13, 0.205, t('Búsqueda', 'Search')],
+      ['booking', 2, 0.367, 0.205, t('Reservas', 'Booking')],
+      ['adapters', 2, 0.604, 0.205, t('Conectores', 'Connectors')],
+      ['legacy', 2, 0.895, 0.17, t('Motor|antiguo', 'Legacy|engine')],
+      ['cache', 3, 0.13, 0.205, t('Caché', 'Cache'), 'data'],
+      ['db', 3, 0.485, 0.3, t('Base de datos', 'Database'), 'data'],
+      ['olddb', 3, 0.895, 0.17, t('Datos|antiguos', 'Legacy|data'), 'data'],
+    ],
+    edges: [
+      ['web', 'gateway'], ['agencies', 'gateway'], ['partners', 'gateway'],
+      ['gateway', 'search'], ['gateway', 'booking'], ['gateway', 'adapters'], ['gateway', 'legacy', 'dashed'],
+      ['search', 'cache'], ['booking', 'db'], ['adapters', 'db'], ['legacy', 'olddb', 'dashed'], ['olddb', 'db', 'dashed'],
+    ],
+  },
+  {
+    id: 'microservices',
+    tab: t('Microservicios', 'Microservices'),
+    title: t('Microservicios, cada uno con sus datos', 'Microservices, each with its own data'),
+    text: t(
+      'Cada servicio se despliega y crece por su cuenta. Lo que todos necesitan, como la autenticación o las trazas, se resuelve una sola vez.',
+      'Each service is deployed and scaled on its own. What they all need, such as authentication or tracing, is solved just once.',
+    ),
+    tags: [t('Spring Boot'), t('Autenticación', 'Authentication'), t('Configuración', 'Configuration'), t('Logs y trazas', 'Logs and tracing'), t('Argo CD')],
+    layers: 4,
+    groups: [[t('Kubernetes'), 2, 2, 0, 1]],
+    nodes: [
+      ['web', 0, 0.2, 0.26, t('Web')],
+      ['app', 0, 0.5, 0.26, t('App móvil', 'Mobile app')],
+      ['partners', 0, 0.8, 0.26, t('Socios', 'Partners')],
+      ['gateway', 1, 0.5, 0.4, t('API Gateway'), 'main'],
+      ['search', 2, 0.133, 0.21, t('Búsqueda', 'Search')],
+      ['booking', 2, 0.378, 0.21, t('Reservas', 'Booking')],
+      ['payment', 2, 0.622, 0.21, t('Pagos', 'Payments')],
+      ['customer', 2, 0.867, 0.21, t('Clientes', 'Customers')],
+      ['redis', 3, 0.133, 0.21, t('Redis'), 'data'],
+      ['pg', 3, 0.378, 0.21, t('PostgreSQL'), 'data'],
+      ['dynamo', 3, 0.622, 0.21, t('DynamoDB'), 'data'],
+      ['mongo', 3, 0.867, 0.21, t('MongoDB'), 'data'],
+    ],
+    edges: [
+      ['web', 'gateway'], ['app', 'gateway'], ['partners', 'gateway'],
+      ['gateway', 'search'], ['gateway', 'booking'], ['gateway', 'payment'], ['gateway', 'customer'],
+      ['search', 'redis'], ['booking', 'pg'], ['payment', 'dynamo'], ['customer', 'mongo'],
+    ],
+  },
+  {
+    id: 'events',
+    tab: t('Eventos y colas', 'Events and queues'),
+    title: t('Comunicación asíncrona con Kafka y otras colas', 'Asynchronous communication with Kafka and other queues'),
+    text: t(
+      'Quien publica un evento no espera a quien lo procesa. Si un sistema se cae, los mensajes esperan en lugar de perderse.',
+      'Whoever publishes an event does not wait for whoever processes it. If a system goes down, messages wait instead of getting lost.',
+    ),
+    tags: [t('Kafka'), t('RabbitMQ'), t('Amazon SQS'), t('Reintentos', 'Retries'), t('Consumidores en paralelo', 'Parallel consumers')],
+    layers: 4,
+    nodes: [
+      ['booking', 0, 0.2, 0.26, t('Reservas', 'Booking')],
+      ['payment', 0, 0.5, 0.26, t('Pagos', 'Payments')],
+      ['prices', 0, 0.8, 0.26, t('Precios', 'Prices')],
+      ['kafka', 1, 0.5, 0.96, t('Kafka'), 'main'],
+      ['billing', 2, 0.133, 0.21, t('Facturas', 'Billing')],
+      ['notify', 2, 0.378, 0.21, t('Avisos', 'Alerts')],
+      ['analytics', 2, 0.622, 0.21, t('Analítica', 'Analytics')],
+      ['suppliers', 2, 0.867, 0.21, t('Proveedores', 'Suppliers')],
+      ['dlq', 3, 0.133, 0.21, t('Cola de|errores', 'Error|queue'), 'queue'],
+      ['rabbit', 3, 0.378, 0.21, t('RabbitMQ'), 'queue'],
+      ['lake', 3, 0.622, 0.21, t('Almacén|de datos', 'Data|warehouse'), 'data'],
+      ['sqs', 3, 0.867, 0.21, t('Amazon|SQS'), 'queue'],
+    ],
+    edges: [
+      ['booking', 'kafka', 'straight'], ['payment', 'kafka', 'straight'], ['prices', 'kafka', 'straight'],
+      ['kafka', 'billing', 'straight'], ['kafka', 'notify', 'straight'], ['kafka', 'analytics', 'straight'], ['kafka', 'suppliers', 'straight'],
+      ['billing', 'dlq', 'dashed'], ['notify', 'rabbit'], ['analytics', 'lake'], ['suppliers', 'sqs'],
+    ],
+  },
+  {
+    id: 'suppliers',
+    tab: t('Proveedores', 'Suppliers'),
+    title: t('Muchos proveedores detrás de una sola API', 'Many suppliers behind a single API'),
+    text: t(
+      'Cada proveedor habla su propio idioma. Un conector por proveedor lo traduce a un modelo común, y añadir otro no obliga a tocar el resto.',
+      'Every supplier speaks its own language. One connector per supplier translates it into a common model, and adding another leaves the rest untouched.',
+    ),
+    tags: [t('Apache Camel'), t('API First'), t('Cortacircuitos', 'Circuit breakers'), t('Reintentos', 'Retries'), t('Tiempos límite', 'Timeouts')],
+    layers: 4,
+    groups: [[t('Capa de integración', 'Integration layer'), 1, 2, 0, 1]],
+    nodes: [
+      ['search', 0, 0.3, 0.3, t('Buscador', 'Search')],
+      ['booking', 0, 0.7, 0.3, t('Reservas', 'Booking')],
+      ['api', 1, 0.5, 0.4, t('Modelo común', 'Common model'), 'main'],
+      ['rest', 2, 0.133, 0.21, t('Conector|REST', 'REST|connector')],
+      ['xml', 2, 0.378, 0.21, t('Conector|XML', 'XML|connector')],
+      ['edifact', 2, 0.622, 0.21, t('Conector|EDIFACT', 'EDIFACT|connector')],
+      ['soap', 2, 0.867, 0.21, t('Conector|SOAP', 'SOAP|connector')],
+      ['chains', 3, 0.133, 0.21, t('Cadenas|hoteleras', 'Hotel|chains')],
+      ['beds', 3, 0.378, 0.21, t('Bancos|de camas', 'Bed|banks')],
+      ['gds', 3, 0.622, 0.21, t('Vuelos|(GDS)', 'Flights|(GDS)')],
+      ['transfers', 3, 0.867, 0.21, t('Traslados', 'Transfers')],
+    ],
+    edges: [
+      ['search', 'api'], ['booking', 'api'],
+      ['api', 'rest'], ['api', 'xml'], ['api', 'edifact'], ['api', 'soap'],
+      ['rest', 'chains'], ['xml', 'beds'], ['edifact', 'gds'], ['soap', 'transfers'],
+    ],
+  },
+  {
+    id: 'search',
+    tab: t('Motor de búsqueda', 'Search engine'),
+    title: t('Buscar y reservar sin hacer esperar', 'Searching and booking without the wait'),
+    text: t(
+      'El motor pregunta a todos a la vez y responde con lo que ha llegado a tiempo. Un proveedor lento no frena a los demás.',
+      'The engine asks everyone at once and replies with whatever arrived in time. One slow supplier does not hold back the rest.',
+    ),
+    tags: [t('Redis'), t('Consultas en paralelo', 'Parallel queries'), t('Tiempo máximo', 'Time budget'), t('Autoescalado', 'Autoscaling'), t('Alta disponibilidad', 'High availability')],
+    layers: 5,
+    nodes: [
+      ['request', 0, 0.5, 0.36, t('Petición', 'Request')],
+      ['engine', 1, 0.5, 0.44, t('Motor de|búsqueda', 'Search|engine'), 'main'],
+      ['cache', 2, 0.133, 0.21, t('Caché', 'Cache'), 'data'],
+      ['a', 2, 0.378, 0.21, t('Proveedor|A', 'Supplier|A')],
+      ['b', 2, 0.622, 0.21, t('Proveedor|B', 'Supplier|B')],
+      ['c', 2, 0.867, 0.21, t('Proveedor|lento', 'Slow|supplier')],
+      ['merge', 3, 0.5, 0.44, t('Unir y ordenar', 'Merge and rank')],
+      ['response', 4, 0.5, 0.36, t('Respuesta', 'Response')],
+    ],
+    edges: [
+      ['request', 'engine'], ['engine', 'cache'], ['engine', 'a'], ['engine', 'b'], ['engine', 'c'],
+      ['cache', 'merge'], ['a', 'merge'], ['b', 'merge'], ['c', 'merge', 'dashed'], ['merge', 'response'],
+    ],
+  },
+];

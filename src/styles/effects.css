@@ -98,3 +98,21 @@
     animation: none !important;
   }
 }
+
+/* Datos que circulan por los esquemas de arquitectura de la portada */
+.diagram-flow {
+  animation: diagram-flow 1.8s linear infinite;
+}
+
+@keyframes diagram-flow {
+  to {
+    stroke-dashoffset: -56;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diagram-flow {
+    animation: none;
+    opacity: 0;
+  }
+}
