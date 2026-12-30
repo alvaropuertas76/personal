@@ -65,3 +65,43 @@ export function sportSummary(file) {
     }
   });
 }
+
+// Qué puede cargar la web y desde dónde. Lo que no esté aquí, el navegador lo bloquea:
+// al añadir un servicio externo nuevo hay que incluirlo.
+const POLICY = {
+  'default-src': ["'self'"],
+  'script-src': ["'self'", 'https://www.googletagmanager.com'],
+  'style-src': ["'self'", "'unsafe-inline'"],
+  'img-src': ["'self'", 'data:', 'https:'],
+  'font-src': ["'self'", 'data:'],
+  'connect-src': [
+    "'self'",
+    'https://raw.githubusercontent.com',
+    'https://www.googleapis.com',
+    'https://api.openweathermap.org',
+    'https://*.google-analytics.com',
+    'https://*.analytics.google.com',
+    'https://*.googletagmanager.com',
+  ],
+  'frame-src': ["'self'", 'https://en.follow.me.cz'],
+  'object-src': ["'none'"],
+  'base-uri': ["'self'"],
+  'form-action': ["'self'"],
+};
+
+/** Añade la política de seguridad de contenido (CSP) a la web compilada. */
+export function contentPolicy() {
+  return {
+    name: 'content-policy',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, { path }) {
+        if (path.endsWith('404.html')) return html; // solo redirige
+        const content = Object.entries(POLICY).map(([name, values]) => `${name} ${values.join(' ')}`).join('; ');
+        const tags = `<meta http-equiv="Content-Security-Policy" content="${content}" />\n  <meta name="referrer" content="strict-origin-when-cross-origin" />`;
+        return html.replace(/(<meta charset="UTF-8" \/>)/i, `$1\n  ${tags}`);
+      },
+    },
+  };
+}

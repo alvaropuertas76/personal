@@ -1,7 +1,7 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'path'
-import { privateConfig, sportSummary } from './scripts/vite-plugins.js'
+import { contentPolicy, privateConfig, sportSummary } from './scripts/vite-plugins.js'
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -12,6 +12,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [
       react(),
+      contentPolicy(),
       privateConfig(env),
       sportSummary(resolve(__dirname, 'public/mi-vida-deportiva.html')),
     ],

@@ -1,39 +1,27 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
+import PropTypes from 'prop-types';
 
-// Este componente se encarga de inicializar Google Analytics
-const GoogleAnalytics = ({ measurementId }) => {
+/** Carga Google Analytics. */
+function GoogleAnalytics({ measurementId }) {
   useEffect(() => {
-    // Carga el script de Google Analytics
-    const loadGoogleAnalytics = () => {
-      // Crear los elementos script
-      const gtagScript = document.createElement('script');
-      gtagScript.async = true;
-      gtagScript.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
-      
-      const dataLayerScript = document.createElement('script');
-      dataLayerScript.innerHTML = `
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', '${measurementId}');
-      `;
-      
-      // Añadir los scripts al head
-      document.head.appendChild(gtagScript);
-      document.head.appendChild(dataLayerScript);
+    if (window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    // Google necesita el objeto arguments, no una lista
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
     };
+    window.gtag('js', new Date());
+    window.gtag('config', measurementId);
 
-    loadGoogleAnalytics();
-
-    // Limpieza al desmontar
-    return () => {
-      // Opcionalmente, eliminar los scripts al desmontar el componente
-      // En la práctica, generalmente no se eliminan ya que Google Analytics debe estar presente en toda la app
-    };
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+    document.head.appendChild(script);
   }, [measurementId]);
 
-  // Este componente no renderiza nada visible
   return null;
-};
+}
+
+GoogleAnalytics.propTypes = { measurementId: PropTypes.string.isRequired };
 
 export default GoogleAnalytics;

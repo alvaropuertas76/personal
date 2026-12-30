@@ -121,9 +121,6 @@ function Calendar() {
     setWeatherError(null);
     
     try {
-      console.log('Obteniendo pronóstico para evento:', event);
-      console.log('Título del evento:', event.title);
-      console.log('Descripción del evento:', event.description);
       
       // Obtener la ubicación a partir del evento
       const location = getLocationFromEvent(event);
