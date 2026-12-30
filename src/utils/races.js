@@ -41,6 +41,25 @@ export const localRace = (race, language) =>
 export const localEvent = (race, language) =>
   language === 'es' ? race : { ...race, title: race.titleEn ?? race.title, place: race.placeEn ?? race.place, distance: race.distanceEn ?? race.distance };
 
+/**
+ * Días de una carrera del calendario: [{ date, stage, part, parts, km }]. Las que van por etapas traen en
+ * `stages` la etapa de cada día (la larga ocupa dos) y, si se saben, los kilómetros de cada una en `stageKm`.
+ */
+export const raceDays = ({ start, stages, stageKm }) => {
+  if (!stages) return [{ date: start }];
+  return stages.map((stage, index) => {
+    const date = new Date(`${start}T12:00:00Z`);
+    date.setUTCDate(date.getUTCDate() + index);
+    return {
+      date: date.toISOString().slice(0, 10),
+      stage,
+      part: index - stages.indexOf(stage) + 1,
+      parts: stages.filter((other) => other === stage).length,
+      km: stageKm?.[stage - 1],
+    };
+  });
+};
+
 export const formatDate = (iso, language, options = { dateStyle: 'long' }) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString(locale(language), options);
 

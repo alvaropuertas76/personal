@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CALENDAR_CATEGORIES } from '../utils/constants';
 import schedule from '../data/schedule.json';
-import { RACES, formatNumber, isFinished, localEvent, localRace } from '../utils/races';
+import { RACES, formatNumber, isFinished, localEvent, localRace, raceDays } from '../utils/races';
 import { useLanguage } from '../translations/LanguageContext.jsx';
 import { getWeatherForecast, getLocationFromEvent } from '../utils/weatherService';
 
@@ -21,19 +21,32 @@ const raceEvents = (language) => [
       link: `./race/${race.id}`,
     };
   }),
-  ...schedule.races.map((item) => {
+  ...schedule.races.flatMap((item) => {
     const race = localEvent(item, language);
-    return {
-      id: `${item.title}-${race.start}`,
-      title: race.title,
-      date: race.start,
-      category: 'race',
-      location: race.place,
-      description: `${race[language].startsWith(race.distance) ? '' : `${race.distance}. `}${race[language]}${
-        race.tentative ? (language === 'es' ? ' La fecha puede cambiar.' : ' The date is subject to change.') : ''
-      }`,
-      link: './next-challenges',
-    };
+    const es = language === 'es';
+    const text = `${race[language].startsWith(race.distance) ? '' : `${race.distance}. `}${race[language]}${
+      race.tentative ? (es ? ' La fecha puede cambiar.' : ' The date is subject to change.') : ''
+    }`;
+    return raceDays(item).map(({ date, stage, part, parts, km }) => {
+      const title = stage && [
+        `${race.title}: ${es ? 'etapa' : 'stage'} ${stage}`,
+        parts > 1 && (es ? `día ${part} de ${parts}` : `day ${part} of ${parts}`),
+      ].filter(Boolean).join(', ');
+      const about = [
+        km && `${km} km`,
+        parts > 1 && (es ? 'La Marcha Larga, la etapa más dura, ocupa dos días' : 'The Long March, the hardest stage, takes two days'),
+      ].filter(Boolean).map((sentence) => `${sentence}. `).join('');
+      return {
+        id: `${item.title}-${date}`,
+        title: title || race.title,
+        label: stage && `${es ? 'E' : 'S'}${stage}`,
+        date,
+        category: 'race',
+        location: race.place,
+        description: about + text,
+        link: './next-challenges',
+      };
+    });
   }),
 ];
 const FIRST_RACE_YEAR = Math.min(...RACES.map((race) => Number(race.date.slice(0, 4))));
@@ -225,14 +238,18 @@ function Calendar() {
                         onClick={() => handleDayClick(date, eventsForDay)}
                         title={hasEvent ? `${eventsForDay.map(e => e.title).join(', ')}` : ''}
                       >
-                        <span className="text-sm">{day}</span>
+                        <span className={`text-sm ${eventsForDay[0]?.label ? '-mt-3' : ''}`}>{day}</span>
                           {/* Event indicator */}
                         {hasEvent && (
                           <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 flex gap-1">
-                            <span 
-                              className={`inline-block w-2 h-2 rounded-full bg-${CALENDAR_CATEGORIES[eventCategory].color}`}
-                              title={eventsForDay.map(e => e.title).join(', ')}
-                            ></span>
+                            {eventsForDay[0].label ? (
+                              <span className="text-[11px] font-bold leading-none text-accent-soft">{eventsForDay[0].label}</span>
+                            ) : (
+                              <span
+                                className={`inline-block w-2 h-2 rounded-full bg-${CALENDAR_CATEGORIES[eventCategory].color}`}
+                                title={eventsForDay.map(e => e.title).join(', ')}
+                              ></span>
+                            )}
                             {eventsForDay.length > 1 && (
                               <span className="text-xs text-muted">+{eventsForDay.length - 1}</span>
                             )}

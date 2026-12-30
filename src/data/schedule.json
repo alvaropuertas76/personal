@@ -25,6 +25,7 @@
       "title": "Atacama Crossing",
       "start": "2027-04-04",
       "end": "2027-04-10",
+      "stages": [1, 2, 3, 4, 5, 5, 6],
       "place": "San Pedro de Atacama, Chile",
       "distance": "250 km",
       "goal": true,
@@ -43,11 +44,25 @@
     {
       "title": "Gobi March",
       "start": "2027-06-20",
+      "end": "2027-06-26",
+      "stages": [1, 2, 3, 4, 4, 5, 6],
+      "stageKm": [35, 45, 40, 80, 40, 10],
       "place": "Mongolia",
       "distance": "250 km",
       "website": "https://www.racingtheplanet.com/entry-details",
       "es": "Otros 250 km por etapas, esta vez por Mongolia, para cerrar la primera mitad del año.",
       "en": "Another 250 km in stages, this time across Mongolia, to close the first half of the year."
+    },
+    {
+      "title": "Triatlón Ciudad de Santander",
+      "start": "2027-09-12",
+      "place": "Santander, España",
+      "distance": "52 km",
+      "website": "https://triatlonciudadsantander.com/",
+      "es": "Distancia olímpica en la bahía de Santander: 1.500 m nadando, 40 km en bici y 10,5 km corriendo.",
+      "en": "Olympic distance in the bay of Santander: a 1,500 m swim, a 40 km bike ride and a 10.5 km run.",
+      "titleEn": "Santander City Triathlon",
+      "placeEn": "Santander, Spain"
     },
     {
       "title": "Namib Race",
