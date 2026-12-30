@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Alvaro Puertas//Carreras//ES
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Carreras de Álvaro Puertas
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:triatlon-ciudad-de-santander-2027@alvaropuertas76.github.io
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270912
+DTEND;VALUE=DATE:20270913
+SUMMARY:Álvaro: Triatlón Ciudad de Santander
+LOCATION:Santander\, España
+DESCRIPTION:52 km. Más información: https://alvaropuertas76.com/next-ch
+ allenges
+URL:https://alvaropuertas76.com/next-challenges
+END:VEVENT
+END:VCALENDAR
