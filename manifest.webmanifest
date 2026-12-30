@@ -1,11 +1,11 @@
 {
-  "id": "/personal/",
+  "id": "/",
   "name": "Álvaro Puertas Puñal",
   "short_name": "Álvaro",
   "description": "Maratones, ultras y triatlones, y cómo va la preparación del próximo reto.",
   "lang": "es",
-  "start_url": "/personal/",
-  "scope": "/personal/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#0b0e14",
   "theme_color": "#0b0e14",
@@ -15,8 +15,8 @@
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Próximo reto", "url": "/personal/next-goal" },
-    { "name": "Récords", "url": "/personal/records" },
-    { "name": "Maratones", "url": "/personal/marathons" }
+    { "name": "Próximo reto", "url": "/next-goal" },
+    { "name": "Récords", "url": "/records" },
+    { "name": "Maratones", "url": "/marathons" }
   ]
 }

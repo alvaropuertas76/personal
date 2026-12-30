@@ -11,9 +11,9 @@ DTSTART:20270307T001000Z
 DTEND:20270307T034000Z
 SUMMARY:Álvaro: Maratón de Tokio
 LOCATION:Tokio\, Japón
-DESCRIPTION:42\,195 km. Sígueme en directo: https://alvaropuertas76.gith
- ub.io/personal/live
-URL:https://alvaropuertas76.github.io/personal/live
+DESCRIPTION:42\,195 km. Sígueme en directo: https://alvaropuertas76.com/
+ live
+URL:https://alvaropuertas76.com/live
 END:VEVENT
 BEGIN:VEVENT
 UID:atacama-crossing-2027@alvaropuertas76.github.io
@@ -22,9 +22,8 @@ DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270411
 SUMMARY:Álvaro: Atacama Crossing
 LOCATION:San Pedro de Atacama\, Chile
-DESCRIPTION:250 km. Sígueme en directo: https://alvaropuertas76.github.i
- o/personal/live
-URL:https://alvaropuertas76.github.io/personal/live
+DESCRIPTION:250 km. Sígueme en directo: https://alvaropuertas76.com/live
+URL:https://alvaropuertas76.com/live
 END:VEVENT
 BEGIN:VEVENT
 UID:gobi-march-2027@alvaropuertas76.github.io
@@ -33,9 +32,9 @@ DTSTART;VALUE=DATE:20270620
 DTEND;VALUE=DATE:20270621
 SUMMARY:Álvaro: Gobi March
 LOCATION:Mongolia
-DESCRIPTION:250 km. Más información: https://alvaropuertas76.github.io/
- personal/next-challenges
-URL:https://alvaropuertas76.github.io/personal/next-challenges
+DESCRIPTION:250 km. Más información: https://alvaropuertas76.com/next-c
+ hallenges
+URL:https://alvaropuertas76.com/next-challenges
 END:VEVENT
 BEGIN:VEVENT
 UID:namib-race-2028@alvaropuertas76.github.io
@@ -44,9 +43,9 @@ DTSTART;VALUE=DATE:20280521
 DTEND;VALUE=DATE:20280528
 SUMMARY:Álvaro: Namib Race
 LOCATION:Swakopmund\, Namibia
-DESCRIPTION:250 km. Más información: https://alvaropuertas76.github.io/
- personal/next-challenges
-URL:https://alvaropuertas76.github.io/personal/next-challenges
+DESCRIPTION:250 km. Más información: https://alvaropuertas76.com/next-c
+ hallenges
+URL:https://alvaropuertas76.com/next-challenges
 END:VEVENT
 BEGIN:VEVENT
 UID:the-last-desert-2028@alvaropuertas76.github.io
@@ -56,7 +55,7 @@ DTEND;VALUE=DATE:20281114
 SUMMARY:Álvaro: The Last Desert
 LOCATION:Antártida (salida desde Ushuaia\, Argentina)
 DESCRIPTION:250 km. La fecha puede cambiar. Más información: https://al
- varopuertas76.github.io/personal/next-challenges
-URL:https://alvaropuertas76.github.io/personal/next-challenges
+ varopuertas76.com/next-challenges
+URL:https://alvaropuertas76.com/next-challenges
 END:VEVENT
 END:VCALENDAR

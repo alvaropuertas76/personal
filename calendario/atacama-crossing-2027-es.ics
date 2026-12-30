@@ -11,8 +11,7 @@ DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270411
 SUMMARY:Álvaro: Atacama Crossing
 LOCATION:San Pedro de Atacama\, Chile
-DESCRIPTION:250 km. Sígueme en directo: https://alvaropuertas76.github.i
- o/personal/live
-URL:https://alvaropuertas76.github.io/personal/live
+DESCRIPTION:250 km. Sígueme en directo: https://alvaropuertas76.com/live
+URL:https://alvaropuertas76.com/live
 END:VEVENT
 END:VCALENDAR
