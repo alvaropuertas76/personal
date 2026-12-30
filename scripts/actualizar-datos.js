@@ -72,7 +72,10 @@ const fresh = [...new Map(activities.map((a) => [a.id, a])).values()]
   .sort((a, b) => a.start_time.localeCompare(b.start_time))
   .map((a) => {
     const date = a.start_time.slice(0, 10);
-    const name = (a.name ?? '').replace(/\s+/g, ' ').trim().replace(/\.$/, '');
+    // Sin nombres de otras personas («Paseo con Ana»): los datos son públicos
+    const name = (a.name ?? '')
+      .replace(/ con (?!Mochila|Rueda|R\d|Cycling)[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+/g, '')
+      .replace(/\s+/g, ' ').trim().replace(/\.$/, '');
     const old = known.get(`${date}|${name}`);
     const row = [
       0, date, name, a.type ?? 'other',
