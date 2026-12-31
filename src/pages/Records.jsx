@@ -55,7 +55,7 @@ const CLOSEST = inOrder.slice(1).map((race, index) => ({
   days: Math.round((Date.parse(race.date) - Date.parse(inOrder[index].date)) / 864e5),
 })).reduce((best, item) => (item.days < best.days ? item : best));
 
-// En el gráfico no caben los maratones de más de 5 horas (el Médoc, que se corre de fiesta)
+// En el gráfico no caben los maratones de más de 5 horas: el Médoc, que se corre de fiesta, y los de montaña
 const CHART = OFFICIAL.filter((race) => seconds(race) < 5 * 3600);
 const MEDOC = OFFICIAL.find((race) => race.id === 'marathon-du-medoc-2012');
 
@@ -168,8 +168,8 @@ function Records() {
         <h2 className="text-2xl font-bold mb-2">{es ? 'Mi evolución en maratón' : 'My marathon times over the years'}</h2>
         <p className="text-muted mb-5">
           {es
-            ? `Cada punto es un maratón oficial; cuanto más abajo, más rápido. Falta el ${name(MEDOC)} (${MEDOC.time}), que se corre disfrazado y parando a catar vino.`
-            : `Each dot is an official marathon; the lower, the faster. The ${name(MEDOC)} (${MEDOC.time}) is left out: people run it in costume, stopping to taste wine.`}
+            ? `Cada punto es un maratón oficial; cuanto más abajo, más rápido. Faltan el ${name(MEDOC)} (${MEDOC.time}), que se corre disfrazado y parando a catar vino, y los dos de montaña, El Soplao y Galarleiz.`
+            : `Each dot is an official marathon; the lower, the faster. The ${name(MEDOC)} (${MEDOC.time}) is left out: people run it in costume, stopping to taste wine. So are the two mountain marathons, El Soplao and Galarleiz.`}
         </p>
         <MarathonChart races={CHART} />
       </section>
