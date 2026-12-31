@@ -1,4 +1,4 @@
-{"at":"2026-12-30T20:53:50.744Z","items":[
+{"at":"2026-12-31T20:53:48.092Z","items":[
 {"id":"e1c8ef49","tipo":"zapatillas","marca":"Adidas","nombre":"Adios Pro 4 Amarillas","desde":"2026-09-18","usos":10,"km":144.1,"limite":650,"nota":"Zapas de calidad con placa para la maraton de Toronto y probablemente para Tokio.","ultimo":"2026-12-30","notaEn":"Quality shoes with a plate, for the Toronto marathon and probably for Tokyo."},
 {"id":"b99c482c","tipo":"zapatillas","marca":"Nike","nombre":"Pegasus 38 Negras","desde":"2026-05-21","usos":17,"km":82.6,"limite":800},
 {"id":"b4e35b14","tipo":"zapatillas","marca":"Mount to Coast","nombre":"C1","desde":"2026-05-15","usos":48,"km":698.1,"limite":800,"nota":"Primeras Mount to Coast que me compro, a ver que tal van. Primer entreno con ellas el domingo 17 de Mayo de 2026 con una sensacion de estabilidad brutal, muy cómodas para meter kms a ritmos suaves y muy buenas para ultras asfalteras por lo que parece, si que es verdad que el agarre en terreno mojado no es nada bueno.","ultimo":"2026-12-30","notaEn":"My first pair of Mount to Coast, let's see how they go. First run in them on Sunday 17 May 2026, with an amazing feeling of stability. Very comfortable for building up kilometres at an easy pace and, it seems, very good for road ultras, although the grip on wet ground is not good at all."},
@@ -78,7 +78,7 @@
 {"id":"4770d5a3","tipo":"zapatillas","marca":"Asics","nombre":"Nimbus 15 V1","desde":"2013-06-30","usos":71,"km":992.5,"hasta":"2015-05-01","limite":800},
 {"id":"add8a00d","tipo":"zapatillas","marca":"Adidas","nombre":"Sequence 5 Rojas","desde":"2012-10-31","usos":47,"km":535.9,"limite":535},
 {"id":"6ea461e7","tipo":"zapatillas","marca":"Adidas","nombre":"Riot 5","desde":"2012-09-30","usos":28,"km":618.2,"limite":800},
-{"id":"18aff097","tipo":"bici","marca":"","nombre":"Bici de carbono","desde":"2012-07-01","usos":838,"km":35372.8,"ultimo":"2026-12-27"},
+{"id":"18aff097","tipo":"bici","marca":"","nombre":"Bici de carbono","desde":"2012-07-01","usos":839,"km":35418.6,"ultimo":"2026-12-31"},
 {"id":"fb40e008","tipo":"zapatillas","marca":"Adidas","nombre":"Sequence 5 Amarillas","desde":"2012-04-30","usos":34,"km":520.6,"limite":520},
 {"id":"c504cc9f","tipo":"zapatillas","marca":"Adidas","nombre":"Boston 3","desde":"2012-03-31","usos":32,"km":276.5,"limite":500},
 {"id":"843ba559","tipo":"zapatillas","marca":"Adidas","nombre":"Sequence 3","desde":"2011-12-31","usos":26,"km":516.9,"limite":500},
