@@ -1,7 +1,21 @@
 {
   "races": [
     {
+      "title": "10K de Camargo",
+      "category": "road",
+      "weather": {"lat": 43.42, "lng": -3.84, "es": "Maliaño", "en": "Maliaño"},
+      "start": "2027-01-31",
+      "place": "Maliaño, España",
+      "distance": "10 km",
+      "website": "https://web.rockthesport.com/es/event/10k-camargo-2027",
+      "es": "El 10K Pedro Velarde, en Maliaño.",
+      "en": "The Pedro Velarde 10K, in Maliaño.",
+      "titleEn": "Camargo 10K",
+      "placeEn": "Maliaño, Spain"
+    },
+    {
       "title": "Maratón de Tokio",
+      "category": "marathon",
       "weather": {"lat": 35.69, "lng": 139.69, "es": "Tokio", "en": "Tokyo"},
       "start": "2027-03-07",
       "place": "Tokio, Japón",
@@ -24,6 +38,7 @@
     },
     {
       "title": "Atacama Crossing",
+      "category": "staged",
       "weather": {"lat": -22.91, "lng": -68.2, "es": "San Pedro de Atacama", "en": "San Pedro de Atacama"},
       "start": "2027-04-04",
       "end": "2027-04-10",
@@ -45,6 +60,7 @@
     },
     {
       "title": "Gobi March",
+      "category": "staged",
       "weather": {"lat": 47.2, "lng": 102.82, "es": "Karakórum, Mongolia", "en": "Karakorum, Mongolia"},
       "start": "2027-06-20",
       "end": "2027-06-26",
@@ -58,6 +74,7 @@
     },
     {
       "title": "Triatlón Ciudad de Santander",
+      "category": "triathlon",
       "weather": {"lat": 43.47, "lng": -3.78, "es": "Santander", "en": "Santander"},
       "start": "2027-09-12",
       "place": "Santander, España",
@@ -70,6 +87,7 @@
     },
     {
       "title": "Namib Race",
+      "category": "staged",
       "weather": {"lat": -22.68, "lng": 14.53, "es": "Swakopmund", "en": "Swakopmund"},
       "start": "2028-05-21",
       "end": "2028-05-27",
@@ -82,6 +100,7 @@
     },
     {
       "title": "The Last Desert",
+      "category": "staged",
       "weather": {"lat": -64.8, "lng": -62.9, "es": "Península Antártica", "en": "Antarctic Peninsula"},
       "start": "2028-11-13",
       "end": "2028-11-23",

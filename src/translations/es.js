@@ -81,10 +81,10 @@ export default {
     close: 'Cerrar',
     viewDetails: 'Ver detalles',
     categories: {
-      race: 'Carrera',
-      training: 'Entrenamiento',
-      rest: 'Descanso',
-      travel: 'Viaje',
+      ultra: 'Ultra',
+      marathon: 'Maratón',
+      triathlon: 'Triatlón',
+      road: 'Atletismo',
     },
     weekDays: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
     months: [

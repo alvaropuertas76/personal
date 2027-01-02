@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CALENDAR_CATEGORIES } from '../utils/constants';
+import { RACE_COLORS, raceKind } from '../utils/constants';
 import schedule from '../data/schedule.json';
 import { RACES, formatNumber, isFinished, localEvent, localRace, raceDays } from '../utils/races';
 import { useLanguage } from '../translations/LanguageContext.jsx';
@@ -13,7 +13,7 @@ const raceEvents = (language) => [
       id: race.id,
       title: race.title,
       date: race.date,
-      category: 'race',
+      category: raceKind(race),
       place: race.coordinates && { ...race.coordinates, name: race.place },
       description: [race.distance && `${formatNumber(race.distance, language, 3)} km`, isFinished(race) ? race.time : null, race.note]
         .filter(Boolean)
@@ -44,7 +44,7 @@ const raceEvents = (language) => [
         title: title || race.title,
         label: own?.label ?? (stage && `${es ? 'E' : 'S'}${stage}`),
         date,
-        category: 'race',
+        category: raceKind(item),
         place: where && { lat: where.lat, lng: where.lng, name: where[language] },
         description: about + text,
         link: './next-challenges',
@@ -133,6 +133,14 @@ function Calendar() {
               ))}
             </select>
           </div>
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-soft">
+            {Object.entries(RACE_COLORS).map(([kind, color]) => (
+              <li key={kind} className="flex items-center gap-2">
+                <span className={`inline-block w-3 h-3 rounded-full bg-${color}`} />
+                {t.calendar.categories[kind]}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Calendar Grid */}
@@ -183,10 +191,10 @@ function Calendar() {
                         {hasEvent && (
                           <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 flex gap-1">
                             {eventsForDay[0].label ? (
-                              <span className="text-[11px] font-bold leading-none text-accent-soft">{eventsForDay[0].label}</span>
+                              <span className="text-[11px] font-bold leading-none text-ink">{eventsForDay[0].label}</span>
                             ) : (
                               <span
-                                className={`inline-block w-2 h-2 rounded-full bg-${CALENDAR_CATEGORIES[eventCategory].color}`}
+                                className={`inline-block w-2 h-2 rounded-full bg-${RACE_COLORS[eventCategory]}`}
                                 title={eventsForDay.map(e => e.title).join(', ')}
                               ></span>
                             )}
@@ -231,10 +239,10 @@ function Calendar() {
                 <p className="text-center text-muted">{t?.calendar?.noEvents || "No hay eventos para esta fecha."}</p>
               ) : (
                 <div className="space-y-4">
-                  {selectedDateEvents.map(event => (                    <div key={event.id} className={`border-l-4 border-${CALENDAR_CATEGORIES[event.category].color} pl-4 p-3 bg-page rounded-r`}>
+                  {selectedDateEvents.map(event => (                    <div key={event.id} className={`border-l-4 border-${RACE_COLORS[event.category]} pl-4 p-3 bg-page rounded-r`}>
                       <div className="flex justify-between items-start">
                         <h4 className="font-semibold text-lg">{event.title}</h4>
-                        <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold bg-${CALENDAR_CATEGORIES[event.category].color} bg-opacity-20 text-${CALENDAR_CATEGORIES[event.category].color}`}>
+                        <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap bg-${RACE_COLORS[event.category]} bg-opacity-20 text-ink`}>
                           {t.calendar.categories[event.category]}
                         </span>
                       </div>                      <p className="text-muted text-sm mt-1">

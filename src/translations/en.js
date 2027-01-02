@@ -80,10 +80,10 @@ export default {
     close: 'Close',
     viewDetails: 'View Details',
     categories: {
-      race: 'Race',
-      training: 'Training',
-      rest: 'Rest Day',
-      travel: 'Travel',
+      ultra: 'Ultra',
+      marathon: 'Marathon',
+      triathlon: 'Triathlon',
+      road: 'Road race',
     },
     weekDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     months: [

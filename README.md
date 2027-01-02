@@ -65,7 +65,8 @@ Si esos datos no se pueden leer, la web usa los que había en `public/mi-vida-de
 
 - Carreras hechas: `src/data/races.json`. Para poner una foto, súbela a `public/assets/images` y añade
   `"image": "./assets/images/archivo.jpg"` (y `"photos": [{"url": "...", "caption": "..."}]` para la galería).
-- Próximas carreras: `src/data/schedule.json`.
+- Próximas carreras: `src/data/schedule.json`. `category` decide el color en el calendario: `staged` o `ultra` (rojo),
+  `marathon` (amarillo), `triathlon` (azul) y `road` (verde, carreras de atletismo más cortas).
 - Instagram: `instagram.json` y `instagram/` de la rama `datos`, que la tarea diaria actualiza desde Metricool. `src/data/instagram.json` es la copia de respaldo.
 - Carreras soñadas: `src/data/dreamRaces.js`, con fotos libres de Wikimedia Commons (hay que citar autor y licencia).
 

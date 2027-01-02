@@ -62,29 +62,17 @@ export const SOCIAL_LINKS = {
   instagram: "https://www.instagram.com/alvaropuertas76"
 };
 
-// Calendar event categories with color coding
-export const CALENDAR_CATEGORIES = {
-  race: {
-    name: "Race",
-    color: "accent",
-    key: "race"
-  },
-  training: {
-    name: "Training",
-    color: "green-500",
-    key: "training"
-  },
-  rest: {
-    name: "Rest Day",
-    color: "yellow-400",
-    key: "rest"
-  },
-  travel: {
-    name: "Travel",
-    color: "purple-500",
-    key: "travel"
-  }
+// Color de cada tipo de carrera en el calendario. Las categorías son las de races.json y schedule.json.
+// Los nombres están en translations (calendar.categories) y el fondo del día, en styles/global.css.
+export const RACE_COLORS = {
+  ultra: "red-500",
+  marathon: "yellow-400",
+  triathlon: "blue-500",
+  road: "green-500"
 };
+
+/** Tipo de carrera para el calendario: las que van por etapas también son ultras. */
+export const raceKind = ({ category }) => (category === "staged" ? "ultra" : category);
 
 // Placeholder image for when no image is available
 export const PLACEHOLDER_IMAGE = "./assets/images/placeholder-race.jpg";

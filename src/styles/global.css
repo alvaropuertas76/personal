@@ -68,20 +68,25 @@ textarea {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Calendar day styling for events */
-.calendar-day.race {
-  background-color: rgba(242, 87, 29, 0.16);
-  border-left: 3px solid #f2571d;
+/* Día del calendario según el tipo de carrera (RACE_COLORS en utils/constants.js) */
+.calendar-day.ultra {
+  background-color: rgba(239, 68, 68, 0.18);
+  border-left: 3px solid #ef4444;
 }
 
-.calendar-day.training {
-  background-color: rgba(34, 197, 94, 0.1);
-  border-left: 3px solid #22c55e;
-}
-
-.calendar-day.rest {
-  background-color: rgba(250, 204, 21, 0.1);
+.calendar-day.marathon {
+  background-color: rgba(250, 204, 21, 0.18);
   border-left: 3px solid #facc15;
+}
+
+.calendar-day.triathlon {
+  background-color: rgba(59, 130, 246, 0.18);
+  border-left: 3px solid #3b82f6;
+}
+
+.calendar-day.road {
+  background-color: rgba(34, 197, 94, 0.18);
+  border-left: 3px solid #22c55e;
 }
 
 /* Line clamp for truncating text */

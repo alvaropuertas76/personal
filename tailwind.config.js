@@ -1,9 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
-  // Clases que Calendar.jsx construye a partir de CALENDAR_CATEGORIES
+  // Clases que Calendar.jsx construye a partir de RACE_COLORS
   safelist: [
-    { pattern: /^(bg|text|border)-(accent|green-500|yellow-400|purple-500)$/ },
+    { pattern: /^(bg|text|border)-(red-500|yellow-400|blue-500|green-500)$/ },
   ],
   theme: {
     extend: {
