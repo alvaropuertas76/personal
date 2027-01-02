@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Alvaro Puertas//Carreras//ES
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Carreras de Álvaro Puertas
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:10k-de-camargo-2027@alvaropuertas76.github.io
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Álvaro: 10K de Camargo
+LOCATION:Maliaño\, España
+DESCRIPTION:10 km. Más información: https://alvaropuertas76.com/next-ch
+ allenges
+URL:https://alvaropuertas76.com/next-challenges
+END:VEVENT
+END:VCALENDAR
