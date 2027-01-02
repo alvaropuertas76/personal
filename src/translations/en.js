@@ -37,6 +37,7 @@ export default {
     ultramarathons: 'Ultramarathons',
     stagedUltramarathons: 'Staged Ultramarathons',
     triathlons: 'Triathlons',
+    clubs: 'My clubs',
     backpack: 'Atacama backpack',
     press: 'Press and radio',
     socialMedia: 'Social media',

@@ -74,6 +74,11 @@ Si esos datos no se pueden leer, la web usa los que había en `public/mi-vida-de
 
 Los textos de `/projects`, en español e inglés, están en `src/data/projects.js`.
 
+## Clubes
+
+`/clubs` sale de `src/data/clubs.js`. Los logos van en `public/assets/images/clubs`. De cada club se pueden añadir
+años, texto, carreras (por su id de `races.json`) y fotos.
+
 ## Material
 
 `/gear` muestra el material de Garmin y en qué carreras se usó. Los datos son `material.json`, en la rama

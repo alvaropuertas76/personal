@@ -18,6 +18,7 @@ const PAGES = {
   '/ultramarathons': { es: ['Ultramaratones', 'De los 45 km a las 24 horas corriendo, y también las que no acabé.'], en: ['Ultramarathons', 'From 45 km to running for 24 hours, including the ones I did not finish.'] },
   '/staged-ultramarathons': { es: ['Ultramaratones por etapas', 'Sáhara, Islandia, Camboya, Atacama: varios días corriendo con la casa a cuestas.'], en: ['Staged ultramarathons', 'Sahara, Iceland, Cambodia, Atacama: running for days with everything on my back.'] },
   '/triathlons': { es: ['Triatlones', 'Del sprint al Ironman.'], en: ['Triathlons', 'From sprint to Ironman.'] },
+  '/clubs': { es: ['Mis clubes', 'Los clubes de atletismo y triatlón con los que he competido.'], en: ['My clubs', 'The running and triathlon clubs I have competed with.'] },
   '/gear': { es: ['Material', 'Las zapatillas, relojes y bicis con los que corro.'], en: ['Gear', 'The shoes, watches and bikes I race with.'] },
   '/records': { es: ['Récords y curiosidades', 'Mis mejores marcas, la carrera más fría, la más calurosa y mi evolución en maratón.'], en: ['Records and trivia', 'My best times, my coldest and hottest races and how my marathon times have changed.'] },
   '/majors-and-deserts': { es: ['Los seis Majors y los cuatro desiertos', 'Lo que llevo y lo que me falta de los dos grandes retos.'], en: ['The six Majors and the four deserts', 'What I have done and what is left of my two big quests.'] },

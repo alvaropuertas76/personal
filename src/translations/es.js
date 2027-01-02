@@ -38,6 +38,7 @@ export default {
     ultramarathons: 'Ultramaratones',
     stagedUltramarathons: 'Ultramaratones por Etapas',
     triathlons: 'Triatlones',
+    clubs: 'Mis clubes',
     backpack: 'Mochila de Atacama',
     press: 'Prensa y radio',
     socialMedia: 'Redes sociales',

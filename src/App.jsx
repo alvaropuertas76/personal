@@ -37,6 +37,7 @@ import RaceMap from './pages/RaceMap';
 import Gear from './pages/Gear';
 import Quests from './pages/Quests';
 import Records from './pages/Records';
+import Clubs from './pages/Clubs';
 
 // Este tipo de router es el que permite las transiciones entre páginas
 const router = createBrowserRouter(createRoutesFromElements(
@@ -48,6 +49,7 @@ const router = createBrowserRouter(createRoutesFromElements(
     <Route path="ultramarathons" element={<Ultramarathons />} />
     <Route path="staged-ultramarathons" element={<StagedUltramarathons />} />
     <Route path="triathlons" element={<Triathlons />} />
+    <Route path="clubs" element={<Clubs />} />
     <Route path="gear" element={<Gear />} />
     <Route path="majors-and-deserts" element={<Quests />} />
     <Route path="records" element={<Records />} />
